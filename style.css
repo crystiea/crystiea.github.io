@@ -93,8 +93,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .card-arrow { position: absolute; right: 23px; bottom: 23px; color: var(--pink); font-size: 13px; transition: .25s; }
 .journey-card:hover .card-arrow { transform: translate(3px,-3px); }
 .parallax-break { min-height: 410px; display: grid; place-items: center; text-align: center; position: relative; overflow: hidden; color: white; background: linear-gradient(120deg,rgba(91,43,67,.88),rgba(156,70,111,.78)), repeating-linear-gradient(135deg,#d58aaa 0,#d58aaa 1px,#c8799b 1px,#c8799b 3px); background-attachment: fixed; }
-.parallax-break::before,.parallax-break::after { content: "✳"; position: absolute; color: rgba(255,255,255,.13); font-size: 240px; }
-.parallax-break::before { left: 5%; top: -70px; }.parallax-break::after { right: 6%; bottom: -110px; }
 .break-content { position: relative; z-index: 1; padding: 75px 20px; }
 .break-ornament { font-size: 28px; color: #f4c8da; }
 .break-content .eyebrow { color: #f4c8da; justify-content: center; margin-top: 20px; }
