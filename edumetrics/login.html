@@ -1,0 +1,1324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduMetrics | Welcome Back</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        :root {
+            --pink: #d65d91;
+            --dark-pink: #a83268;
+            --light-pink: #fff0f6;
+            --text: #54223c;
+            --muted: #97798a;
+            --border: #f1d5e2;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "DM Sans", sans-serif;
+            color: var(--text);
+
+            background-color: #fff3f8;
+
+            background-image:
+                linear-gradient(
+                    135deg,
+                    rgba(255, 235, 244, 0.88),
+                    rgba(255, 248, 251, 0.94)
+                ),
+                url("./images/signbg.png");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND DECORATIONS */
+
+        .background-decoration {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            filter: blur(2px);
+            will-change: transform;
+        }
+
+        .decoration-one {
+            width: 350px;
+            height: 350px;
+            background: rgba(236, 133, 176, 0.16);
+            top: -120px;
+            left: -100px;
+        }
+
+        .decoration-two {
+            width: 420px;
+            height: 420px;
+            background: rgba(255, 192, 218, 0.25);
+            bottom: -180px;
+            right: -120px;
+        }
+
+        .decoration-three {
+            width: 150px;
+            height: 150px;
+            background: rgba(214, 93, 145, 0.10);
+            top: 45%;
+            left: 42%;
+        }
+
+        /* MAIN LAYOUT */
+
+        .login-page {
+            min-height: 100vh;
+
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+
+            align-items: center;
+
+            max-width: 1500px;
+            margin: auto;
+
+            padding: 45px 7%;
+            gap: 65px;
+        }
+
+        /* LEFT BRANDING */
+
+        .brand-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 65px;
+        }
+
+        .brand-logo-icon {
+            width: 48px;
+            height: 48px;
+
+            background: var(--pink);
+            color: white;
+
+            border-radius: 14px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 23px;
+
+            box-shadow: 0 6px 15px rgba(214, 93, 145, 0.25);
+        }
+
+        .brand-logo h2 {
+            font-family: "Outfit", sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--dark-pink);
+            letter-spacing: -1px;
+        }
+
+        .brand-logo span {
+            color: #b9a0ae;
+            font-weight: 500;
+        }
+
+        /* TAG */
+
+        .brand-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            width: fit-content;
+
+            background: rgba(255,255,255,0.75);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+
+            padding: 9px 15px;
+
+            color: var(--dark-pink);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+
+            margin-bottom: 22px;
+        }
+
+        .brand-tag i {
+            color: var(--pink);
+        }
+
+        /* HEADING */
+
+        .brand-heading {
+            font-family: "Outfit", sans-serif;
+
+            font-size: clamp(42px, 5vw, 65px);
+            font-weight: 800;
+
+            line-height: 1.12;
+            letter-spacing: -2px;
+
+            color: #51243d;
+            max-width: 580px;
+        }
+
+        .brand-heading span {
+            color: var(--pink);
+        }
+
+        .brand-description {
+            max-width: 470px;
+            margin-top: 22px;
+
+            font-size: 16px;
+            line-height: 1.9;
+
+            color: #896b7c;
+        }
+
+        /* FEATURES */
+
+        .brand-features {
+            display: flex;
+            flex-direction: column;
+            gap: 19px;
+            margin-top: 38px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .feature-icon {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: #ffe3ee;
+            color: var(--pink);
+
+            border-radius: 13px;
+            font-size: 18px;
+        }
+
+        .feature-text h4 {
+            font-family: "Outfit", sans-serif;
+            font-size: 15px;
+            color: #63334d;
+            margin-bottom: 3px;
+        }
+
+        .feature-text p {
+            font-size: 12px;
+            color: #a08795;
+        }
+
+        /* LOGIN CARD */
+
+        .login-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .login {
+            width: 100%;
+            max-width: 480px;
+
+            background: rgba(255,255,255,0.94);
+
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255,255,255,0.9);
+            border-radius: 25px;
+
+            padding: 45px 40px;
+
+            box-shadow:
+                0 15px 55px rgba(163, 23, 82, 0.09),
+                0 3px 12px rgba(163, 23, 82, 0.04);
+        }
+
+        /* LOGIN HEADER */
+
+        .login-header {
+            margin-bottom: 35px;
+        }
+
+        .login-header h1 {
+            font-family: "Outfit", sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+
+            color: #51243d;
+            letter-spacing: -0.8px;
+
+            margin-bottom: 9px;
+        }
+
+        .login-header p {
+            color: #a08795;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* INPUTS */
+
+        .input-group {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+
+            color: #70425a;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #c18ba5;
+            font-size: 14px;
+
+            pointer-events: none;
+        }
+
+        .login .input {
+            width: 100%;
+            height: 51px;
+
+            padding: 0 15px 0 43px;
+
+            border-radius: 11px;
+            border: 1px solid #ead8e1;
+
+            outline: none;
+
+            background: #fffafd;
+
+            font-family: "DM Sans", sans-serif;
+            font-size: 13px;
+
+            color: #54223c;
+
+            transition: 0.25s;
+            cursor: text;
+        }
+
+        .login .input::placeholder {
+            color: #c4a9b7;
+        }
+
+        .login .input:focus {
+            border-color: var(--pink);
+            background: white;
+
+            box-shadow:
+                0 0 0 4px rgba(214, 93, 145, 0.10);
+        }
+
+        /* LOGIN BUTTON */
+
+        .login-button {
+            display: block;
+            width: 100%;
+            height: 49px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #df73a2, #c94780);
+            color: white;
+            font-family: "DM Sans", sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(201, 47, 111, 0.18);
+            transition: 0.25s;
+            cursor: pointer;
+        }
+
+        .login-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 20px rgba(201, 47, 111, 0.25);
+        }
+
+        .login-button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .login-button i {
+            margin-left: 8px;
+            color: white;
+        }
+
+        /* ERROR MESSAGE */
+
+        .login-message {
+            display: none;
+            margin-top: 14px;
+            padding: 11px 13px;
+
+            border-radius: 9px;
+
+            font-size: 12px;
+            line-height: 1.6;
+            text-align: center;
+
+            background: #fff0f2;
+            color: #d93662;
+        }
+
+        .login-message.success {
+            display: block;
+            background: #edfaf3;
+            color: #26966a;
+        }
+
+        /* DIVIDER */
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 25px 0;
+        }
+
+        .divider hr {
+            flex: 1;
+            border: none;
+            height: 1px;
+            background: #f0dce5;
+        }
+
+        .divider span {
+            color: #b99cab;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* SIGNUP */
+
+        .signup-link {
+            display: block;
+            text-decoration: none;
+            margin-bottom: 14px;
+        }
+
+        .signup-button {
+            width: 100%;
+            height: 47px;
+
+            background: white;
+            border: 1px solid #e8c8d8;
+
+            color: var(--dark-pink);
+
+            border-radius: 11px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: 0.25s;
+            cursor: pointer;
+        }
+
+        .signup-button:hover {
+            background: #fff1f6;
+            border-color: var(--pink);
+            transform: translateY(-1px);
+        }
+
+        /* GOOGLE */
+
+        #google-signup {
+            width: 100%;
+            height: 47px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+
+            background: white;
+            border: 1px solid #e8c8d8;
+
+            border-radius: 11px;
+
+            color: #634356;
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: 0.25s;
+            cursor: pointer;
+        }
+
+        #google-signup:hover:not(:disabled) {
+            background: #fff8fb;
+            border-color: var(--pink);
+            transform: translateY(-1px);
+        }
+
+        #google-signup:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .google-icon {
+            width: 19px;
+            height: 19px;
+            position: static;
+        }
+
+        /* TERMS */
+
+        .terms-note {
+            margin-top: 25px;
+
+            text-align: center;
+
+            font-size: 11px;
+            line-height: 1.8;
+
+            color: #b19aa7;
+        }
+
+        .terms-note i {
+            color: var(--pink);
+            margin-right: 5px;
+        }
+
+        .terms-note u {
+            color: var(--dark-pink);
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+
+        .bottom-footer {
+            text-align: center;
+            padding: 0 15px 25px;
+
+            color: #b493a4;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+
+            .login-page {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px;
+                padding: 35px 4%;
+            }
+
+            .brand-heading {
+                font-size: 47px;
+            }
+
+            .login {
+                padding: 35px 28px;
+            }
+
+        }
+
+        @media (max-width: 760px) {
+
+            body {
+                background-attachment: scroll;
+            }
+
+            .login-page {
+                grid-template-columns: 1fr;
+                padding: 30px 20px;
+                gap: 25px;
+            }
+
+            .brand-section {
+                align-items: center;
+                text-align: center;
+                padding: 10px 0;
+            }
+
+            .brand-logo {
+                margin-bottom: 30px;
+            }
+
+            .brand-heading {
+                font-size: 43px;
+            }
+
+            .brand-description {
+                font-size: 14px;
+                margin-top: 15px;
+            }
+
+            .brand-features {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+
+                text-align: left;
+
+                width: 100%;
+                max-width: 470px;
+
+                gap: 15px;
+                margin-top: 25px;
+            }
+
+            .feature {
+                align-items: flex-start;
+            }
+
+            .feature-text p {
+                line-height: 1.5;
+            }
+
+            .login-wrapper {
+                padding-bottom: 20px;
+            }
+
+            .login {
+                max-width: 500px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .login-page {
+                padding: 20px 15px;
+            }
+
+            .brand-heading {
+                font-size: 36px;
+                letter-spacing: -1px;
+            }
+
+            .brand-logo h2 {
+                font-size: 24px;
+            }
+
+            .brand-features {
+                grid-template-columns: 1fr;
+                max-width: 280px;
+            }
+
+            .login {
+                padding: 30px 22px;
+                border-radius: 19px;
+            }
+
+            .login-header h1 {
+                font-size: 28px;
+            }
+
+        }
+
+        /* ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- BACKGROUND DECORATIONS -->
+
+    <div class="background-decoration decoration-one"></div>
+    <div class="background-decoration decoration-two"></div>
+    <div class="background-decoration decoration-three"></div>
+
+
+    <main class="login-page">
+
+        <!-- LEFT BRANDING SECTION -->
+
+        <section class="brand-section">
+
+            <div class="brand-logo">
+
+                <div class="brand-logo-icon">
+                    <i class="fa-solid fa-chart-line" style="color: white;"></i>
+                </div>
+
+                <h2>EduMetrics<span>.</span></h2>
+
+            </div>
+
+
+            <div class="brand-tag">
+
+                <i class="fa-solid fa-sparkles"></i>
+
+                WELCOME BACK TO YOUR JOURNEY
+
+            </div>
+
+
+            <h1 class="brand-heading">
+
+                Your progress.
+                <span>Your potential.</span>
+                Your future.
+
+            </h1>
+
+
+            <p class="brand-description">
+
+                Every result tells a story. Pick up where
+                you left off, explore your academic progress
+                and keep moving towards your goals with
+                EduMetrics.
+
+            </p>
+
+
+            <!-- FEATURES -->
+
+            <div class="brand-features">
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-chart-pie" style="color:#c94780"></i>
+                    </div>
+
+                    <div class="feature-text">
+
+                        <h4>Track Progress</h4>
+
+                        <p>
+                            Understand your academic growth.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-brain" style="color:#c94780"></i>
+                    </div>
+
+                    <div class="feature-text">
+
+                        <h4>Smart Insights</h4>
+
+                        <p>
+                            Discover patterns in your results.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-bullseye" style="color:#c94780"></i>
+                    </div>
+
+                    <div class="feature-text">
+
+                        <h4>Set Goals</h4>
+
+                        <p>
+                            Work towards better results.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-graduation-cap" style="color:#c94780"></i>
+                    </div>
+
+                    <div class="feature-text">
+
+                        <h4>Learn Better</h4>
+
+                        <p>
+                            Make informed study decisions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOGIN FORM -->
+
+        <section class="login-wrapper">
+
+            <div class="login">
+
+
+                <div class="login-header">
+
+                    <h1>Welcome back!</h1>
+
+                    <p>
+                        Log in to access your academic dashboard
+                        and continue your learning journey.
+                    </p>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-regular fa-envelope"></i>
+
+                        <input
+                            class="input"
+                            id="email"
+                            type="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <label for="pw">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            class="input"
+                            id="pw"
+                            type="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- REGULAR EMAIL AND PASSWORD LOGIN BUTTON -->
+
+                <button
+                    type="button"
+                    class="login-button"
+                    id="login-button"
+                >
+                    Log In
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                </button>
+
+
+                <!-- ERROR / SUCCESS MESSAGE -->
+
+                <p
+                    id="login-message"
+                    class="login-message"
+                    role="alert"
+                    aria-live="polite"
+                ></p>
+
+
+                <!-- DIVIDER -->
+
+                <div class="divider">
+
+                    <hr>
+
+                    <span>OR</span>
+
+                    <hr>
+
+                </div>
+
+
+                <!-- SIGNUP -->
+
+                <a href="signup.html" class="signup-link">
+
+                    <button
+                        type="button"
+                        class="signup-button"
+                    >
+
+                        Don't have an account? Sign up
+
+                    </button>
+
+                </a>
+
+
+                <!-- GOOGLE LOGIN -->
+
+                <button
+                    type="button"
+                    id="google-signup"
+                >
+
+                    <img
+                        src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                        alt="Google logo"
+                        class="google-icon"
+                    >
+
+                    Continue with Google
+
+                </button>
+
+
+                <!-- FOOTER NOTE -->
+
+                <div class="terms-note">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    By logging in, you agree to our
+                    <u>Terms of Service</u>
+                    and
+                    <u>Privacy Policy</u>.
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="bottom-footer">
+
+        © 2026 EduMetrics. Empowering smarter learning.
+
+    </footer>
+
+
+    <!-- PARALLAX EFFECT -->
+
+    <script>
+
+        const decorations = document.querySelectorAll(
+            ".background-decoration"
+        );
+
+        document.addEventListener("mousemove", (event) => {
+
+            if (window.innerWidth <= 760) return;
+
+            const x = (event.clientX / window.innerWidth - 0.5);
+            const y = (event.clientY / window.innerHeight - 0.5);
+
+            decorations.forEach((decoration, index) => {
+
+                const speed = (index + 1) * 15;
+
+                decoration.style.transform =
+                    `translate(${x * speed}px, ${y * speed}px)`;
+
+            });
+
+        });
+
+    </script>
+
+
+    <!-- FIREBASE LOGIN -->
+
+    <script type="module">
+
+        import {
+            auth,
+            db,
+            googleProvider
+        } from "./firebase.js";
+
+        import {
+            signInWithEmailAndPassword,
+            signInWithPopup,
+            setPersistence,
+            browserLocalPersistence,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+        import {
+            doc,
+            getDoc
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+
+        // HTML ELEMENTS
+
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("pw");
+
+        const loginButton = document.getElementById("login-button");
+        const googleButton = document.getElementById("google-signup");
+
+        const loginMessage = document.getElementById("login-message");
+
+
+        // MESSAGE HANDLING
+
+        function showMessage(message, success = false) {
+
+            loginMessage.textContent = message;
+            loginMessage.style.display = "block";
+
+            loginMessage.classList.toggle("success", success);
+
+        }
+
+
+        function hideMessage() {
+
+            loginMessage.textContent = "";
+            loginMessage.style.display = "none";
+
+            loginMessage.classList.remove("success");
+
+        }
+
+
+        // CHECK FIRESTORE PROFILE
+
+        async function checkStudentAccount(user) {
+
+            const userRef = doc(db, "users", user.uid);
+            const userSnap = await getDoc(userRef);
+
+            return userSnap.exists();
+
+        }
+
+
+        // BUTTON LOADING STATE
+
+        function setButtonsDisabled(disabled) {
+
+            loginButton.disabled = disabled;
+            googleButton.disabled = disabled;
+
+        }
+
+
+        // MAP FIREBASE ERRORS
+
+        function getLoginErrorMessage(error) {
+
+            switch (error.code) {
+
+                case "auth/user-not-found":
+                case "auth/invalid-credential":
+                    return "Account does not exist or the email/password is incorrect. Please check your details or sign up.";
+
+                case "auth/wrong-password":
+                    return "Incorrect password. Please try again.";
+
+                case "auth/invalid-email":
+                    return "Please enter a valid email address.";
+
+                case "auth/too-many-requests":
+                    return "Too many attempts. Please try again later.";
+
+                case "auth/network-request-failed":
+                    return "Network error. Please check your internet connection.";
+
+                case "auth/popup-closed-by-user":
+                    return "Google sign-in was cancelled.";
+
+                case "auth/popup-blocked":
+                    return "Your browser blocked the Google sign-in popup. Please allow popups and try again.";
+
+                case "auth/unauthorized-domain":
+                    return "This website domain is not authorised in Firebase.";
+
+                case "permission-denied":
+                    return "Unable to verify your account. Please check your Firestore security rules.";
+
+                default:
+                    return "Unable to log in. Please try again.";
+            }
+
+        }
+
+
+        // PERSISTENT LOGIN
+
+        try {
+
+            await setPersistence(auth, browserLocalPersistence);
+
+        } catch (error) {
+
+            console.error("Firebase persistence error:", error);
+
+            showMessage("Unable to initialise login. Please refresh the page.");
+
+            setButtonsDisabled(true);
+
+        }
+
+
+        // VERIFY PROFILE AND REDIRECT
+
+        async function verifyAndRedirect(user) {
+
+            const accountExists = await checkStudentAccount(user);
+
+            if (!accountExists) {
+
+                await signOut(auth);
+
+                showMessage(
+                    "Account does not exist. Please sign up first."
+                );
+
+                return false;
+
+            }
+
+            showMessage("Login successful! Redirecting...", true);
+
+            window.location.href = "dashboard.html";
+
+            return true;
+
+        }
+
+
+        // EMAIL AND PASSWORD LOGIN
+
+        loginButton.addEventListener("click", async function () {
+
+            hideMessage();
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            if (!email || !password) {
+
+                showMessage(
+                    "Please enter both your email and password."
+                );
+
+                return;
+
+            }
+
+            if (!emailInput.checkValidity()) {
+
+                showMessage("Please enter a valid email address.");
+
+                return;
+
+            }
+
+            setButtonsDisabled(true);
+
+            loginButton.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Logging in...';
+
+            try {
+
+                const userCredential =
+                    await signInWithEmailAndPassword(
+                        auth,
+                        email,
+                        password
+                    );
+
+                await verifyAndRedirect(userCredential.user);
+
+            } catch (error) {
+
+                console.error("Email login error:", error);
+
+                showMessage(getLoginErrorMessage(error));
+
+            } finally {
+
+                setButtonsDisabled(false);
+
+                loginButton.innerHTML =
+                    'Log In <i class="fa-solid fa-arrow-right"></i>';
+
+            }
+
+        });
+
+
+        // GOOGLE LOGIN
+
+        googleButton.addEventListener("click", async function () {
+
+            hideMessage();
+
+            setButtonsDisabled(true);
+
+            googleButton.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Connecting to Google...';
+
+            try {
+
+                const result = await signInWithPopup(
+                    auth,
+                    googleProvider
+                );
+
+                await verifyAndRedirect(result.user);
+
+            } catch (error) {
+
+                console.error("Google login error:", error);
+
+                showMessage(getLoginErrorMessage(error));
+
+            } finally {
+
+                setButtonsDisabled(false);
+
+                googleButton.innerHTML = `
+                    <img
+                        src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                        alt="Google logo"
+                        class="google-icon"
+                    >
+                    Continue with Google
+                `;
+
+            }
+
+        });
+
+
+        // ENTER KEY TO LOG IN
+
+        passwordInput.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter") {
+
+                loginButton.click();
+
+            }
+
+        });
+
+
+        emailInput.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter") {
+
+                passwordInput.focus();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,2717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMetrics | Score Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #c92f6f;
+            --pink-dark: #a31752;
+            --pink-light: #fff2f7;
+            --pink-pale: #fff9fc;
+            --pink-border: #f0d5e1;
+            --pink-muted: #b76b8b;
+            --white: #ffffff;
+            --shadow: 0 8px 28px rgba(163, 23, 82, .07);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body.dashboard-page.score-calculator-page {
+            font-family: "DM Sans", sans-serif;
+            color: var(--pink-dark);
+            background: #fff9fc;
+        }
+
+        .score-calculator-page p,
+        .score-calculator-page span,
+        .score-calculator-page label,
+        .score-calculator-page small,
+        .score-calculator-page b,
+        .score-calculator-page strong,
+        .score-calculator-page td,
+        .score-calculator-page th {
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .score-calculator-page button,
+        .score-calculator-page input,
+        .score-calculator-page select {
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .score-calculator-page i {
+            color: inherit;
+        }
+
+        .score-calculator-page .dashboard-header {
+            z-index: 100;
+        }
+
+        .score-calculator-page .calculator-main {
+            width: 100%;
+            padding: 38px 34px 30px;
+        }
+
+        .calculator-content {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        /* HERO */
+
+        .calculator-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 42px 44px;
+            margin-bottom: 28px;
+            border-radius: 22px;
+            color: var(--white);
+            background:
+                radial-gradient(circle at 90% 10%,
+                    rgba(255,255,255,.18), transparent 30%),
+                linear-gradient(120deg, #d65d91, #a31752);
+            box-shadow: 0 12px 30px rgba(163, 23, 82, .16);
+        }
+
+        .calculator-hero::after {
+            content: "";
+            position: absolute;
+            width: 210px;
+            height: 210px;
+            right: -65px;
+            bottom: -115px;
+            border: 35px solid rgba(255,255,255,.09);
+            border-radius: 50%;
+        }
+
+        .calculator-hero .overview-eyebrow {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .calculator-hero h1 {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 12px;
+            color: white;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(30px, 4vw, 42px);
+            line-height: 1.2;
+        }
+
+        .calculator-hero p {
+            position: relative;
+            z-index: 1;
+            max-width: 680px;
+            margin: 0;
+            color: white;
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        /* SECTIONS */
+
+        .calculator-section {
+            padding: 30px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(240, 213, 225, .8);
+            border-radius: 18px;
+            background: white;
+            box-shadow: var(--shadow);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .section-number {
+            display: flex;
+            flex: 0 0 34px;
+            width: 34px;
+            height: 34px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: var(--pink-light);
+            color: var(--pink);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .calculator-section h2 {
+            margin: 0;
+            color: var(--pink-dark);
+            font-family: "Playfair Display", serif;
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .section-description {
+            margin: 8px 0 23px;
+            color: var(--pink-muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* INPUTS */
+
+        .calculator-field-label,
+        .selection-field label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--pink-dark);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .calculator-select {
+            display: block;
+            width: 100%;
+            max-width: 470px;
+            min-height: 46px;
+            padding: 11px 14px;
+            border: 1px solid var(--pink-border);
+            border-radius: 10px;
+            outline: none;
+            background: white;
+            color: var(--pink-dark);
+            font-size: 13px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .calculator-select:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(201, 47, 111, .1);
+        }
+
+        /* MESSAGES */
+
+        .calculator-message {
+            padding: 13px 15px;
+            margin-top: 16px;
+            border: 1px solid var(--pink-border);
+            border-radius: 10px;
+            background: var(--pink-pale);
+            color: var(--pink-dark);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .calculator-message.error {
+            border-color: #f0c4cf;
+            background: #fff5f6;
+            color: #b42350;
+        }
+
+        .calculator-message.success {
+            border-color: #edc8d9;
+            background: #fff4f8;
+            color: #a31752;
+        }
+
+        .calculator-message:empty {
+            display: none;
+        }
+
+        /* AGGREGATE CARDS */
+
+        .aggregate-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .aggregate-card {
+            min-width: 0;
+            padding: 23px;
+            border: 1px solid var(--pink-border);
+            border-radius: 15px;
+            background: linear-gradient(145deg, #fffafd, #fff4f8);
+        }
+
+        .aggregate-card h3 {
+            margin: 0 0 8px;
+            color: var(--pink-dark);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .aggregate-card .aggregate-description {
+            margin: 0;
+            color: var(--pink-muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .aggregate-score {
+            margin: 17px 0 8px;
+            color: var(--pink);
+            font-size: 43px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .aggregate-status {
+            margin: 0;
+            color: var(--pink-muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* BREAKDOWNS */
+
+        .breakdown-block {
+            margin-top: 27px;
+        }
+
+        .breakdown-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .breakdown-heading h3 {
+            margin: 0;
+            color: var(--pink-dark);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .breakdown-heading span {
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: var(--pink-light);
+            color: var(--pink);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .result-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--pink-border);
+            border-radius: 12px;
+        }
+
+        .result-table {
+            width: 100%;
+            min-width: 440px;
+            border-collapse: collapse;
+        }
+
+        .result-table th,
+        .result-table td {
+            padding: 14px 15px;
+            border-bottom: 1px solid #f5e5ec;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        .result-table th {
+            background: #fff5f9;
+            color: var(--pink-dark);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .result-table td {
+            color: var(--pink-dark);
+        }
+
+        .result-table td:last-child {
+            font-weight: 800;
+        }
+
+        .result-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .result-table .empty-state {
+            padding: 20px;
+            color: var(--pink-muted);
+            text-align: center;
+        }
+
+        .breakdown-divider {
+            height: 1px;
+            margin: 28px 0;
+            background: linear-gradient(
+                to right,
+                transparent,
+                var(--pink-border),
+                transparent
+            );
+        }
+
+        /* BUTTONS */
+
+        .calculator-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+            margin-top: 22px;
+        }
+
+        .calculator-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 43px;
+            padding: 11px 17px;
+            border: 1px solid var(--pink);
+            border-radius: 10px;
+            background: var(--pink);
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform .2s, background .2s, box-shadow .2s;
+        }
+
+        .calculator-button i {
+            color: white;
+        }
+
+        .calculator-button:hover {
+            transform: translateY(-2px);
+            background: var(--pink-dark);
+            border-color: var(--pink-dark);
+            box-shadow: 0 5px 14px rgba(163, 23, 82, .15);
+        }
+
+        .calculator-button.secondary {
+            border-color: var(--pink-border);
+            background: white;
+            color: var(--pink);
+        }
+
+        .calculator-button.secondary i {
+            color: var(--pink);
+        }
+
+        .calculator-button.secondary:hover {
+            background: var(--pink-light);
+            border-color: var(--pink);
+        }
+
+        /* ELR2B2 */
+
+        .subject-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+            margin: 20px 0;
+        }
+
+        .selection-field {
+            min-width: 0;
+        }
+
+        .selection-field .calculator-select {
+            max-width: none;
+        }
+
+        .r2-summary-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .r2-summary-value {
+            margin-top: 12px;
+            color: var(--pink);
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.7;
+        }
+
+        /* HISTORY */
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--pink-border);
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .history-item:first-child {
+            padding-top: 0;
+        }
+
+        .history-title {
+            margin: 0 0 6px;
+            color: var(--pink-dark);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .history-date {
+            margin: 0;
+            color: var(--pink-muted);
+            font-size: 11px;
+        }
+
+        .history-scores {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 7px;
+        }
+
+        .history-score {
+            padding: 7px 10px;
+            border: 1px solid var(--pink-border);
+            border-radius: 8px;
+            background: var(--pink-pale);
+            color: var(--pink-dark);
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            padding: 15px 0;
+            color: var(--pink-muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* WHAT IF */
+
+        .whatif-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            overflow: hidden;
+            padding: 25px;
+            border: 1px solid var(--pink-border);
+            border-radius: 15px;
+            background: linear-gradient(115deg, #fff5f9, #fffafd);
+            color: var(--pink-dark);
+            text-decoration: none;
+            transition: transform .2s, box-shadow .2s, border-color .2s;
+        }
+
+        .whatif-link:hover {
+            transform: translateY(-3px);
+            border-color: #e9a9c4;
+            box-shadow: 0 9px 24px rgba(163, 23, 82, .09);
+        }
+
+        .whatif-link-content {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+        }
+
+        .whatif-icon {
+            display: flex;
+            flex: 0 0 48px;
+            width: 48px;
+            height: 48px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: var(--pink);
+            color: white;
+            font-size: 19px;
+        }
+
+        .whatif-icon i {
+            color: white;
+        }
+
+        .whatif-link h3 {
+            margin: 0 0 6px;
+            color: var(--pink-dark);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .whatif-link p {
+            margin: 0;
+            color: var(--pink-muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .whatif-arrow {
+            color: var(--pink);
+            font-size: 18px;
+            transition: transform .2s;
+        }
+
+        .whatif-link:hover .whatif-arrow {
+            transform: translateX(4px);
+        }
+
+        .dashboard-footer {
+            padding: 12px 0 25px;
+            text-align: center;
+        }
+
+        .dashboard-footer p {
+            color: var(--pink-muted);
+            font-size: 11px;
+        }
+
+        /* LOGOUT MODAL COLOUR OVERRIDES */
+
+        .score-calculator-page .logout-confirm h2,
+        .score-calculator-page .logout-confirm p {
+            color: var(--pink-dark);
+        }
+
+        .score-calculator-page .logout-confirm button {
+            font-family: "DM Sans", sans-serif;
+        }
+
+        /* SIDEBAR AND HEADER ICONS */
+
+        .score-calculator-page .menu-button i,
+        .score-calculator-page .notification-button i,
+        .score-calculator-page .sidebar-close i,
+        .score-calculator-page .menu-item i {
+            color: var(--pink);
+        }
+
+        .score-calculator-page .brand-logo h2 {
+            color: var(--pink-dark);
+            font-family: "Playfair Display", serif;
+        }
+
+        .score-calculator-page .username {
+            color: var(--pink-dark);
+        }
+
+        .score-calculator-page .menu-item b,
+        .score-calculator-page .menu-category-title,
+        .score-calculator-page .sidebar-heading span {
+            color: var(--pink-dark);
+        }
+
+        .score-calculator-page .logout-menu-item i {
+            color: var(--pink);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .score-calculator-page .calculator-main {
+                padding: 25px 18px;
+            }
+
+            .calculator-section {
+                padding: 24px 20px;
+            }
+
+            .calculator-hero {
+                padding: 34px 28px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .score-calculator-page .calculator-main {
+                padding: 18px 12px;
+            }
+
+            .calculator-hero {
+                padding: 28px 22px;
+                border-radius: 16px;
+            }
+
+            .calculator-section {
+                padding: 21px 16px;
+                border-radius: 14px;
+            }
+
+            .calculator-section h2 {
+                font-size: 20px;
+            }
+
+            .aggregate-grid,
+            .subject-selection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .aggregate-score {
+                font-size: 38px;
+            }
+
+            .history-item {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .history-scores {
+                justify-content: flex-start;
+            }
+
+            .whatif-link {
+                padding: 19px 16px;
+            }
+
+            .whatif-icon {
+                flex-basis: 42px;
+                width: 42px;
+                height: 42px;
+            }
+
+            .calculator-controls {
+                flex-direction: column;
+            }
+
+            .calculator-button {
+                width: 100%;
+            }
+        }
+
+        /* ELMAB3 breakdown and compact conversion reference */
+        #elmBreakdown { margin-top: 24px; }
+        .elm-table-wrap { overflow-x: auto; border: 1px solid #edc8da; border-radius: 12px; }
+        .elm-table { width: 100%; border-collapse: collapse; font-family: inherit; font-size: 14px; color: #8e2454; text-align: left; }
+        .elm-table th { background: #f4d6e5; color: #a31752; font-weight: 700; padding: 15px 20px; white-space: nowrap; }
+        .elm-table td { padding: 16px 20px; border-top: 1px solid #efd5e2; background: #fff8fb; vertical-align: middle; }
+        .elm-table tr:nth-child(even) td { background: #fceef5; }
+        .elm-table th:last-child, .elm-table td:last-child { text-align: center; }
+        .elm-component { display: inline-block; min-width: 36px; padding: 5px 9px; text-align: center; background: #f4d6e5; border-radius: 6px; font-weight: 700; }
+        .elm-level { display: inline-block; margin-left: 5px; font-size: 11px; font-weight: 600; color: #a31752; }
+        .elm-points { font-weight: 700; }
+        .elm-conversion { margin-top: 24px; max-width: 340px; }
+        .elm-conversion[hidden] { display: none !important; }
+        .elm-conversion h3 { font-size: 14px; color: #a31752; margin: 0 0 10px; }
+        .elm-mini-table { font-size: 12px; }
+        .elm-mini-table th, .elm-mini-table td { padding: 8px 14px; }
+        .elm-conversion p { font-size: 12px; color: #a31752; margin-top: 9px; }
+        @media(max-width:600px) { .elm-table:not(.elm-mini-table) th, .elm-table:not(.elm-mini-table) td { padding: 12px; } }
+    </style>
+</head>
+
+<body class="dashboard-page score-calculator-page">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <div class="header-left">
+
+            <button type="button"
+                    class="menu-button"
+                    id="menuToggle"
+                    aria-label="Open menu"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <a href="dashboard.html" class="brand-logo">
+                <div class="brand-logo-icon">
+                    <i class="fa-solid fa-chart-line" style="color:white;"></i>
+                </div>
+                <h2 style="font-family: ' Montserrat', sans-serif">EduMetrics<span>.</span></h2>
+            </a>
+
+        </div>
+
+        <div class="header-right">
+
+            <div class="profile" id="profileSection">
+
+                <a href="profile.html"
+                   class="profile-link"
+                   id="profileLink"
+                   aria-label="Open profile">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <i class="fa-solid fa-user" style="color:white;"></i>
+                    </div>
+
+                    <b class="username" id="username">Loading...</b>
+
+                </a>
+
+                <button type="button"
+                        class="dashboard-login-button"
+                        id="loginButton"
+                        hidden>
+                    Login
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- SIDEBAR -->
+    <aside class="menu-list" id="sidebar" aria-label="Main navigation">
+
+        <div class="sidebar-top">
+
+            <div class="sidebar-heading">
+                <span>MENU</span>
+
+                <button type="button"
+                        class="sidebar-close"
+                        id="sidebarClose"
+                        aria-label="Close menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="menu-category">
+                <span class="menu-category-title">OVERVIEW</span>
+
+                <nav class="sidebar-navigation">
+                    <a href="dashboard.html" class="menu-item">
+                        <i class="fa-solid fa-house"></i>
+                        <b>Dashboard</b>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="menu-category">
+                <span class="menu-category-title">ACADEMIC</span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="examresults.html" class="menu-item">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <b>Examination Results</b>
+                    </a>
+
+                    <a href="examcalendar.html" class="menu-item">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <b>Exam Calendar</b>
+                    </a>
+
+                    <a href="scorecalculator.html" class="menu-item active">
+                        <i class="fa-solid fa-calculator"></i>
+                        <b>Score Calculator</b>
+                    </a>
+
+                    <a href="subjectanalysis.html" class="menu-item">
+                        <i class="fa-solid fa-chart-column"></i>
+                        <b>Subject Analysis</b>
+                    </a>
+
+                    <a href="progresstracker.html" class="menu-item">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        <b>Progress Tracker</b>
+                    </a>
+
+                    <a href="reports.html" class="menu-item">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <b>Academic Reports</b>
+                    </a>
+
+                </nav>
+            </div>
+
+            <div class="menu-category">
+                <span class="menu-category-title">AI & INSIGHTS</span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="aipredictor.html" class="menu-item">
+                        <i class="fa-solid fa-brain"></i>
+                        <b>AI Predictor</b>
+                    </a>
+
+                    <a href="recommendations.html" class="menu-item">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <b>AI Recommendations</b>
+                    </a>
+
+                    <a href="whatifsimulator.html" class="menu-item">
+                        <i class="fa-solid fa-sliders"></i>
+                        <b>What-If Simulator</b>
+                    </a>
+
+                </nav>
+            </div>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="menu-category">
+                <span class="menu-category-title">ACCOUNT</span>
+
+                <nav class="sidebar-navigation">
+                    <a href="profile.html" class="menu-item">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <b>Profile & Settings</b>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <button type="button"
+                    class="menu-item logout-menu-item"
+                    id="logoutTrigger">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <b>Log out</b>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main calculator-main">
+
+        <div class="calculator-content">
+
+            <section class="calculator-hero">
+                <span class="overview-eyebrow">PLAN YOUR NEXT STEP</span>
+                <h1 style="font-weight: 800;letter-spacing: -0.8px;font-family: 'Montserrat', sans-serif;">Score Calculator</h1>
+                <p>
+                    Understand your aggregate scores, explore your admission
+                    options and plan your academic goals with EduMetrics.
+                </p>
+            </section>
+
+
+            <!-- 1. EXAMINATION SOURCE -->
+            <section class="calculator-section">
+
+                <div class="section-heading">
+                    <span class="section-number">01</span>
+                    <h2>Your Examination Results</h2>
+                </div>
+
+                <p class="section-description">
+                    Your aggregates are calculated using your latest complete
+                    examination. If your newest examination is incomplete,
+                    EduMetrics uses your most recent complete examination instead.
+                </p>
+
+                <label class="calculator-field-label" for="examSelector">
+                    Examination used for calculation
+                </label>
+
+                <select id="examSelector" class="calculator-select">
+                    <option value="">Loading examinations...</option>
+                </select>
+
+                <div id="examStatus" class="calculator-message">
+                    Retrieving your examination records...
+                </div>
+
+            </section>
+
+
+            <!-- 2. L1R4 / L1R5 -->
+            <section class="calculator-section" id="g3Aggregate">
+
+                <div class="section-heading">
+                    <span class="section-number">02</span>
+                    <h2>L1R4 and L1R5</h2>
+                </div>
+
+                <p class="section-description">
+                    Compare your aggregate scores using eligible subjects.
+                    Lower aggregate scores indicate a stronger result.
+                    Each aggregate has its own subject breakdown below.
+                </p>
+
+                <div class="aggregate-grid">
+
+                    <article class="aggregate-card">
+                        <h3>L1R4</h3>
+                        <p class="aggregate-description">
+                            English or Higher Mother Tongue, followed by four relevant subjects.
+                        </p>
+                        <div class="aggregate-score" id="l1r4Score">—</div>
+                        <p class="aggregate-status" id="l1r4Status">
+                            Waiting for examination results.
+                        </p>
+                    </article>
+
+                    <article class="aggregate-card">
+                        <h3>L1R5</h3>
+                        <p class="aggregate-description">
+                            English or Higher Mother Tongue, followed by five relevant subjects.
+                        </p>
+                        <div class="aggregate-score" id="l1r5Score">—</div>
+                        <p class="aggregate-status" id="l1r5Status">
+                            Waiting for examination results.
+                        </p>
+                    </article>
+
+                </div>
+
+
+                <!-- L1R4 BREAKDOWN -->
+                <div class="breakdown-block">
+
+                    <div class="breakdown-heading">
+                        <h3>L1R4 Subject Breakdown</h3>
+                        <span>5 SUBJECTS</span>
+                    </div>
+
+                    <div class="result-table-wrapper">
+                        <table class="result-table">
+                            <thead>
+                                <tr>
+                                    <th>Component</th>
+                                    <th>Subject</th>
+                                    <th>Grade</th>
+                                    <th>Points</th>
+                                </tr>
+                            </thead>
+                            <tbody id="l1r4Breakdown">
+                                <tr>
+                                    <td colspan="4" class="empty-state">
+                                        Your L1R4 breakdown will appear here.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <div class="breakdown-divider"></div>
+
+
+                <!-- L1R5 BREAKDOWN -->
+                <div class="breakdown-block">
+
+                    <div class="breakdown-heading">
+                        <h3>L1R5 Subject Breakdown</h3>
+                        <span>6 SUBJECTS</span>
+                    </div>
+
+                    <div class="result-table-wrapper">
+                        <table class="result-table">
+                            <thead>
+                                <tr>
+                                    <th>Component</th>
+                                    <th>Subject</th>
+                                    <th>Grade</th>
+                                    <th>Points</th>
+                                </tr>
+                            </thead>
+                            <tbody id="l1r5Breakdown">
+                                <tr>
+                                    <td colspan="4" class="empty-state">
+                                        Your L1R5 breakdown will appear here.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+        
+
+                <div id="aggregateMessage"
+                     class="calculator-message"
+                     aria-live="polite"></div>
+
+            </section>
+
+
+            <!-- 3. ELR2B2 -->
+            <section class="calculator-section" id="g3Poly">
+
+                <div class="section-heading">
+                    <span class="section-number">03</span>
+                    <h2>ELR2B2 Calculator</h2>
+                </div>
+
+                <p class="section-description">
+                    Select two course-relevant subjects. EduMetrics combines
+                    English, your two selected subjects and your best two
+                    remaining eligible subjects. Your selections are saved
+                    to your account.
+                </p>
+
+                <div class="subject-selection-grid">
+
+                    <div class="selection-field">
+                        <label for="r2SubjectOne">
+                            Course-relevant subject 1
+                        </label>
+
+                        <select id="r2SubjectOne" class="calculator-select">
+                            <option value="">Choose a subject</option>
+                        </select>
+                    </div>
+
+                    <div class="selection-field">
+                        <label for="r2SubjectTwo">
+                            Course-relevant subject 2
+                        </label>
+
+                        <select id="r2SubjectTwo" class="calculator-select">
+                            <option value="">Choose a subject</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="calculator-controls">
+
+                    <button type="button"
+                            class="calculator-button"
+                            id="saveR2Subjects">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save R2 Subjects
+                    </button>
+
+
+
+                </div>
+
+                <div class="aggregate-grid" style="margin-top:22px;">
+
+                    <article class="aggregate-card">
+                        <h3>ELR2B2 Aggregate</h3>
+                        <p class="aggregate-description">
+                            Your calculated course aggregate.
+                        </p>
+                        <div class="aggregate-score" id="elr2b2Score">—</div>
+                        <p class="aggregate-status" id="elr2b2Status">
+                            Select your two relevant subjects to begin.
+                        </p>
+                    </article>
+
+                    <article class="aggregate-card r2-summary-card">
+                        <h3>Your Saved R2 Selections</h3>
+                        <p class="aggregate-description">
+                            These selections are remembered when you return to this page.
+                        </p>
+                        <div class="r2-summary-value" id="r2Summary">
+                            No subjects selected yet.
+                        </div>
+                    </article>
+
+                </div>
+
+                <div id="elr2b2Breakdown" class="breakdown-block"></div>
+
+                <div id="elr2b2Message"
+                     class="calculator-message"
+                     aria-live="polite"></div>
+
+            </section>
+
+
+            <section class="calculator-section" id="elmSection" style="display:none">
+<div class="section-heading"><span class="section-number">02</span><h2>ELMAB3 Calculator</h2></div>
+<p class="section-description">English, Mathematics and three best remaining subjects, using G2-equivalent grades.</p>
+<article class="aggregate-card"><h3>Gross ELMAB3</h3><div class="aggregate-score" id="elmScore">—</div><p id="elmStatus" class="aggregate-status"></p></article>
+<div id="elmBreakdown" class="breakdown-block"></div>
+<div id="elmConversion" class="elm-conversion" hidden>
+<h3>G3 to G2 Grade Conversion</h3>
+<div class="elm-table-wrap"><table class="elm-table elm-mini-table"><thead><tr><th>G3 grade</th><th>G2 equivalent</th></tr></thead><tbody><tr><td>A1, A2, B3</td><td>1</td></tr><tr><td>B4, C5, C6</td><td>2</td></tr><tr><td>D7</td><td>3</td></tr><tr><td>E8</td><td>4</td></tr><tr><td>F9</td><td>5</td></tr></tbody></table></div>
+<p>Native G2 grades remain unchanged.</p></div>
+</section>
+<section class="calculator-section" id="pfpSection" style="display:none">
+<div class="section-heading"><span class="section-number">03</span><h2>PFP Pathway Assessment</h2></div>
+<p class="section-description">Indicative academic screening using the supplied cluster examples. Gross cap: 12; English and Mathematics: Grade 3 or better; relevant subject: Grade 3 or better (assumed for screening); two other subjects: Grade 4 or better. Not an admission decision.</p>
+<div id="pfpResults"></div>
+<p class="section-description">Mixed G2/G3 pathway expansion begins AY2028. CCA bonus points (up to 2) do not reduce the gross eligibility cap. Diploma-specific requirements and final AY2028 MER must be checked separately.</p>
+<a href="https://www.moe.gov.sg/post-secondary/admissions/pse/pfp" target="_blank" rel="noopener">Check MOE PFP requirements</a>
+</section>
+<!-- 4. HISTORY -->
+            <section class="calculator-section">
+
+                <div class="section-heading">
+                    <span class="section-number">04</span>
+                    <h2>Calculation History</h2>
+                </div>
+
+                <p class="section-description">
+                    Your calculations are automatically updated from your examination records.
+                    Scores for the same examination appear together according to your profile stream.
+                </p>
+
+                <div id="calculationHistory">
+                    <p class="empty-state">Loading calculation history...</p>
+                </div>
+
+            </section>
+
+
+            <!-- 5. WHAT IF -->
+            <section class="calculator-section">
+
+                <a href="whatifsimulator.html" class="whatif-link">
+
+                    <div class="whatif-link-content">
+
+                        <div class="whatif-icon">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+
+                        <div>
+                            <h3>Explore What-If Scenarios</h3>
+                            <p>
+                                Experiment with different subject grades
+                                and discover how they could affect your aggregate.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right whatif-arrow"></i>
+
+                </a>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>EduMetrics · Track. Analyse. Achieve.</p>
+            </footer>
+
+        </div>
+
+    </main>
+
+
+    <!-- LOGOUT CONFIRMATION -->
+    <div class="logout-overlay" id="logoutOverlay">
+
+        <div class="logout-confirm">
+
+            <div class="logout-modal-icon">
+                <i class="fa-solid fa-right-from-bracket"
+                   style="color:#b94f7f;"></i>
+            </div>
+
+            <h2 class="logout-title">Log out from EduMetrics?</h2>
+
+            <p>Are you sure you want to log out of your account?</p>
+
+            <div class="logout-buttons">
+
+                <button type="button" class="cancel" id="cancelLogout">
+                    Cancel
+                </button>
+
+                <button type="button"
+                        class="confirm-logout"
+                        id="confirmLogout">
+                    Log out
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FIREBASE AND CALCULATOR LOGIC -->
+    <script type="module">
+
+        import { auth, db } from "./firebase.js";
+
+        import {
+            doc,
+            getDoc,
+            collection,
+            getDocsFromServer,
+            deleteDoc,
+            setDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        import {
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+
+        // ==========================================
+        // ELEMENTS
+        // ==========================================
+
+        const username = document.getElementById("username");
+        const loginButton = document.getElementById("loginButton");
+        const profileAvatar = document.getElementById("profileAvatar");
+        const profileLink = document.getElementById("profileLink");
+
+        const sidebar = document.getElementById("sidebar");
+        const menuToggle = document.getElementById("menuToggle");
+        const sidebarClose = document.getElementById("sidebarClose");
+        const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+        const logoutTrigger = document.getElementById("logoutTrigger");
+        const logoutOverlay = document.getElementById("logoutOverlay");
+        const cancelLogout = document.getElementById("cancelLogout");
+        const confirmLogout = document.getElementById("confirmLogout");
+
+        const examSelector = document.getElementById("examSelector");
+        const examStatus = document.getElementById("examStatus");
+
+        const l1r4Score = document.getElementById("l1r4Score");
+        const l1r5Score = document.getElementById("l1r5Score");
+
+        const l1r4Status = document.getElementById("l1r4Status");
+        const l1r5Status = document.getElementById("l1r5Status");
+
+        const l1r4Breakdown = document.getElementById("l1r4Breakdown");
+        const l1r5Breakdown = document.getElementById("l1r5Breakdown");
+
+        const aggregateMessage = document.getElementById("aggregateMessage");
+
+        const r2SubjectOne = document.getElementById("r2SubjectOne");
+        const r2SubjectTwo = document.getElementById("r2SubjectTwo");
+
+        const elr2b2Score = document.getElementById("elr2b2Score");
+        const elr2b2Status = document.getElementById("elr2b2Status");
+        const r2Summary = document.getElementById("r2Summary");
+
+        const elr2b2Breakdown = document.getElementById("elr2b2Breakdown");
+        const elr2b2Message = document.getElementById("elr2b2Message");
+
+        const calculationHistory = document.getElementById("calculationHistory");
+
+
+        // ==========================================
+        // STATE
+        // ==========================================
+
+        let currentUser = null;
+        let elmMode = false;
+        let sbbMode = false;
+        let profileSubjects = [];
+        let examinations = [];
+        let selectedExam = null;
+
+        let lastAggregateCalculation = null;
+        let lastELR2B2Calculation = null;
+
+        const GRADE_POINTS = {
+            "A1": 1,
+            "A2": 2,
+            "B3": 3,
+            "B4": 4,
+            "C5": 5,
+            "C6": 6,
+            "D7": 7,
+            "E8": 8,
+            "F9": 9
+        };
+
+
+        // ==========================================
+        // GENERAL HELPERS
+        // ==========================================
+
+        function escapeHTML(value) {
+            return String(value ?? "")
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+        }
+
+        function normaliseName(value) {
+            return String(value || "")
+                .trim()
+                .replace(/\s+/g, " ")
+                .toLowerCase();
+        }
+
+        function normaliseSubjectName(subject) {
+
+            if (typeof subject === "string") {
+                return subject.trim();
+            }
+
+            return (
+                subject?.subject ||
+                subject?.name ||
+                subject?.title ||
+                ""
+            ).trim();
+        }
+
+        function getSubjectStream(subject) {
+
+            if (typeof subject === "string") {
+                return "G3";
+            }
+
+            return String(
+                subject?.stream ||
+                subject?.level ||
+                "G3"
+            ).toUpperCase();
+        }
+
+        function getSubjectCategory(name, storedCategory = "") {
+
+            const value = String(storedCategory).toLowerCase();
+
+            if (value.includes("humanities")) return "humanities";
+            if (value.includes("math")) return "math";
+            if (value.includes("science")) return "science";
+
+            const subject = name.toLowerCase();
+
+            if (
+                subject.includes("humanities") ||
+                subject.includes("history") ||
+                subject.includes("geography") ||
+                subject.includes("social studies")
+            ) {
+                return "humanities";
+            }
+
+            if (
+                subject.includes("math") ||
+                subject.includes("mathematics")
+            ) {
+                return "math";
+            }
+
+            if (
+                subject.includes("science") ||
+                subject.includes("biology") ||
+                subject.includes("chemistry") ||
+                subject.includes("physics")
+            ) {
+                return "science";
+            }
+
+            return "other";
+        }
+
+        function isEnglish(name) {
+            return /^english$/i.test(name.trim());
+        }
+
+        function isHigherMotherTongue(name) {
+            return /higher\s*(chinese|malay|tamil)/i.test(name);
+        }
+
+        function isMotherTongue(name) {
+            return /^(chinese|malay|tamil)$/i.test(name.trim());
+        }
+
+        function getMotherTongueLanguage(name) {
+            return name.match(/(chinese|malay|tamil)/i)?.[0]?.toLowerCase() || null;
+        }
+
+        function isReligiousKnowledge(name) {
+            return /religious knowledge/i.test(name);
+        }
+
+        function getGradeValue(item) {
+
+            return String(
+                item?.aggregateGrade ||
+                item?.grade ||
+                item?.mark ||
+                ""
+            ).trim().toUpperCase();
+        }
+
+        function getGradePoints(item) {
+
+            const grade = getGradeValue(item);
+
+            return GRADE_POINTS[grade] ?? null;
+        }
+
+        function isMotherTongueBGradeEligible(result) {
+
+            const grade = String(result.grade || "").toUpperCase();
+
+            // Mother Tongue B is counted only when Merit or Pass is recorded.
+            if (grade === "MERIT" || grade === "PASS") {
+                return true;
+            }
+
+            return false;
+        }
+
+        function isEligible(result) {
+
+            if (!result || !result.name) return false;
+            if (isReligiousKnowledge(result.name)) return false;
+
+            // Only G3 results are converted into the G3 grade-point scale.
+            if (result.stream === "G2") return false;
+
+            if (result.points === null) return false;
+
+            if (isMotherTongue(result.name)) {
+                return isMotherTongueBGradeEligible(result);
+            }
+
+            return true;
+        }
+
+
+        // ==========================================
+        // SIDEBAR
+        // ==========================================
+
+        function openSidebar() {
+            sidebar.classList.add("open");
+            sidebarBackdrop.classList.add("visible");
+            menuToggle.setAttribute("aria-expanded", "true");
+            document.body.classList.add("sidebar-open");
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove("open");
+            sidebarBackdrop.classList.remove("visible");
+            menuToggle.setAttribute("aria-expanded", "false");
+            document.body.classList.remove("sidebar-open");
+        }
+
+        menuToggle.addEventListener("click", openSidebar);
+        sidebarClose.addEventListener("click", closeSidebar);
+        sidebarBackdrop.addEventListener("click", closeSidebar);
+
+        document.querySelectorAll(".sidebar-navigation .menu-item")
+            .forEach(item => {
+                item.addEventListener("click", closeSidebar);
+            });
+
+
+        // ==========================================
+        // PREPARE EXAMINATION RESULTS
+        // ==========================================
+
+        function prepareExamResults(exam) {
+
+            const results = [];
+
+            const examSubjects = Array.isArray(exam.subjects)
+                ? exam.subjects
+                : [];
+
+            for (const item of examSubjects) {
+
+                const name = normaliseSubjectName(item);
+
+                if (!name) continue;
+
+                const grade = elmMode ? String(item.grade ?? "").trim().toUpperCase() : getGradeValue(item);
+                const points = getGradePoints(item);
+
+                const profileSubject = profileSubjects.find(subject =>
+                    normaliseName(subject.name) === normaliseName(name)
+                );
+
+                const stream = String(
+                    item?.level ||
+                    item?.stream ||
+                    profileSubject?.stream ||
+                    "G3"
+                ).toUpperCase();
+
+                results.push({
+                    name,
+                    grade: grade || "—",
+                    points,
+                    category: getSubjectCategory(
+                        name,
+                        item?.category || ""
+                    ),
+                    stream
+                });
+            }
+
+            return results;
+        }
+
+
+        // ==========================================
+        // EXAMINATION COMPLETENESS
+        // ==========================================
+
+        function isCompleteExam(exam) {
+
+            if (!profileSubjects.length) return false;
+
+            const results = prepareExamResults(exam);
+
+            return profileSubjects.every(subject => {
+
+                const matchingResult = results.find(result =>
+                    normaliseName(result.name) === normaliseName(subject.name)
+                );
+
+                return Boolean(
+                    matchingResult &&
+                    matchingResult.grade !== "—"
+                );
+            });
+        }
+
+        function getExamDate(exam) {
+
+            if (!exam.date) return 0;
+
+            const date = new Date(exam.date).getTime();
+
+            return Number.isNaN(date) ? 0 : date;
+        }
+
+        const EXAM_ORDER = ["OVERALL", "WA1", "WA2", "WA3", "WA4", "EOY", "PRELIM", "O_LEVEL", "N_LEVEL", "SBB_NATIONAL"];
+        function stage(exam) { return EXAM_ORDER.indexOf(exam.type); }
+        function latestFirst(a, b) {
+            return Number(b.year || 0) - Number(a.year || 0) || stage(b) - stage(a) || getExamDate(b) - getExamDate(a);
+        }
+        function sortExaminations() {
+            examinations.sort((a,b) => Number(b.year || 0) - Number(a.year || 0) || stage(a) - stage(b) || getExamDate(a) - getExamDate(b));
+        }
+        function getCompleteExaminations() { return examinations.filter(isCompleteExam); }
+        function annualGrade(mark, level) {
+            const bounds = level === "G2" ? [[75,"1"],[70,"2"],[65,"3"],[60,"4"],[50,"5"],[0,"6"]] : [[75,"A1"],[70,"A2"],[65,"B3"],[60,"B4"],[55,"C5"],[50,"C6"],[45,"D7"],[40,"E8"],[0,"F9"]];
+            return bounds.find(([minimum]) => mark >= minimum)[1];
+        }
+        function buildOverallExams(structure) {
+            if (typeof structure?.hasWA4 !== "boolean") return [];
+            const types = ["WA1","WA2","WA3",...(structure.hasWA4 ? ["WA4"] : []),"EOY"];
+            const weights = types.map(type => structure.weightings?.[type]);
+            if (weights.some(w => typeof w !== "number" || !Number.isFinite(w) || w < 0 || w > 100) || Math.abs(weights.reduce((a,b)=>a+b,0)-100)>0.000001) return [];
+            const groups = new Map();
+            for (const exam of examinations) {
+                if (!types.includes(exam.type) || !exam.year || !exam.level) continue;
+                const key = `${exam.year}-${exam.level}`;
+                if (!groups.has(key)) groups.set(key, []);
+                groups.get(key).push(exam);
+            }
+            const overall = [];
+            for (const [key, exams] of groups) {
+                const matches = types.map(type => exams.filter(e => e.type === type));
+                if (matches.some(m => m.length !== 1 || !isCompleteExam(m[0]))) continue;
+                const parts = matches.map(m => m[0]);
+                const subjects = [];
+                for (const subject of profileSubjects) {
+                    const rows = parts.map(e => e.subjects.find(r => normaliseName(normaliseSubjectName(r)) === normaliseName(subject.name)));
+                    if (rows.some(r => !r || typeof r.mark !== "number" || !Number.isFinite(r.mark) || r.mark < 0 || r.mark > 100)) break;
+                    const levels = rows.map(r => String(r.level || r.stream || subject.stream).toUpperCase());
+                    if (levels.some(l => l !== levels[0])) break;
+                    const mark = Number(rows.reduce((sum,r,i) => sum + r.mark * weights[i]/100,0).toFixed(2));
+                    const grade = annualGrade(mark, levels[0]);
+                    const aggregateGrade = parts[0].stream === "SBB" && levels[0] === "G3" ? ({A1:"1",A2:"1",B3:"1",B4:"2",C5:"2",C6:"2",D7:"3",E8:"4",F9:"5"}[grade]) : grade;
+                    subjects.push({name:subject.name,level:levels[0],mark,grade,aggregateGrade});
+                }
+                if (subjects.length && subjects.length === profileSubjects.length) overall.push({id:`overall-${key}`,type:"OVERALL",year:parts[0].year,level:parts[0].level,subjects});
+            }
+            return overall;
+        }
+
+        // ==========================================
+        // LOAD STUDENT DATA
+        // ==========================================
+
+        async function loadStudentData(user) {
+
+            const userRef = doc(db, "users", user.uid);
+            const userSnapshot = await getDoc(userRef);
+
+            if (!userSnapshot.exists()) {
+                throw new Error("Your student profile could not be found.");
+            }
+
+            const userData = userSnapshot.data();
+            elmMode = ["G2","SBB"].includes(String(userData.stream || "G3").toUpperCase());
+            sbbMode = String(userData.stream || "G3").toUpperCase() === "SBB";
+            document.getElementById("elmConversion").hidden = !sbbMode;
+            for (const id of ["g3Aggregate","g3Poly"]) document.getElementById(id).style.display = elmMode ? "none" : "";
+            for (const id of ["elmSection","pfpSection"]) document.getElementById(id).style.display = elmMode ? "" : "none";
+
+            const firstName = (
+                userData.fullName ||
+                user.displayName ||
+                user.email ||
+                "Student"
+            ).split(" ")[0];
+
+            username.textContent = firstName;
+
+            loginButton.hidden = true;
+            username.hidden = false;
+            profileAvatar.hidden = false;
+            profileLink.hidden = false;
+
+            profileSubjects = (userData.subjects || [])
+                .map(subject => ({
+                    name: normaliseSubjectName(subject),
+                    stream: typeof subject === "string" && userData.stream === "G2" ? "G2" : getSubjectStream(subject)
+                }))
+                .filter(subject => subject.name);
+
+            const examRef = collection(
+                db,
+                "users",
+                user.uid,
+                "examinations"
+            );
+
+            const examSnapshot = await getDocsFromServer(examRef);
+
+            examinations = examSnapshot.docs.map(examDoc => ({
+                id: examDoc.id,
+                ...examDoc.data()
+            }));
+
+            examinations.push(...buildOverallExams(userData.examStructure));
+            sortExaminations();
+
+            populateExamSelector();
+            if (!elmMode) { populateR2Options(); await loadSavedR2Subjects(); }
+
+            // Automatically calculate both aggregate types on page load.
+            calculateAggregates();
+            calculateELR2B2(false);
+
+            await loadCalculationHistory(user);
+        }
+
+
+        // ==========================================
+        // EXAM SELECTOR
+        // ==========================================
+
+        function populateExamSelector() {
+
+            const completeExams = getCompleteExaminations();
+
+            examSelector.innerHTML = "";
+
+            if (!completeExams.length) {
+
+                examSelector.innerHTML =
+                    `<option value="">No complete examination found</option>`;
+
+                examStatus.textContent =
+                    "No examination contains results for every subject in your profile. Please complete your examination records first.";
+
+                examStatus.className = "calculator-message error";
+
+                selectedExam = null;
+                resetAggregateDisplays();
+                return;
+            }
+
+            const latestComplete = [...completeExams].sort(latestFirst)[0];
+
+            completeExams.forEach(exam => {
+
+                const option = document.createElement("option");
+
+                option.value = exam.id;
+
+                option.textContent =
+                    `${exam.type || "Examination"} ${exam.year || ""}` +
+                    (exam.date ? ` · ${exam.date}` : "");
+
+                examSelector.appendChild(option);
+            });
+
+            examSelector.value = latestComplete.id;
+            selectedExam = latestComplete;
+
+            const latestOverall = [...examinations].filter(e => e.type !== "OVERALL").sort(latestFirst)[0];
+
+            if (latestOverall && latestOverall.id !== latestComplete.id) {
+
+                examStatus.textContent =
+                    `Your latest examination (${latestOverall.type || "Examination"}) is incomplete. Using ${latestComplete.type || "Examination"} ${latestComplete.year || ""} instead.`;
+
+            } else {
+
+                examStatus.textContent =
+                    `Using your latest complete examination: ${latestComplete.type || "Examination"} ${latestComplete.year || ""}.`;
+            }
+
+            examStatus.className = "calculator-message";
+        }
+
+        examSelector.addEventListener("change", function() {
+
+            selectedExam = examinations.find(
+                exam => exam.id === examSelector.value
+            ) || null;
+
+            examStatus.textContent = selectedExam ? `Using ${selectedExam.type} ${selectedExam.year}.` : "No examination selected.";
+            calculateAggregates();
+            calculateELR2B2(false);
+        });
+
+
+        // ==========================================
+        // RESET AGGREGATE DISPLAYS
+        // ==========================================
+
+        function resetAggregateDisplays() {
+
+            l1r4Score.textContent = "—";
+            l1r5Score.textContent = "—";
+
+            l1r4Status.textContent = "Waiting for examination results.";
+            l1r5Status.textContent = "Waiting for examination results.";
+
+            l1r4Breakdown.innerHTML =
+                `<tr><td colspan="4" class="empty-state">No L1R4 results available.</td></tr>`;
+
+            l1r5Breakdown.innerHTML =
+                `<tr><td colspan="4" class="empty-state">No L1R5 results available.</td></tr>`;
+
+            lastAggregateCalculation = null;
+        }
+
+
+        // ==========================================
+        // AGGREGATE SUBJECT HELPERS
+        // ==========================================
+
+        function getAggregateSubjects() {
+
+            if (!selectedExam) return [];
+
+            return prepareExamResults(selectedExam)
+                .filter(isEligible)
+                .sort((a, b) => a.points - b.points);
+        }
+
+        function chooseL1(subjects) {
+
+            const english = subjects.find(item =>
+                isEnglish(item.name)
+            );
+
+            const higherMT = subjects
+                .filter(item => isHigherMotherTongue(item.name))
+                .sort((a, b) => a.points - b.points)[0];
+
+            if (!english) return higherMT || null;
+            if (!higherMT) return english;
+
+            return english.points <= higherMT.points
+                ? english
+                : higherMT;
+        }
+
+        function removeChosenSubjects(subjects, chosen) {
+
+            const chosenNames = new Set(
+                chosen.map(item => normaliseName(item.name))
+            );
+
+            return subjects.filter(item =>
+                !chosenNames.has(normaliseName(item.name))
+            );
+        }
+
+        function removeSameMotherTongueLanguage(subjects, l1) {
+
+            const language = getMotherTongueLanguage(l1.name);
+
+            if (!language) return subjects;
+
+            return subjects.filter(item => {
+
+                const otherLanguage = getMotherTongueLanguage(item.name);
+
+                return otherLanguage !== language;
+            });
+        }
+
+
+        // ==========================================
+        // CALCULATE L1R4 / L1R5
+        // ==========================================
+
+        function calculateL1R(subjects, numberOfR) {
+
+            const l1 = chooseL1(subjects);
+
+            if (!l1) {
+                return {
+                    score: null,
+                    subjects: [],
+                    reason: "An English or Higher Mother Tongue result is required."
+                };
+            }
+
+            const selected = [l1];
+
+            let remaining = removeChosenSubjects(subjects, selected);
+
+            remaining = removeSameMotherTongueLanguage(remaining, l1);
+
+            // R1: Best Humanities.
+            const humanities = remaining
+                .filter(item => item.category === "humanities")
+                .sort((a, b) => a.points - b.points)[0];
+
+            if (humanities) {
+                selected.push(humanities);
+            }
+
+            remaining = removeChosenSubjects(subjects, selected);
+
+            remaining = removeSameMotherTongueLanguage(remaining, l1);
+
+            // R2: Best Mathematics or Science.
+            const mathScience = remaining
+                .filter(item =>
+                    item.category === "math" ||
+                    item.category === "science"
+                )
+                .sort((a, b) => a.points - b.points)[0];
+
+            if (mathScience) {
+                selected.push(mathScience);
+            }
+
+            remaining = removeChosenSubjects(subjects, selected);
+
+            remaining = removeSameMotherTongueLanguage(remaining, l1);
+
+            // R3: Best remaining Humanities, Mathematics or Science.
+            const r3 = remaining
+                .filter(item =>
+                    ["humanities", "math", "science"].includes(item.category)
+                )
+                .sort((a, b) => a.points - b.points)[0];
+
+            if (r3 && selected.length < numberOfR + 1) {
+                selected.push(r3);
+            }
+
+            remaining = removeChosenSubjects(subjects, selected);
+
+            remaining = removeSameMotherTongueLanguage(remaining, l1);
+
+            // Remaining R subjects: best eligible subjects.
+            while (
+                selected.length < numberOfR + 1 &&
+                remaining.length > 0
+            ) {
+
+                remaining.sort((a, b) => a.points - b.points);
+
+                selected.push(remaining.shift());
+
+                remaining = removeChosenSubjects(subjects, selected);
+            }
+
+            if (selected.length < numberOfR + 1) {
+
+                return {
+                    score: null,
+                    subjects: selected,
+                    reason: `Not enough eligible subjects for L1R${numberOfR}.`
+                };
+            }
+
+            return {
+                score: selected.reduce(
+                    (total, item) => total + item.points,
+                    0
+                ),
+                subjects: selected,
+                reason: ""
+            };
+        }
+
+
+        // ==========================================
+        // RENDER BREAKDOWN TABLE
+        // ==========================================
+
+        function renderAggregateBreakdown(target, result) {
+
+            if (!result.subjects.length) {
+
+                target.innerHTML =
+                    `<tr><td colspan="4" class="empty-state">No eligible results available.</td></tr>`;
+
+                return;
+            }
+
+            target.innerHTML = result.subjects.map((subject, index) => {
+
+                const component = index === 0
+                    ? "L1"
+                    : `R${index}`;
+
+                return `
+                    <tr>
+                        <td>${component}</td>
+                        <td>${escapeHTML(subject.name)}</td>
+                        <td>${escapeHTML(subject.grade)}</td>
+                        <td>${subject.points}</td>
+                    </tr>
+                `;
+
+            }).join("");
+        }
+
+
+        // ==========================================
+        // DISPLAY L1R4 / L1R5
+        // ==========================================
+
+
+        function elmCandidates(exam) {
+            const mapping = {A1:1,A2:1,B3:1,B4:2,C5:2,C6:2,D7:3,E8:4,F9:5,"9":5};
+            const unique = new Map();
+            for (const r of prepareExamResults(exam)) {
+                if (isReligiousKnowledge(r.name) || /^(cca|co.curricular activities)$/i.test(r.name)) continue;
+                const points = r.stream === "G2" && /^[1-6]$/.test(r.grade) ? Number(r.grade) : r.stream === "G3" ? mapping[r.grade] : null;
+                if (!points) continue;
+                const name = normaliseName(r.name);
+                const key = /^(higher |lower )?(chinese|malay|tamil|mother tongue)( language)?$/i.test(name) ? "mother tongue" : /^(english|english language)$/.test(name) ? "english" : /^(e[- ]?math(s|ematics)?|math(s|ematics)?)$/.test(name) ? "mathematics" : name;
+                if (!unique.has(key) || unique.get(key).points > points) unique.set(key,{...r,points,key});
+            }
+            return [...unique.values()].sort((a,b)=>a.points-b.points || a.name.localeCompare(b.name));
+        }
+        function calculateElm(exam, relevant = null) {
+            if (!exam) return {score:null,subjects:[]};
+            const rows = elmCandidates(exam), el = rows.find(r=>r.key === "english"), ma = rows.find(r=>r.key === "mathematics");
+            const rest = rows.filter(r=>r!==el && r!==ma);
+            if (!el || !ma || rest.length<3) return {score:null,subjects:[]};
+            let best = rest.slice(0,3);
+            if (relevant) {
+                const rel = rest.find(r=>relevant.test(r.name) && r.points<=3);
+                if (!rel) return {score:null,subjects:[]};
+                best = [rel,...rest.filter(r=>r!==rel && r.points<=4).slice(0,2)];
+                if (best.length<3 || el.points>3 || ma.points>3) return {score:null,subjects:[]};
+            }
+            const subjects = [el,ma,...best];
+            return {score:subjects.reduce((sum,r)=>sum+r.points,0),subjects};
+        }
+        function renderElm() {
+            const result = calculateElm(selectedExam);
+            document.getElementById("elmScore").textContent = result.score ?? "—";
+            document.getElementById("elmStatus").textContent = result.score === null ? "Requires English, Mathematics and three other eligible results." : result.score<=12 ? "Meets gross aggregate cap of 12." : "Above gross aggregate cap of 12.";
+            document.getElementById("elmBreakdown").innerHTML = result.subjects.length ? `<div class="elm-table-wrap"><table class="elm-table"><thead><tr><th>Component</th><th>Subject</th>${sbbMode?"<th>Original grade</th>":""}<th>G2 points</th></tr></thead><tbody>${result.subjects.map((r,i)=>`<tr><td><span class="elm-component">${["EL","MA","B1","B2","B3"][i]}</span></td><td>${escapeHTML(r.name)}${sbbMode?` <span class="elm-level">${escapeHTML(r.stream)}</span>`:""}</td>${sbbMode?`<td>${escapeHTML(r.grade)}</td>`:""}<td class="elm-points">${r.points}</td></tr>`).join("")}</tbody></table></div>` : "";
+            const clusters = [["Sciences",/science|chemistry|biology|physics|nutrition|^nfs$|design.*technology|^d&t$/i],["Design, Engineering & Technology",/science|chemistry|biology|physics|design.*technology|^d&t$|^art$/i],["Humanities, Art, Media and Business",/geography|history|humanities|literature|principles of account/i]];
+            document.getElementById("pfpResults").innerHTML = clusters.map(([name,pattern])=>{const c=calculateElm(selectedExam,pattern);return `<article class="aggregate-card" style="margin-bottom:14px"><h3>${escapeHTML(name)}</h3><p class="aggregate-status">${c.score===null?"Required subject combination not demonstrated":c.score<=12?"Meets indicative academic screening":"Above gross cap"}</p>${c.score===null?"":`<p>Cluster aggregate: ${c.score}</p><p>${c.subjects.map(r=>escapeHTML(r.name)+" ("+r.points+")").join(" · ")}</p>`}</article>`;}).join("");
+        }
+
+        function calculateAggregates() {
+            if (elmMode) { renderElm(); return; }
+
+            if (!selectedExam) {
+                resetAggregateDisplays();
+                return;
+            }
+
+            const subjects = getAggregateSubjects();
+
+            const l1r4 = calculateL1R(subjects, 4);
+            const l1r5 = calculateL1R(subjects, 5);
+
+            l1r4Score.textContent = l1r4.score ?? "—";
+            l1r5Score.textContent = l1r5.score ?? "—";
+
+            l1r4Status.textContent = l1r4.reason ||
+                "Five subjects included in this calculation.";
+
+            l1r5Status.textContent = l1r5.reason ||
+                "Six subjects included in this calculation.";
+
+            renderAggregateBreakdown(l1r4Breakdown, l1r4);
+            renderAggregateBreakdown(l1r5Breakdown, l1r5);
+
+            lastAggregateCalculation = {
+                examId: selectedExam.id,
+                examName: `${selectedExam.type || "Examination"} ${selectedExam.year || ""}`,
+                l1r4,
+                l1r5
+            };
+
+            aggregateMessage.textContent =
+                "Your aggregates are calculated automatically using the selected examination.";
+
+            aggregateMessage.className = "calculator-message";
+        }
+
+
+
+
+        // ==========================================
+        // HISTORY DOCUMENT
+        // ==========================================
+
+        function getHistoryDocumentRef(examId) {
+
+            return doc(
+                db,
+                "users",
+                currentUser.uid,
+                "aggregateHistory",
+                examId
+            );
+        }
+
+
+        // ==========================================
+        // SAVE L1R4 / L1R5
+        // ==========================================
+
+        // ==========================================
+        // ELR2B2 OPTIONS
+        // ==========================================
+
+        function populateR2Options() {
+
+            r2SubjectOne.innerHTML =
+                `<option value="">Choose a subject</option>`;
+
+            r2SubjectTwo.innerHTML =
+                `<option value="">Choose a subject</option>`;
+
+            profileSubjects.forEach(subject => {
+
+                const optionOne = document.createElement("option");
+                const optionTwo = document.createElement("option");
+
+                optionOne.value = subject.name;
+                optionTwo.value = subject.name;
+
+                optionOne.textContent = subject.name;
+                optionTwo.textContent = subject.name;
+
+                r2SubjectOne.appendChild(optionOne);
+                r2SubjectTwo.appendChild(optionTwo);
+            });
+        }
+
+
+        // ==========================================
+        // LOAD SAVED R2 SUBJECTS
+        // ==========================================
+
+        async function loadSavedR2Subjects() {
+
+            const settingsRef = doc(
+                db,
+                "users",
+                currentUser.uid,
+                "aggregateSettings",
+                "elr2b2"
+            );
+
+            const snapshot = await getDoc(settingsRef);
+
+            if (!snapshot.exists()) {
+                updateR2Summary();
+                return;
+            }
+
+            const saved = snapshot.data();
+
+            r2SubjectOne.value = saved.subjectOne || "";
+            r2SubjectTwo.value = saved.subjectTwo || "";
+
+            updateR2Summary();
+        }
+
+
+        // ==========================================
+        // R2 SUMMARY
+        // ==========================================
+
+        function updateR2Summary() {
+
+            const one = r2SubjectOne.value;
+            const two = r2SubjectTwo.value;
+
+            if (one && two) {
+                r2Summary.textContent = `${one} + ${two}`;
+            } else {
+                r2Summary.textContent =
+                    "Choose two different course-relevant subjects.";
+            }
+        }
+
+        function onR2Change() {
+            updateR2Summary();
+            calculateELR2B2(false);
+            loadCalculationHistory(currentUser);
+        }
+        r2SubjectOne.addEventListener("change", onR2Change);
+        r2SubjectTwo.addEventListener("change", onR2Change);
+
+
+        // ==========================================
+        // SAVE R2 SUBJECTS
+        // ==========================================
+
+        document.getElementById("saveR2Subjects")
+            .addEventListener("click", async function() {
+
+                if (!currentUser) return;
+
+                const one = r2SubjectOne.value;
+                const two = r2SubjectTwo.value;
+
+                if (!one || !two || one === two) {
+
+                    elr2b2Message.textContent =
+                        "Please select two different subjects.";
+
+                    elr2b2Message.className =
+                        "calculator-message error";
+
+                    return;
+                }
+
+                try {
+
+                    await setDoc(
+                        doc(
+                            db,
+                            "users",
+                            currentUser.uid,
+                            "aggregateSettings",
+                            "elr2b2"
+                        ),
+                        {
+                            subjectOne: one,
+                            subjectTwo: two,
+                            updatedAt: serverTimestamp()
+                        },
+                        { merge: true }
+                    );
+
+                    updateR2Summary();
+
+                    elr2b2Message.textContent =
+                        "Your R2 subjects have been saved successfully.";
+
+                    elr2b2Message.className =
+                        "calculator-message success";
+
+                    // Recalculate immediately using the newly saved selections.
+                    calculateELR2B2(false);
+                    await loadCalculationHistory(currentUser);
+
+                } catch (error) {
+
+                    console.error("R2 save error:", error);
+
+                    elr2b2Message.textContent =
+                        "Unable to save your R2 selections.";
+
+                    elr2b2Message.className =
+                        "calculator-message error";
+                }
+            });
+
+
+        // ==========================================
+        // ELR2B2 CALCULATION
+        // ==========================================
+
+        function calculateELR2B2(saveResult = false) {
+            if (elmMode) return;
+
+            lastELR2B2Calculation = null;
+            elr2b2Message.textContent = "";
+            if (!selectedExam) {
+                elr2b2Score.textContent = "—";
+                elr2b2Status.textContent = "Waiting for examination results.";
+                elr2b2Breakdown.innerHTML = "";
+                return;
+            }
+
+            const one = r2SubjectOne.value;
+            const two = r2SubjectTwo.value;
+
+            if (!one || !two || one === two) {
+
+                elr2b2Score.textContent = "—";
+
+                elr2b2Status.textContent =
+                    "Choose two different course-relevant subjects.";
+
+                elr2b2Breakdown.innerHTML = "";
+
+                lastELR2B2Calculation = null;
+
+                return;
+            }
+
+            const subjects = getAggregateSubjects();
+
+            const english = subjects.find(item =>
+                isEnglish(item.name)
+            );
+
+            if (!english) {
+
+                showELR2B2Error(
+                    "An eligible English result is required for ELR2B2."
+                );
+
+                return;
+            }
+
+            const first = subjects.find(item =>
+                normaliseName(item.name) === normaliseName(one)
+            );
+
+            const second = subjects.find(item =>
+                normaliseName(item.name) === normaliseName(two)
+            );
+
+            if (!first || !second) {
+
+                showELR2B2Error(
+                    "Both selected subjects need eligible grades in this examination."
+                );
+
+                return;
+            }
+
+            if (
+                normaliseName(first.name) === normaliseName(english.name) ||
+                normaliseName(second.name) === normaliseName(english.name)
+            ) {
+
+                showELR2B2Error(
+                    "English is already counted as the first component. Choose two other subjects."
+                );
+
+                return;
+            }
+
+            const chosen = [english, first, second];
+
+            let remaining = removeChosenSubjects(subjects, chosen);
+
+            // Avoid counting the same Mother Tongue language twice.
+            const chosenLanguages = new Set(
+                chosen
+                    .map(item => getMotherTongueLanguage(item.name))
+                    .filter(Boolean)
+            );
+
+            remaining = remaining.filter(item => {
+
+                const language = getMotherTongueLanguage(item.name);
+
+                return !language || !chosenLanguages.has(language);
+            });
+
+            remaining.sort((a, b) => a.points - b.points);
+
+            if (remaining.length < 2) {
+
+                showELR2B2Error(
+                    "Not enough additional eligible subjects are available."
+                );
+
+                return;
+            }
+
+            const bestTwo = remaining.slice(0, 2);
+
+            const finalSubjects = [...chosen, ...bestTwo];
+
+            const score = finalSubjects.reduce(
+                (total, item) => total + item.points,
+                0
+            );
+
+            elr2b2Score.textContent = score;
+
+            elr2b2Status.textContent =
+                "Five subjects included in this calculation.";
+
+            elr2b2Breakdown.innerHTML = `
+                <div class="breakdown-heading">
+                    <h3>ELR2B2 Subject Breakdown</h3>
+                    <span>5 SUBJECTS</span>
+                </div>
+
+                <div class="result-table-wrapper">
+                    <table class="result-table">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Subject</th>
+                                <th>Grade</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            ${finalSubjects.map((item, index) => {
+
+                                let component = "Best remaining";
+
+                                if (index === 0) component = "English";
+                                if (index === 1 || index === 2) component = "R2";
+
+                                return `
+                                    <tr>
+                                        <td>${component}</td>
+                                        <td>${escapeHTML(item.name)}</td>
+                                        <td>${escapeHTML(item.grade)}</td>
+                                        <td>${item.points}</td>
+                                    </tr>
+                                `;
+
+                            }).join("")}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            lastELR2B2Calculation = {
+                examId: selectedExam.id,
+                examName: `${selectedExam.type || "Examination"} ${selectedExam.year || ""}`,
+                score,
+                subjects: finalSubjects
+            };
+
+
+        }
+
+
+        // ==========================================
+        // ELR2B2 ERROR DISPLAY
+        // ==========================================
+
+        function showELR2B2Error(message) {
+
+            elr2b2Score.textContent = "—";
+            elr2b2Status.textContent = message;
+            elr2b2Breakdown.innerHTML = "";
+
+            lastELR2B2Calculation = null;
+
+            elr2b2Message.textContent = message;
+            elr2b2Message.className = "calculator-message error";
+        }
+
+
+        // ==========================================
+        // SAVE ELR2B2 TO SAME EXAM HISTORY DOCUMENT
+        // ==========================================
+
+        let historyQueue = Promise.resolve();
+        function loadCalculationHistory(user) {
+            if (!user) return Promise.resolve();
+            historyQueue = historyQueue.catch(console.error).then(() => syncHistory(user));
+            return historyQueue;
+        }
+
+        async function syncHistory(user) {
+            if (currentUser?.uid !== user.uid) return;
+            try {
+                const historyRef = collection(db, "users", user.uid, "aggregateHistory");
+                const snapshot = await getDocsFromServer(historyRef);
+                if (currentUser?.uid !== user.uid) return;
+                const originalExam = selectedExam;
+                const history = [];
+                const subjectFields = items => items.map(({name, grade, points}) => ({name, grade, points}));
+                // Reuse the existing calculation rules for every complete exam.
+                try {
+                    for (const exam of getCompleteExaminations()) {
+                        if (elmMode) {
+                            const elm = calculateElm(exam);
+                            if (elm.score !== null) history.push({examId:exam.id,examName:`${exam.type} ${exam.year}`,elmab3:elm.score,elmab3Subjects:elm.subjects.map(({name,grade,points,stream})=>({name,grade,points,stream})),aggregateType:"ELMAB3"});
+                            continue;
+                        }
+                        selectedExam = exam;
+                        calculateAggregates();
+                        calculateELR2B2(false);
+                        const {l1r4, l1r5} = lastAggregateCalculation;
+                        const el = lastELR2B2Calculation;
+                        if (l1r4.score === null && l1r5.score === null && !el) continue;
+                        history.push({examId: exam.id, examName: `${exam.type || "Examination"} ${exam.year || ""}`,
+                            l1r4: l1r4.score, l1r5: l1r5.score, elr2b2: el?.score ?? null,
+                            l1r4Subjects: subjectFields(l1r4.subjects), l1r5Subjects: subjectFields(l1r5.subjects),
+                            elr2b2Subjects: subjectFields(el?.subjects || [])});
+                    }
+                } finally {
+                    selectedExam = originalExam;
+                    calculateAggregates();
+                    calculateELR2B2(false);
+                }
+                const validIds = new Set(history.map(item => item.examId));
+                const old = new Map(snapshot.docs.map(item => [item.id, item.data()]));
+                const writes = [];
+                for (const item of history) {
+                    const previous = old.get(item.examId);
+                    if (previous && Object.keys(item).every(key => JSON.stringify(previous[key]) === JSON.stringify(item[key]))) continue;
+                    writes.push(setDoc(doc(historyRef, item.examId), {...item, updatedAt: serverTimestamp()}, {merge:true}));
+                }
+                // Remove obsolete and duplicate derived records, never source examinations.
+                for (const item of snapshot.docs) {
+                    if (!validIds.has(item.id) && (!elmMode || !examinations.some(e=>e.id===item.id))) writes.push(deleteDoc(item.ref));
+                }
+                if (!history.length) {
+                    calculationHistory.innerHTML = `<p class="empty-state">No calculations available. Add a complete examination to begin.</p>`;
+                } else {
+                calculationHistory.innerHTML = "";
+
+                const list = document.createElement("div");
+                list.className = "history-list";
+
+                history.forEach(item => {
+
+                    const entry = document.createElement("article");
+                    entry.className = "history-item";
+
+                    const details = document.createElement("div");
+
+                    const heading = document.createElement("h3");
+                    heading.className = "history-title";
+                    heading.textContent =
+                        item.examName ||
+                        item.type ||
+                        "Aggregate calculation";
+
+                    const date = document.createElement("p");
+                    date.className = "history-date";
+
+                    const timestamp =
+                        item.updatedAt?.toDate?.() ||
+                        item.createdAt?.toDate?.();
+
+                    date.textContent = timestamp
+                        ? `Last updated: ${timestamp.toLocaleDateString("en-SG", {
+                            day: "numeric",
+                            month: "short",
+                            year: "numeric"
+                        })}`
+                        : "Saved calculation";
+
+                    details.append(heading, date);
+
+                    const scores = document.createElement("div");
+                    scores.className = "history-scores";
+
+                    const scoreFields = elmMode ? [["ELMAB3",item.elmab3]] : [
+                        ["L1R4", item.l1r4],
+                        ["L1R5", item.l1r5],
+                        ["ELR2B2", item.elr2b2]
+                    ];
+
+                    scoreFields.forEach(([label, value]) => {
+
+                        if (value === undefined || value === null) {
+                            return;
+                        }
+
+                        const badge = document.createElement("span");
+                        badge.className = "history-score";
+                        badge.textContent = `${label}: ${value}`;
+
+                        scores.appendChild(badge);
+                    });
+
+                    if (!scores.children.length) {
+
+                        const badge = document.createElement("span");
+                        badge.className = "history-score";
+                        badge.textContent = "No score recorded";
+
+                        scores.appendChild(badge);
+                    }
+
+                    entry.append(details, scores);
+                    list.appendChild(entry);
+                });
+
+                calculationHistory.appendChild(list);
+                }
+                const outcomes = await Promise.allSettled(writes);
+                if (outcomes.some(result => result.status === "rejected")) {
+                    (elmMode ? document.getElementById("elmStatus") : aggregateMessage).textContent = "Scores are current, but some history changes could not be saved. Refresh to retry.";
+                    aggregateMessage.className = "calculator-message error";
+                }
+
+            } catch (error) {
+
+                console.error("History error:", error);
+
+                calculationHistory.innerHTML =
+                    `<p class="empty-state">Unable to load calculation history. Please try again later.</p>`;
+            }
+        }
+
+
+        // ==========================================
+        // LOGIN STATE
+        // ==========================================
+
+        onAuthStateChanged(auth, async user => {
+
+            currentUser = user;
+            examinations = [];
+            selectedExam = null;
+
+            if (user) {
+
+                loginButton.hidden = true;
+                username.hidden = false;
+                profileAvatar.hidden = false;
+                profileLink.hidden = false;
+
+                try {
+
+                    await loadStudentData(user);
+
+                } catch (error) {
+
+                    console.error("Score calculator loading error:", error);
+
+                    examStatus.textContent =
+                        "Unable to load your academic information. Please refresh the page.";
+
+                    examStatus.className =
+                        "calculator-message error";
+                }
+
+            } else {
+
+                username.hidden = true;
+                profileAvatar.hidden = true;
+                profileLink.hidden = true;
+
+                loginButton.hidden = false;
+
+                loginButton.onclick = () => {
+                    window.location.href = "login.html";
+                };
+
+                examStatus.textContent =
+                    "Please log in to access your examination results.";
+
+                examStatus.className =
+                    "calculator-message error";
+
+                calculationHistory.innerHTML =
+                    `<p class="empty-state">Log in to view your saved calculations.</p>`;
+
+                resetAggregateDisplays();
+                if (elmMode) renderElm();
+
+                elr2b2Score.textContent = "—";
+                elr2b2Status.textContent =
+                    "Log in to calculate your ELR2B2 aggregate.";
+
+                r2Summary.textContent =
+                    "Log in to access your saved selections.";
+
+                elr2b2Breakdown.innerHTML = "";
+            }
+
+        });
+
+
+        // ==========================================
+        // LOGOUT
+        // ==========================================
+
+        logoutTrigger.addEventListener("click", function() {
+            logoutOverlay.classList.add("show");
+            closeSidebar();
+        });
+
+        cancelLogout.addEventListener("click", function() {
+            logoutOverlay.classList.remove("show");
+        });
+
+        logoutOverlay.addEventListener("click", function(event) {
+
+            if (event.target === logoutOverlay) {
+                logoutOverlay.classList.remove("show");
+            }
+        });
+
+        confirmLogout.addEventListener("click", async function() {
+
+            try {
+
+                await signOut(auth);
+                logoutOverlay.classList.remove("show");
+
+            } catch (error) {
+
+                console.error("Logout error:", error);
+
+                alert("Unable to log out. Please try again.");
+            }
+        });
+
+
+        // ==========================================
+        // KEYBOARD
+        // ==========================================
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+                closeSidebar();
+                logoutOverlay.classList.remove("show");
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

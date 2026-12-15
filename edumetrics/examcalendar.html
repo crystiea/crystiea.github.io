@@ -1,0 +1,2134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduMetrics | Exam Calendar</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fff7fa;
+            margin: 0;
+            font-family: 'DM Sans', Arial, sans-serif;
+            color: #49313d;
+        }
+
+        .calendar-page {
+            min-height: 100vh;
+            padding: 45px 25px;
+        }
+
+        .calendar-container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .calendar-heading {
+            margin-bottom: 30px;
+        }
+
+        .calendar-heading span {
+            color: #c34f82;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .calendar-heading h1 {
+            color: #a92f68;
+            font-size: 34px;
+            margin: 10px 0;
+        }
+
+        .calendar-heading p {
+            color: #927b87;
+            font-size: 15px;
+        }
+
+        /* CALENDAR */
+
+        .calendar-card {
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 8px 35px rgba(190, 80, 130, 0.10);
+            border: 1px solid #f5dce7;
+        }
+
+        .calendar-top {
+            background: linear-gradient(135deg, #d65d91, #ad3970);
+            padding: 30px;
+            color: white;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .calendar-month h2 {
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .calendar-month p {
+            font-size: 13px;
+            margin: 7px 0 0;
+            opacity: 0.85;
+        }
+
+        .calendar-navigation {
+            display: flex;
+            gap: 10px;
+        }
+
+        .calendar-navigation button {
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(255,255,255,.4);
+            border-radius: 12px;
+            background: rgba(255,255,255,.16);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: .2s;
+        }
+
+        .calendar-navigation button:hover:not(:disabled) {
+            background: white;
+            color: #b43d76;
+        }
+
+        .calendar-navigation button:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+        /* GRID */
+
+        .calendar-grid {
+            padding: 20px;
+        }
+
+        .calendar-weekdays,
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+        }
+
+        .calendar-weekdays div {
+            text-align: center;
+            padding: 15px 3px;
+            color: #bd5484;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .calendar-day {
+            min-height: 105px;
+            padding: 10px;
+            border: 1px solid #f8eaf0;
+            background: white;
+            text-align: left;
+            cursor: pointer;
+            position: relative;
+            transition: .2s;
+            color: #513d48;
+            font-family: inherit;
+        }
+
+        .calendar-day:hover:not(:disabled) {
+            background: #fff0f6;
+            border-color: #e7a3c1;
+        }
+
+        .calendar-day:disabled {
+            cursor: not-allowed;
+        }
+
+        .calendar-day.empty {
+            background: #fffafd;
+            cursor: default;
+        }
+
+        .day-number {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .calendar-day.today {
+            background: #fff0f6;
+            outline: 2px solid #d65d91;
+            outline-offset: -2px;
+        }
+
+        .calendar-day.selected {
+            background: #fce0ec;
+            outline: 2px solid #bd4d80;
+            outline-offset: -2px;
+        }
+
+        .calendar-day.past {
+            color: #c9bfc5;
+            background: #fcfafb;
+        }
+
+        .calendar-day:disabled .exam-indicator {
+            opacity: .8;
+        }
+
+        .exam-indicator {
+            display: block;
+            margin-top: 9px;
+            padding: 5px 6px;
+            border-radius: 6px;
+            background: #f8d6e5;
+            color: #a42e65;
+            font-size: 10px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .today-label {
+            display: block;
+            font-size: 9px;
+            color: #c34f82;
+            margin-top: 4px;
+            font-weight: 800;
+        }
+
+        /* SELECTED DATE */
+
+        .selected-date-panel {
+            margin-top: 25px;
+            background: white;
+            border: 1px solid #f3d9e5;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(190,80,130,.06);
+        }
+
+        .selected-date-panel h3 {
+            margin: 0 0 7px;
+            color: #a92f68;
+            font-size: 20px;
+        }
+
+        .selected-date-panel > p {
+            color: #927b87;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .selected-exam {
+            background: #fff3f8;
+            border: 1px solid #f3d9e5;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+
+        .selected-exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .selected-exam strong {
+            color: #a92f68;
+            font-size: 15px;
+        }
+
+        .selected-exam small {
+            display: block;
+            margin-top: 6px;
+            color: #927b87;
+        }
+
+        .exam-card-actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .exam-card-actions button {
+            border: none;
+            border-radius: 7px;
+            padding: 7px 10px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .exam-card-actions button:hover {
+            opacity: .8;
+            transform: translateY(-1px);
+        }
+
+        .exam-edit-button {
+            background: #f8dce9;
+            color: #a92f68;
+        }
+
+        .exam-delete-button {
+            background: #fff0f0;
+            color: #c34f62;
+        }
+        .selected-exam strong {
+            color: #a92f68;
+        }
+
+        .selected-exam small {
+            display: block;
+            margin-top: 5px;
+            color: #927b87;
+        }
+
+        .calendar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .calendar-action {
+            border: none;
+            padding: 12px 19px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .add-exam {
+            background: #d65d91;
+            color: white;
+        }
+
+        .edit-exam {
+            background: #f8dce9;
+            color: #a92f68;
+        }
+
+        .remove-exam {
+            background: #fff0f0;
+            color: #c34f62;
+        }
+
+        .calendar-action:hover {
+            transform: translateY(-2px);
+            opacity: .9;
+        }
+
+        /* EDITOR */
+
+        .exam-editor {
+            display: none;
+            margin-top: 22px;
+            padding: 22px;
+            background: #fff7fa;
+            border: 1px solid #f0d3e0;
+            border-radius: 13px;
+        }
+
+        .exam-editor.show {
+            display: block;
+        }
+
+        .exam-editor h3 {
+            color: #a92f68;
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e8c8d7;
+            border-radius: 9px;
+            background: white;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #d65d91;
+            box-shadow: 0 0 0 3px #fce5ef;
+        }
+
+        .editor-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .save-exam {
+            background: #bd427a;
+            color: white;
+        }
+
+        .cancel-exam {
+            background: #eee3e9;
+            color: #765e6b;
+        }
+
+        .calendar-message {
+            display: none;
+            padding: 12px;
+            border-radius: 9px;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .calendar-message.show {
+            display: block;
+        }
+
+        .calendar-message.error {
+            background: #fff0f0;
+            color: #b43c50;
+        }
+
+        .calendar-message.success {
+            background: #edf9f0;
+            color: #32784a;
+        }
+
+        .calendar-legend {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            padding: 0 5px;
+            color: #927b87;
+            font-size: 12px;
+        }
+
+        .legend-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        .pink-dot {
+            background: #d65d91;
+        }
+
+        .exam-dot {
+            background: #f0a9c5;
+        }
+
+        .calendar-footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #a58e9a;
+            font-size: 12px;
+        }
+
+        @media(max-width: 650px) {
+
+            .calendar-page {
+                padding: 25px 12px;
+            }
+
+            .calendar-heading h1 {
+                font-size: 26px;
+            }
+
+            .calendar-top {
+                padding: 20px;
+            }
+
+            .calendar-month h2 {
+                font-size: 22px;
+            }
+
+            .calendar-grid {
+                padding: 7px;
+            }
+
+            .calendar-day {
+                min-height: 75px;
+                padding: 5px;
+            }
+
+            .calendar-weekdays div {
+                font-size: 10px;
+            }
+
+            .day-number {
+                font-size: 12px;
+            }
+
+            .exam-indicator {
+                font-size: 8px;
+                padding: 4px;
+            }
+
+        }
+    
+        .overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}.overview-stat{background:white;border:1px solid #f3d9e5;border-radius:16px;padding:20px;color:#a92f68}.overview-stat strong{display:block;font-size:23px;margin:10px 0}.overview-stat small{color:#927b87}.form-group select,.form-group textarea{width:100%;padding:12px;border:1px solid #e8c8d7;border-radius:9px;background:white;color:#a92f68;font:inherit}.calendar-navigation button:hover i{color:#a92f68!important}.upcoming-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #f3d9e5}.upcoming-row button{background:#fff0f6;border:1px solid #f3d9e5;border-radius:8px;padding:8px;color:#a92f68;cursor:pointer}.calendar-heading{background:linear-gradient(120deg,#d65d91,#a31752);padding:30px;border-radius:20px}.calendar-heading h1,.calendar-heading p,.calendar-heading span{color:white}.calendar-page i{color:inherit}@media(max-width:650px){.overview-grid{grid-template-columns:1fr}.calendar-top{flex-wrap:wrap}}
+    
+        .calendar-page, .calendar-page :is(h1,h2,h3,p,button,input,select,textarea,label,strong,small,span) {font-family: 'Montserrat', system-ui, sans-serif;}
+        .calendar-page {font-size:13px;line-height:1.6;}
+        .calendar-heading h1 {font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.7px;line-height:1.25;}
+        .calendar-heading p {font-size:13px;font-weight:500;}
+        .calendar-month h2 {font-size:23px;font-weight:750;letter-spacing:-.5px;}
+        .overview-stat strong {font-size:20px;font-weight:800;line-height:1.35;}
+        .overview-stat small {font-size:12px;font-weight:600;}
+        .selected-date-panel {padding:24px;border-radius:20px;}
+        .panel-heading {display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+        .panel-heading h3 {font-size:18px;font-weight:800;letter-spacing:-.4px;margin:0;line-height:1.4;}
+        .panel-icon,.exam-symbol {display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:13px;background:#fbe2ee;color:#a31752;font-size:18px;}
+        .panel-heading p {margin:4px 0 0;color:#866575;font-size:12px;font-weight:500;}
+        #upcomingList {display:grid;gap:12px;}
+        .upcoming-row,.selected-exam {background:linear-gradient(110deg,#fff3f8,#fff);border:1px solid #efd1df;border-radius:15px;padding:15px;box-shadow:0 3px 10px #a3175208;}
+        .upcoming-row {justify-content:flex-start;flex-wrap:wrap;}
+        .exam-date-tile {flex:0 0 58px;display:grid;justify-items:center;align-content:center;min-height:66px;border-radius:12px;background:#f8dce9;color:#a31752;line-height:1.2;padding:7px;}
+        .exam-date-tile strong {font-size:23px;font-weight:800;}
+        .exam-date-tile small {font-size:10px;font-weight:800;letter-spacing:1px;}
+        .exam-info {flex:1;min-width:130px;overflow-wrap:anywhere;}
+        .exam-info strong {display:block;color:#a31752;font-size:15px;font-weight:750;}
+        .exam-info small {display:block;color:#866575;font-size:12px;font-weight:500;margin-top:4px;}
+        .exam-type-tag,.exam-countdown {display:inline-flex;align-items:center;gap:5px;border-radius:7px;background:#f8dce9;color:#a31752;font-size:11px;font-weight:750;padding:4px 9px;}
+        .exam-countdown {background:#fff0f6;white-space:nowrap;}
+        .upcoming-row button,.exam-card-actions button {font-family:inherit;font-weight:700;padding:9px 12px;border-radius:9px;}
+        .selected-exam-header {align-items:center;gap:12px;}
+        .selected-exam .exam-info strong {font-size:15px;}
+        .calendar-actions {margin-top:16px;}
+        .calendar-action.add-exam {background:linear-gradient(120deg,#d65d91,#b52c69);box-shadow:0 4px 12px #b52c6920;}
+        .calendar-page button:focus-visible {outline:2px solid #a31752;outline-offset:3px;}
+        @media(max-width:650px){.selected-date-panel{padding:16px}.panel-heading h3{font-size:16px}.exam-card-actions{margin-left:56px}.upcoming-row{gap:9px}.exam-countdown{margin-left:67px}.calendar-month h2{font-size:20px}}
+
+    </style>
+
+</head>
+
+
+<body class="dashboard-page">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <div class="header-left">
+
+            <button type="button"
+                    class="menu-button"
+                    id="menuToggle"
+                    aria-label="Open menu"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars" style="color: #b94f7f;"></i>
+
+            </button>
+
+            <a href="dashboard.html" class="brand-logo">
+
+                <div class="brand-logo-icon">
+                    <i class="fa-solid fa-chart-line" style="color: white;"></i>
+                </div>
+
+                <h2>EduMetrics<span>.</span></h2>
+
+            </a>
+
+        </div>
+
+        <div class="header-right">
+
+            <!-- NOTIFICATIONS -->
+            <div class="notification-container">
+
+                <button type="button"
+                        class="notification-button"
+                        id="notificationToggle"
+                        aria-label="Notifications">
+
+                    <i class="fa-regular fa-bell" style="color: #b94f7f;"></i>
+
+                </button>
+
+                <div class="notification-box" id="notificationBox">
+
+                    <div class="notification-header">
+
+                        <div>
+                            <h3>Notifications</h3>
+                            <p>Your latest updates</p>
+                        </div>
+
+                        <i class="fa-regular fa-bell" style="color: #b94f7f;"></i>
+
+                    </div>
+
+                    <div class="notification-content" id="notificationContent">
+
+                        <div class="notification-empty">
+
+                            <i class="fa-regular fa-bell-slash" style="color: #b94f7f;"></i>
+
+                            <b>You're all caught up!</b>
+
+                            <p>
+                                New notifications will appear here when available.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PROFILE -->
+            <div class="profile" id="profileSection">
+
+                <a href="profile.html"
+                   class="profile-link"
+                   id="profileLink"
+                   aria-label="Open profile">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <i class="fa-solid fa-user" style="color: white;"></i>
+                    </div>
+
+                    <b class="username" id="username">Loading...</b>
+
+                </a>
+
+                <button type="button"
+                        class="dashboard-login-button"
+                        id="loginButton"
+                        hidden>
+                    Login
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- SIDEBAR -->
+    <aside class="menu-list"
+          id="sidebar"
+          aria-label="Main navigation">
+
+        <div class="sidebar-top">
+
+            <div class="sidebar-heading">
+
+                <span>MENU</span>
+
+                <button type="button"
+                        class="sidebar-close"
+                        id="sidebarClose"
+                        aria-label="Close menu">
+
+                    <i class="fa-solid fa-xmark" style="color: #b94f7f;"></i>
+
+                </button>
+
+            </div>
+
+            <!-- OVERVIEW -->
+            <div class="menu-category">
+
+                <span class="menu-category-title">OVERVIEW</span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="dashboard.html" class="menu-item">
+
+                        <i class="fa-solid fa-house" style="color: #b94f7f;"></i>
+
+                        <b>Dashboard</b>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <!-- ACADEMIC -->
+            <div class="menu-category">
+
+                <span class="menu-category-title">ACADEMIC</span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="examresults.html" class="menu-item">
+
+                        <i class="fa-solid fa-clipboard-list" style="color: #b94f7f;"></i>
+
+                        <b>Examination Results</b>
+
+                    </a>
+
+                    <a href="examcalendar.html"
+                       class="menu-item active"
+                       aria-current="page">
+
+                        <i class="fa-solid fa-calendar-days" style="color: #b94f7f;"></i>
+
+                        <b>Exam Calendar</b>
+
+                    </a>
+
+                    <a href="scorecalculator.html" class="menu-item">
+
+                        <i class="fa-solid fa-calculator" style="color: #b94f7f;"></i>
+
+                        <b>Score Calculator</b>
+
+                    </a>
+
+                    <a href="subjectanalysis.html" class="menu-item">
+
+                        <i class="fa-solid fa-chart-column" style="color: #b94f7f;"></i>
+
+                        <b>Subject Analysis</b>
+
+                    </a>
+
+                    <a href="progresstracker.html" class="menu-item">
+
+                        <i class="fa-solid fa-arrow-trend-up" style="color: #b94f7f;"></i>
+
+                        <b>Progress Tracker</b>
+
+                    </a>
+
+                    <a href="reports.html" class="menu-item">
+
+                        <i class="fa-solid fa-file-lines" style="color: #b94f7f;"></i>
+
+                        <b>Academic Reports</b>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <!-- AI & INSIGHTS -->
+            <div class="menu-category">
+
+                <span class="menu-category-title">AI & INSIGHTS</span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="aipredictor.html" class="menu-item">
+
+                        <i class="fa-solid fa-brain" style="color: #b94f7f;"></i>
+
+                        <b>AI Predictor</b>
+
+                    </a>
+
+                    <a href="recommendations.html" class="menu-item">
+
+                        <i class="fa-solid fa-lightbulb" style="color: #b94f7f;"></i>
+
+                        <b>AI Recommendations</b>
+
+                    </a>
+
+                    <a href="whatifsimulator.html" class="menu-item">
+
+                        <i class="fa-solid fa-sliders" style="color: #b94f7f;"></i>
+
+                        <b>What-If Simulator</b>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </div>
+
+        <!-- ACCOUNT -->
+        <div class="sidebar-bottom">
+
+            <div class="menu-category">
+
+                <span class="menu-category-title">ACCOUNT</span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="profile.html" class="menu-item">
+
+                        <i class="fa-solid fa-user-gear" style="color: #b94f7f;"></i>
+
+                        <b>Profile & Settings</b>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <button type="button"
+                    class="menu-item logout-menu-item"
+                    id="logoutTrigger">
+
+                <i class="fa-solid fa-arrow-right-from-bracket" style="color: #b94f7f;"></i>
+
+                <b>Log out</b>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+
+    <main class="calendar-page">
+
+        <div class="calendar-container">
+
+            <div class="calendar-heading">
+
+                <span>YOUR ACADEMIC SCHEDULE</span>
+
+                <h1>Exam Calendar</h1>
+
+                <p>
+                    Plan ahead, organise your examination dates
+                    and stay prepared.
+                </p>
+
+            </div>
+
+
+            <section class="overview-grid" id="overview"></section>
+            <!-- CALENDAR -->
+            <section class="calendar-card">
+
+                <div class="calendar-top">
+
+                    <div class="calendar-month">
+
+                        <h2 id="monthTitle" style="color: white;">Loading...</h2>
+
+                        <p style="color: white;">YOUR EXAMINATION CALENDAR</p>
+
+                    </div>
+
+                    <div class="calendar-navigation"><button type="button" id="todayButton" style="width:auto;padding:0 12px">Today</button>
+
+                        <button type="button"
+                                id="previousMonth"
+                                aria-label="Previous month"
+                                disabled>
+
+                            <i class="fa-solid fa-chevron-left" style="color: white;"></i>
+
+                        </button>
+
+                        <button type="button"
+                                id="nextMonth"
+                                aria-label="Next month">
+
+                            <i class="fa-solid fa-chevron-right" style="color: white;"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="calendar-grid">
+
+                    <div class="calendar-weekdays">
+
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+
+                    </div>
+
+
+                    <div class="calendar-days" id="calendarDays">
+
+                        <p>Loading calendar...</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <div class="calendar-legend">
+
+                <span>
+                    <span class="legend-dot pink-dot"></span>
+                    Today
+                </span>
+
+                <span>
+                    <span class="legend-dot exam-dot"></span>
+                    Examination scheduled
+                </span>
+
+            </div>
+
+
+            <!-- SELECTED DATE -->
+
+            <section class="selected-date-panel">
+
+                <div class="panel-heading"><span class="panel-icon"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i></span><div><h3 id="selectedDateTitle">Select a date</h3><p id="selectedDateDescription">Select a day on the calendar to manage your exams.</p></div></div>
+
+                <div id="selectedExam"></div>
+
+                <div class="calendar-actions" id="calendarActions">
+
+                    <button type="button"
+                            class="calendar-action add-exam"
+                            id="addExamButton"
+                            hidden>
+
+                        <i class="fa-solid fa-plus" style="color: white;"></i>
+                        Add Another Exam
+
+                    </button>
+
+                </div>
+
+
+                <!-- EXAM EDITOR -->
+
+                <div class="exam-editor" id="examEditor">
+
+                    <h3 id="editorTitle">Add an examination</h3>
+
+                    <form id="examForm">
+
+                        <div class="form-group">
+
+                            <label for="examName">
+                                Examination name
+                            </label>
+
+                            <select id="examName" required></select>
+                        </div>
+                        <div class="form-group"><label for="examSubject">Subject / paper</label><select id="examSubject" required></select></div>
+                        <div class="form-group"><label for="examDate">Examination date</label><input type="date" id="examDate" required></div>
+                        <div class="form-group"><label for="examTime">Time (optional)</label><input type="time" id="examTime"></div>
+                        <div class="form-group"><label for="examNotes">Topics tested / notes (optional)</label><textarea id="examNotes" maxlength="1000" rows="3"></textarea></div>
+                        <div class="editor-buttons">
+
+                            <button type="submit"
+                                    class="calendar-action save-exam"
+                                    id="saveExamButton">
+
+                                <i class="fa-solid fa-floppy-disk" style="color: white;"></i>
+                                Save Exam
+
+                            </button>
+
+                            <button type="button"
+                                    class="calendar-action cancel-exam"
+                                    id="cancelExamButton">
+
+                                Cancel
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <div class="calendar-message" id="calendarMessage"></div>
+
+            </section>
+
+
+            <section class="selected-date-panel"><div class="panel-heading"><span class="panel-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><div><h3>Upcoming Examinations</h3><p>Plan ahead and stay on top of your next papers.</p></div></div><div id="upcomingList"></div></section>
+            <footer class="calendar-footer">
+                EduMetrics · Track. Analyse. Achieve.
+            </footer>
+
+        </div>
+
+    </main>
+
+
+    <!-- FIREBASE -->
+
+    <script type="module">
+
+        import { auth, db } from "./firebase.js";
+
+        import {
+            collection,
+            addDoc,
+            getDocs,
+            getDoc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            doc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+
+        // ==========================================
+        // DASHBOARD HEADER ELEMENTS
+        // ==========================================
+
+        const username = document.getElementById("username");
+        const loginButton = document.getElementById("loginButton");
+
+        const sidebar = document.getElementById("sidebar");
+        const menuToggle = document.getElementById("menuToggle");
+        const sidebarClose = document.getElementById("sidebarClose");
+        const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+        const logoutTrigger = document.getElementById("logoutTrigger");
+
+        const notificationToggle = document.getElementById("notificationToggle");
+        const notificationBox = document.getElementById("notificationBox");
+        const notificationContent = document.getElementById("notificationContent");
+
+        // ==========================================
+        // SIDEBAR
+        // ==========================================
+
+        function openSidebar() {
+
+            sidebar.classList.add("open");
+            sidebarBackdrop.classList.add("visible");
+
+            menuToggle.setAttribute("aria-expanded", "true");
+
+            document.body.classList.add("sidebar-open");
+
+        }
+
+        function closeSidebar() {
+
+            sidebar.classList.remove("open");
+            sidebarBackdrop.classList.remove("visible");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+            document.body.classList.remove("sidebar-open");
+
+        }
+
+        menuToggle.addEventListener("click", openSidebar);
+        sidebarClose.addEventListener("click", closeSidebar);
+        sidebarBackdrop.addEventListener("click", closeSidebar);
+
+
+        // ==========================================
+        // NOTIFICATIONS
+        // ==========================================
+
+        notificationToggle.addEventListener("click", function(event) {
+
+            event.stopPropagation();
+
+            notificationBox.classList.toggle("show");
+
+        });
+
+        document.addEventListener("click", function(event) {
+
+            if (
+                !notificationBox.contains(event.target) &&
+                !notificationToggle.contains(event.target)
+            ) {
+
+                notificationBox.classList.remove("show");
+
+            }
+
+        });
+
+
+        // ==========================================
+        // LOGIN BUTTON
+        // ==========================================
+
+        loginButton.addEventListener("click", function() {
+
+            window.location.href = "login.html";
+
+        });
+
+
+        // ==========================================
+        // LOGOUT
+        // ==========================================
+
+        import { signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+        logoutTrigger.addEventListener("click", async function() {
+
+            const confirmed = confirm("Are you sure you want to log out?");
+
+            if (!confirmed) return;
+
+            try {
+
+                await signOut(auth);
+
+                window.location.href = "login.html";
+
+            } catch (error) {
+
+                console.error("Logout error:", error);
+
+                alert("Unable to log out. Please try again.");
+
+            }
+
+        });
+
+
+        // ==========================================
+        // KEYBOARD
+        // ==========================================
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                closeSidebar();
+
+                notificationBox.classList.remove("show");
+
+            }
+
+        });
+
+        // ==========================================
+        // EXAMINATION NOTIFICATIONS
+        // ==========================================
+
+        function getDateDifference(examDate) {
+
+            const [year, month, day] = examDate.split("-").map(Number);
+
+            const exam = new Date(year, month - 1, day);
+            const today = new Date();
+
+            exam.setHours(0, 0, 0, 0);
+            today.setHours(0, 0, 0, 0);
+
+            return Math.round(
+                (exam - today) / (1000 * 60 * 60 * 24)
+            );
+
+        }
+
+
+        async function loadExamNotifications(user) {
+
+            try {
+
+                const examsRef = collection(
+                    db,
+                    "users",
+                    user.uid,
+                    "examCalendar"
+                );
+
+                const examSnapshot = await getDocs(examsRef);
+
+
+                const reminders = collection(db,"users",user.uid,"notifications");
+                const existing = await getDocs(reminders);
+                const wanted = new Map();
+                for(const item of examSnapshot.docs){const e=item.data();if(!e.date)continue;const days=getDateDifference(e.date);if(days<0||days>7)continue;const stage=days===0?0:days===1?1:days<=3?3:7;wanted.set(`exam_${item.id}`,{type:"exam_reminder",examId:item.id,title:"Upcoming Examination",examName:e.name,subject:e.subject||"",examDate:e.date,stage});}
+                for(const item of existing.docs){if(item.data().type==="exam_reminder"&&!wanted.has(item.id))await deleteDoc(item.ref);}
+                for(const [id,data] of wanted){const old=existing.docs.find(x=>x.id===id)?.data();if(!old||Object.keys(data).some(k=>old[k]!==data[k]))await setDoc(doc(reminders,id),{...data,dismissed:false,createdAt:new Date()});}
+                await displayExamNotifications(user);
+
+            } catch (error) {
+
+                console.error("Notification loading error:", error);
+
+            }
+
+        }
+
+
+        async function displayExamNotifications(user) {
+
+            const notificationsRef = collection(
+                db,
+                "users",
+                user.uid,
+                "notifications"
+            );
+
+            const snapshot = await getDocs(notificationsRef);
+
+            notificationContent.innerHTML = "";
+
+
+            const activeNotifications = snapshot.docs
+                .map(item => ({
+                    id: item.id,
+                    ...item.data()
+                }))
+                .filter(item => item.dismissed !== true && item.examDate && getDateDifference(item.examDate)>=0);
+
+
+            if (activeNotifications.length === 0) {
+
+                notificationContent.innerHTML = `
+
+                    <div class="notification-empty">
+
+                        <i class="fa-regular fa-bell-slash"
+                        style="color: #b94f7f;"></i>
+
+                        <b>You're all caught up!</b>
+
+                        <p>
+                            New notifications will appear here when available.
+                        </p>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            activeNotifications.sort((a, b) =>
+                a.examDate.localeCompare(b.examDate)
+            );
+
+
+            activeNotifications.forEach(notification => {
+
+                const card = document.createElement("div");
+
+                card.style.cssText = `
+                    padding: 15px;
+                    border-bottom: 1px solid #f2dce6;
+                    display: flex;
+                    gap: 12px;
+                    align-items: flex-start;
+                `;
+
+
+                const icon = document.createElement("i");
+
+                icon.className = "fa-solid fa-calendar-check";
+
+                icon.style.cssText = `
+                    color: #b94f7f;
+                    font-size: 19px;
+                    margin-top: 3px;
+                `;
+
+
+                const details = document.createElement("div");
+
+                details.style.flex = "1";
+
+
+                const title = document.createElement("b");
+
+                title.textContent = notification.title;
+
+
+                const description = document.createElement("p");
+
+                const daysRemaining =
+                    getDateDifference(notification.examDate);
+
+                description.textContent =
+                    `${notification.examName}${notification.subject ? " · " + notification.subject : ""} · ${
+                        daysRemaining === 0
+                            ? "Today"
+                            : daysRemaining === 1
+                                ? "Tomorrow"
+                                : `In ${daysRemaining} days`
+                    }`
+                description.style.cssText = `
+                    font-size: 12px;
+                    color: #927b87;
+                    margin: 6px 0;
+                `;
+
+
+                const date = document.createElement("small");
+
+                const [year, month, day] =
+                    notification.examDate.split("-").map(Number);
+
+                date.textContent = new Date(
+                    year,
+                    month - 1,
+                    day
+                ).toLocaleDateString("en-SG", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                });
+
+                date.style.color = "#b94f7f";
+
+
+                const clearButton = document.createElement("button");
+
+                clearButton.type = "button";
+                clearButton.textContent = "Clear";
+
+                clearButton.style.cssText = `
+                    border: none;
+                    background: transparent;
+                    color: #b94f7f;
+                    cursor: pointer;
+                    font-size: 12px;
+                    font-weight: 700;
+                    padding: 5px 5px;
+                `;
+
+
+                clearButton.addEventListener("click", async () => {
+
+                    try {
+
+                        await updateDoc(
+                            doc(
+                                db,
+                                "users",
+                                user.uid,
+                                "notifications",
+                                notification.id
+                            ),
+                            {
+                                dismissed: true,
+                                dismissedAt: new Date()
+                            }
+                        );
+
+                        await displayExamNotifications(user);
+
+                    } catch (error) {
+
+                        console.error(
+                            "Unable to clear notification:",
+                            error
+                        );
+
+                    }
+
+                });
+
+
+                details.append(
+                    title,
+                    description,
+                    date,
+                    clearButton
+                );
+
+                card.append(icon, details);
+
+                notificationContent.appendChild(card);
+
+            });
+
+        }
+
+
+        // ==========================================
+        // ELEMENTS
+        // ==========================================
+
+        const monthTitle = document.getElementById("monthTitle");
+        const calendarDays = document.getElementById("calendarDays");
+
+        const previousMonth = document.getElementById("previousMonth");
+        const nextMonth = document.getElementById("nextMonth");
+
+        const selectedDateTitle =
+            document.getElementById("selectedDateTitle");
+
+        const selectedDateDescription =
+            document.getElementById("selectedDateDescription");
+
+        const selectedExam = document.getElementById("selectedExam");
+
+        const addExamButton = document.getElementById("addExamButton");
+
+        const examEditor = document.getElementById("examEditor");
+        const examForm = document.getElementById("examForm");
+
+        const examName = document.getElementById("examName");
+        const examSubject = document.getElementById("examSubject");
+
+        const editorTitle = document.getElementById("editorTitle");
+        const cancelExamButton =
+            document.getElementById("cancelExamButton");
+
+        const calendarMessage =
+            document.getElementById("calendarMessage");
+
+
+        // ==========================================
+        // DATE HELPERS
+        // ==========================================
+
+        function localDateString(date) {
+
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+
+            return `${year}-${month}-${day}`;
+
+        }
+
+
+        function parseLocalDate(value) {
+
+            const [year, month, day] = value.split("-").map(Number);
+
+            return new Date(year, month - 1, day);
+
+        }
+
+
+        function isPastDate(dateString) {
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            return parseLocalDate(dateString) < today;
+
+        }
+
+
+        function formatDate(dateString) {
+
+            return parseLocalDate(dateString).toLocaleDateString(
+                "en-SG",
+                {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                }
+            );
+
+        }
+
+
+        // ==========================================
+        // VARIABLES
+        // ==========================================
+
+        const today = new Date();
+
+        let currentMonth = new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            1
+        );
+
+        let selectedDate = null;
+        let currentUser = null;
+        let editingExamId = null;
+
+        let exams = [];
+        let profile = {};
+        const dateInput = document.getElementById("examDate"), timeInput = document.getElementById("examTime"), notesInput = document.getElementById("examNotes");
+        function fillOptions(exam) {
+            const level = String(profile.secondaryLevel || profile.level || "");
+            const types = ["WA1","WA2","WA3",...(profile.examStructure?.hasWA4 === true ? ["WA4"] : []),"EOY",...(/4/.test(level)?["PRELIM","O-Level","N-Level"]:[])];
+            const subjects = (profile.subjects || []).flatMap(x => { const name = typeof x === "string" ? x : x.name || x.subject || x.title; if(!name)return []; const parts = name.match(/\(([^)]+)\)/); return [name,...(parts && /^(science|humanities)/i.test(name) ? parts[1].split(/[,/+&]/).map(v=>v.trim()).filter(Boolean):[])]; });
+            for(const [el,values,old] of [[examName,types,exam?.name],[examSubject,subjects,exam?.subject]]){el.replaceChildren(new Option("Choose an option", ""));for(const v of new Set([...values,...(old?[old]:[])]))el.add(new Option(v,v));el.value=old||"";}
+        }
+        function renderOverview(){
+            const upcoming=exams.filter(e=>e.date>=localDateString(new Date())).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||"23:59").localeCompare(b.time||"23:59"));
+            const first=upcoming[0]; const overview=document.getElementById("overview"); overview.replaceChildren();
+            for(const [label,value,detail] of [["Next Examination",first?.name||"None scheduled",first?.subject||""],["Days Remaining",first?String(getDateDifference(first.date)):"--",first?formatDate(first.date):"No upcoming exam"],["Upcoming Exams",String(upcoming.length),"Scheduled papers"]]){const card=document.createElement("article");card.className="overview-stat";const title=document.createElement("small"), val=document.createElement("strong"), sub=document.createElement("small");title.textContent=label;val.textContent=value;sub.textContent=detail;card.append(title,val,sub);overview.append(card);}
+            const list=document.getElementById("upcomingList");list.replaceChildren();if(!upcoming.length)list.textContent="No upcoming examinations scheduled.";
+            for(const e of upcoming){
+                const row=document.createElement("div");row.className="upcoming-row";
+                const date=parseLocalDate(e.date);
+                const tile=document.createElement("div");tile.className="exam-date-tile";
+                const day=document.createElement("strong");day.textContent=date.getDate();
+                const month=document.createElement("small");month.textContent=date.toLocaleDateString("en-SG",{month:"short"}).toUpperCase();tile.append(day,month);
+                const info=document.createElement("div");info.className="exam-info";
+                const title=document.createElement("strong");title.textContent=e.subject||"All subjects";
+                const tag=document.createElement("span");tag.className="exam-type-tag";tag.textContent=e.name;
+                const detail=document.createElement("small");detail.textContent=formatDate(e.date)+(e.time?" · "+e.time:"");info.append(title,tag,detail);
+                const countdown=document.createElement("span");countdown.className="exam-countdown";countdown.innerHTML='<i class="fa-regular fa-clock" aria-hidden="true"></i>';
+                const days=getDateDifference(e.date);countdown.append(document.createTextNode(days===0?"Today":days===1?"Tomorrow":`${days} days left`));
+                const button=document.createElement("button");button.type="button";button.innerHTML='View <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>';
+                button.onclick=()=>{currentMonth=parseLocalDate(e.date);currentMonth.setDate(1);selectDate(e.date);document.querySelector(".selected-date-panel").scrollIntoView({behavior:"smooth"});};
+                row.append(tile,info,countdown,button);list.append(row);
+            }
+        }
+
+        const todayString = localDateString(today);
+
+
+        // ==========================================
+        // FIRESTORE
+        // ==========================================
+
+        function examCollection() {
+
+            return collection(
+                db,
+                "users",
+                currentUser.uid,
+                "examCalendar"
+            );
+
+        }
+
+
+        async function loadExams() {
+
+            const snapshot = await getDocs(examCollection());
+
+            exams = snapshot.docs.map(item => ({
+                ...item.data(),
+                id: item.id
+            }));
+
+            renderCalendar();
+            renderOverview();
+            await loadExamNotifications(currentUser);
+        }
+
+        // ==========================================
+        // RENDER CALENDAR
+        // ==========================================
+
+        function renderCalendar() {
+
+            const year = currentMonth.getFullYear();
+            const month = currentMonth.getMonth();
+
+            monthTitle.textContent =
+                currentMonth.toLocaleDateString("en-SG", {
+                    month: "long",
+                    year: "numeric"
+                });
+
+            calendarDays.innerHTML = "";
+
+            const firstDay = new Date(year, month, 1).getDay();
+
+            const daysInMonth =
+                new Date(year, month + 1, 0).getDate();
+
+
+            // Empty cells before first day
+
+            for (let i = 0; i < firstDay; i++) {
+
+                const empty = document.createElement("div");
+                empty.className = "calendar-day empty";
+
+                calendarDays.appendChild(empty);
+
+            }
+
+
+            // Calendar dates
+
+            for (let day = 1; day <= daysInMonth; day++) {
+
+                const date = new Date(year, month, day);
+                const dateString = localDateString(date);
+
+                const past = isPastDate(dateString);
+                const isToday = dateString === todayString;
+
+                const dayExams = exams.filter(
+                    exam => exam.date === dateString
+                );
+
+
+                const button = document.createElement("button");
+
+                button.type = "button";
+                button.className = "calendar-day";
+
+                if (past) button.classList.add("past");
+                if (isToday) button.classList.add("today");
+
+                if (selectedDate === dateString) {
+                    button.classList.add("selected");
+                }
+
+
+                // Past dates can be viewed but not selected
+
+                button.disabled = false;
+
+
+                const number = document.createElement("span");
+
+                number.className = "day-number";
+                number.textContent = day;
+
+                button.appendChild(number);
+
+
+                if (isToday) {
+
+                    const todayLabel = document.createElement("span");
+
+                    todayLabel.className = "today-label";
+                    todayLabel.textContent = "TODAY";
+
+                    button.appendChild(todayLabel);
+
+                }
+
+
+                dayExams.forEach(exam => {
+
+                    const indicator = document.createElement("span");
+
+                    indicator.className = "exam-indicator";
+                    indicator.textContent = exam.name;
+
+                    button.appendChild(indicator);
+
+                });
+
+
+                {
+
+                    button.addEventListener("click", () => {
+
+                        selectDate(dateString);
+
+                    });
+
+                }
+
+
+                calendarDays.appendChild(button);
+
+            }
+
+
+            previousMonth.disabled = false;
+
+        }
+        // ==========================================
+        // SELECT DATE
+        // ==========================================
+
+        function selectDate(dateString) {
+
+            selectedDate = dateString;
+
+            examEditor.classList.remove("show");
+
+            editingExamId = null;
+
+            const dateExams = exams.filter(
+                exam => exam.date === dateString
+            );
+
+            selectedDateTitle.textContent = formatDate(dateString);
+
+            selectedExam.innerHTML = "";
+
+            // Always allow adding another exam
+            addExamButton.hidden = isPastDate(dateString);
+
+            if (dateExams.length > 0) {
+
+                selectedDateDescription.textContent =
+                    `${dateExams.length} ${dateExams.length === 1 ? "examination" : "examinations"} scheduled for this date.`;
+
+                dateExams.forEach(exam => {
+
+                    const card = document.createElement("div");
+                    card.className = "selected-exam";
+
+                    const header = document.createElement("div");
+                    header.className = "selected-exam-header";
+
+                    const details = document.createElement("div");
+                    details.className = "exam-info";
+                    const symbol = document.createElement("span");
+                    symbol.className = "exam-symbol";
+                    symbol.innerHTML = '<i class="fa-solid fa-book-open" aria-hidden="true"></i>';
+
+                    const name = document.createElement("strong");
+                    name.textContent = exam.subject || "All subjects";
+
+                    const subject = document.createElement("small");
+
+                    subject.textContent = exam.name;
+                    subject.className = "exam-type-tag";
+
+                    details.append(name, subject);
+                    for(const value of [exam.time,exam.notes]){if(value){const extra=document.createElement("small");extra.textContent=value;details.append(extra);}}
+
+                    const actions = document.createElement("div");
+                    actions.className = "exam-card-actions";
+
+                    // EDIT BUTTON
+                    const editButton = document.createElement("button");
+
+                    editButton.type = "button";
+                    editButton.className = "exam-edit-button";
+                    editButton.innerHTML =
+                        '<i class="fa-solid fa-pen" style="color: #a92f68;"></i> Edit';
+
+                    editButton.addEventListener("click", () => {
+
+                        openEditor(true, exam.id);
+
+                    });
+
+                    // DELETE BUTTON
+                    const deleteButton = document.createElement("button");
+
+                    deleteButton.type = "button";
+                    deleteButton.className = "exam-delete-button";
+
+                    deleteButton.innerHTML =
+                        '<i class="fa-solid fa-trash" style="color: #c34f62;"></i> Remove';
+
+                    deleteButton.addEventListener("click", async () => {
+
+                        const confirmed = confirm(
+                            `Are you sure you want to remove "${exam.name}"?`
+                        );
+
+                        if (!confirmed) return;
+
+                        try {
+
+                            // Check authentication
+                            if (!currentUser) {
+                                throw new Error("User is not authenticated.");
+                            }
+
+                            // Check document ID
+                            if (!exam.id) {
+                                throw new Error("Examination document ID is missing.");
+                            }
+
+                            console.log("Deleting examination:", exam.id);
+
+                            // Reference the exact Firestore document
+                            const examRef = doc(
+                                db,
+                                "users",
+                                currentUser.uid,
+                                "examCalendar",
+                                exam.id
+                            );
+
+                            // Delete examination
+                            await deleteDoc(examRef);
+
+                            // Refresh examination data
+                            await loadExams();
+
+                            // Refresh selected date
+                            selectDate(dateString);
+
+                            showMessage(
+                                `"${exam.name}" was removed successfully!`,
+                                "success"
+                            );
+
+                            console.log("Examination deleted successfully.");
+
+                        } catch (error) {
+
+                            console.error("EXAMINATION DELETION ERROR:", error);
+                            console.error("Error code:", error.code);
+                            console.error("Error message:", error.message);
+
+                            showMessage(
+                                `Unable to remove examination: ${error.code || error.message}`,
+                                "error"
+                            );
+
+                        }
+
+                    });
+
+                    actions.append(editButton, deleteButton);
+
+                    header.append(symbol, details, actions);
+
+                    card.appendChild(header);
+
+                    selectedExam.appendChild(card);
+
+                });
+
+            } else {
+
+                selectedDateDescription.textContent =
+                    "No examinations have been scheduled for this date. Add your first examination below!";
+
+            }
+
+            renderCalendar();
+
+        }
+
+
+        // ==========================================
+        // EDITOR
+        // ==========================================
+
+        function openEditor(editing = false, examId = null) {
+
+            editingExamId = examId;
+
+            const exam = editing
+                ? exams.find(item => item.id === examId)
+                : null;
+
+            editorTitle.textContent = editing
+                ? "Edit examination"
+                : "Add an examination";
+
+            fillOptions(exam);
+            dateInput.value = exam?.date || selectedDate;
+            timeInput.value = exam?.time || "";
+            notesInput.value = exam?.notes || "";
+            dateInput.min = editing ? "" : localDateString(new Date());
+
+            examEditor.classList.add("show");
+
+            examEditor.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+
+        }
+
+
+        addExamButton.addEventListener("click", () => {
+
+            if (!selectedDate || isPastDate(selectedDate)) return;
+
+            openEditor(false);
+
+        });
+
+
+        cancelExamButton.addEventListener("click", () => {
+
+            examEditor.classList.remove("show");
+
+            editingExamId = null;
+
+            examForm.reset();
+
+        });
+
+
+        // ==========================================
+        // SAVE EXAM
+        // ==========================================
+
+        examForm.addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            if (!currentUser || !selectedDate || !dateInput.value) return;
+            if (!editingExamId && isPastDate(dateInput.value)) return;
+            const name = examName.value.trim();
+            const subject = examSubject.value.trim();
+
+            if (!name || !subject) return;
+            if(exams.some(e=>e.id!==editingExamId && e.date===dateInput.value && e.name.toLowerCase()===name.toLowerCase() && (e.subject||"").toLowerCase()===subject.toLowerCase())){showMessage("This examination is already scheduled on that date.","error");return;}
+
+            try {
+
+                const examData = {
+                    name,
+                    subject,
+                    date: dateInput.value,
+                    time: timeInput.value,
+                    notes: notesInput.value,
+                    updatedAt: serverTimestamp()
+                };
+
+
+                if (editingExamId) {
+
+                    await updateDoc(
+                        doc(
+                            db,
+                            "users",
+                            currentUser.uid,
+                            "examCalendar",
+                            editingExamId
+                        ),
+                        examData
+                    );
+
+                } else {
+
+                    await addDoc(examCollection(), {
+                        ...examData,
+                        createdAt: serverTimestamp()
+                    });
+
+                }
+
+
+                examEditor.classList.remove("show");
+
+                editingExamId = null;
+
+                await loadExams();
+
+                currentMonth = parseLocalDate(dateInput.value); currentMonth.setDate(1);
+                selectDate(dateInput.value);
+
+                showMessage(
+                    "Examination saved successfully!",
+                    "success"
+                );
+
+            } catch (error) {
+
+                console.error(error);
+
+                showMessage(
+                    "Unable to save your examination. Please try again.",
+                    "error"
+                );
+
+            }
+
+        });
+
+
+        // ==========================================
+        // CALENDAR NAVIGATION
+        // ==========================================
+
+        document.getElementById("todayButton").onclick=()=>{currentMonth=new Date();currentMonth.setDate(1);selectDate(localDateString(new Date()));};
+        previousMonth.addEventListener("click", () => {
+
+            const minimumMonth = new Date(
+                today.getFullYear(),
+                today.getMonth(),
+                1
+            );
+
+            const newMonth = new Date(
+                currentMonth.getFullYear(),
+                currentMonth.getMonth() - 1,
+                1
+            );
+
+            
+
+            currentMonth = newMonth;
+
+            selectedDate = null;
+
+            resetSelection();
+
+            renderCalendar();
+
+        });
+
+
+        nextMonth.addEventListener("click", () => {
+
+            currentMonth = new Date(
+                currentMonth.getFullYear(),
+                currentMonth.getMonth() + 1,
+                1
+            );
+
+            selectedDate = null;
+
+            resetSelection();
+
+            renderCalendar();
+
+        });
+
+
+        function resetSelection() {
+
+            selectedDateTitle.textContent = "Select a date";
+
+            selectedDateDescription.textContent =
+                "Select a day on the calendar to manage your exams.";
+
+            selectedExam.innerHTML = "";
+
+            examEditor.classList.remove("show");
+
+            examForm.reset();
+
+            editingExamId = null;
+
+            addExamButton.hidden = true;
+
+        }
+
+
+        // ==========================================
+        // MESSAGE
+        // ==========================================
+
+        function showMessage(message, type) {
+
+            calendarMessage.textContent = message;
+
+            calendarMessage.className =
+                `calendar-message show ${type}`;
+
+        }
+
+
+        // ==========================================
+        // AUTHENTICATION
+        // ==========================================
+
+        onAuthStateChanged(auth, async user => {
+
+            if (!user) {
+
+                currentUser = null;
+
+                username.hidden = true;
+                document.getElementById("profileAvatar").hidden = true;
+
+                loginButton.hidden = false;
+                logoutTrigger.hidden = true;
+
+                window.location.href = "login.html";
+
+                return;
+
+            }
+
+            currentUser = user;
+
+            username.hidden = false;
+            document.getElementById("profileAvatar").hidden = false;
+
+            loginButton.hidden = true;
+            logoutTrigger.hidden = false;
+
+            // Display student's first name
+            try {
+
+                const userRef = doc(db, "users", user.uid);
+                const userSnap = await getDoc(userRef);
+
+                profile = userSnap.exists() ? userSnap.data() : {};
+                const fullName = userSnap.exists()
+                    ? userSnap.data().fullName || user.displayName || "Student"
+                    : user.displayName || "Student";
+
+                username.textContent =
+                    fullName.trim().split(/\s+/)[0].toLowerCase();
+
+            } catch (error) {
+
+                console.error("Unable to load username:", error);
+
+                username.textContent = "Student";
+
+            }
+
+            try {
+
+                await loadExams();
+
+
+
+            } catch (error) {
+
+                console.error("Calendar loading error:", error);
+
+                showMessage(
+                    "Unable to load your examination calendar.",
+                    "error"
+                );
+
+            }
+
+        });
+
+
+    </script>
+
+</body>
+</html>

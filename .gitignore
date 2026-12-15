@@ -1,0 +1,20 @@
+# Separate backend repository
+edumetrics/edumetrics-backend/
+
+# Credentials
+**/secrets/
+**/.env
+**/.env.*
+**/*serviceAccount*.json
+**/*firebase-adminsdk*.json
+
+# Python
+**/__pycache__/
+**/.venv/
+**/venv/
+
+# Development files
+.vscode/
+node_modules/
+.DS_Store
+Thumbs.db

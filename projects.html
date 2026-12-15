@@ -1,0 +1,1158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects | My Portfolio</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        :root {
+            --pink: #e8a1bc;
+            --pink-dark: #c96e94;
+            --pink-deep: #a84e75;
+            --pink-light: #fff0f5;
+            --pink-pale: #fff8fa;
+            --text: #493641;
+            --muted: #8c737f;
+            --white: #ffffff;
+            --border: #f0d6e0;
+            --serif: 'Playfair Display', serif;
+            --sans: 'DM Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: var(--sans);
+            color: var(--text);
+            background: var(--pink-pale);
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: #e8a1bc;
+            color: white;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* SCROLL PROGRESS */
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--pink-dark);
+            z-index: 2000;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: rgba(255, 248, 250, 0.9);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(201, 110, 148, 0.12);
+        }
+
+        .nav-container {
+            max-width: 1250px;
+            height: 82px;
+            margin: auto;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 25px;
+            font-weight: 600;
+            color: var(--pink-deep);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .navbar a {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        .navbar a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+            width: 0;
+            height: 1.5px;
+            background: var(--pink-dark);
+            transition: 0.3s ease;
+        }
+
+        .navbar a:hover,
+        .navbar a.active {
+            color: var(--pink-deep);
+        }
+
+        .navbar a:hover::after,
+        .navbar a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--pink-deep);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* GENERAL */
+
+        .container {
+            width: 86%;
+            max-width: 1120px;
+            margin: auto;
+        }
+
+        .eyebrow {
+            color: var(--pink-dark);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 500;
+            line-height: 1.2;
+            color: #55384a;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 620px;
+            margin-top: 15px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 530px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(232,161,188,0.25), transparent 30%),
+                linear-gradient(120deg, #fff8fa 0%, #fce9f0 55%, #f8dce7 100%);
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(201,110,148,0.2);
+            border-radius: 50%;
+            right: -100px;
+            top: 50px;
+        }
+
+        .hero::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .hero::after {
+            width: 300px;
+            height: 300px;
+            right: -50px;
+            top: 100px;
+        }
+
+        .hero-content {
+            width: 86%;
+            max-width: 1120px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 50px;
+            padding: 90px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(55px, 7vw, 82px);
+            font-weight: 500;
+            line-height: 1.05;
+            color: #55384a;
+        }
+
+        .hero h1 span {
+            color: var(--pink-dark);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 470px;
+            margin-top: 24px;
+        }
+
+        .hero-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 30px;
+            padding: 14px 23px;
+            background: var(--pink-dark);
+            color: white;
+            border: 1px solid var(--pink-dark);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: 0.3s ease;
+        }
+
+        .hero-button:hover {
+            background: var(--pink-deep);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(168,78,117,0.2);
+        }
+
+        /* HERO DECORATION */
+
+        .hero-decoration {
+            width: 290px;
+            height: 330px;
+            justify-self: center;
+            background: rgba(255,255,255,0.7);
+            padding: 15px;
+            transform: rotate(4deg);
+            box-shadow: 0 20px 55px rgba(124,70,94,0.12);
+            position: relative;
+        }
+
+        .hero-decoration-inner {
+            height: 100%;
+            background: linear-gradient(145deg, #f7dce7, #edb5cb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #fff8fa;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .hero-decoration-inner i {
+            font-size: 75px;
+            margin-bottom: 20px;
+        }
+
+        .hero-decoration-inner p {
+            font-family: var(--serif);
+            font-size: 24px;
+        }
+
+        .hero-decoration-inner span {
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            color: #96536f;
+        }
+
+        .tape {
+            position: absolute;
+            top: -12px;
+            left: 40%;
+            width: 75px;
+            height: 25px;
+            background: rgba(255,255,255,0.65);
+            transform: rotate(-5deg);
+            z-index: 2;
+        }
+
+        /* INTRODUCTION */
+
+        .intro-section {
+            padding: 105px 0;
+            background: #fffdfd;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .intro-number {
+            font-family: var(--serif);
+            font-size: 110px;
+            color: #f1d0dc;
+            line-height: 1;
+            font-style: italic;
+        }
+
+        .intro-text p {
+            font-size: 13px;
+            line-height: 2;
+            color: #806d77;
+            margin-bottom: 15px;
+        }
+
+        .intro-text strong {
+            color: var(--pink-deep);
+        }
+
+        /* EXPERIENCE OVERVIEW */
+
+        .overview-section {
+            padding: 100px 0;
+            background: #fceef3;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 45px;
+        }
+
+        .overview-card {
+            background: white;
+            padding: 30px 25px;
+            border: 1px solid var(--border);
+            transition: 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .overview-card::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 1px solid rgba(201,110,148,0.13);
+            border-radius: 50%;
+            right: -40px;
+            bottom: -45px;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(168,78,117,0.1);
+        }
+
+        .overview-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f9e5ed;
+            color: var(--pink-deep);
+            font-size: 19px;
+            margin-bottom: 22px;
+        }
+
+        .overview-card h3 {
+            font-family: var(--serif);
+            font-size: 22px;
+            font-weight: 500;
+            color: #624456;
+            margin-bottom: 10px;
+        }
+
+        .overview-card p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .overview-card a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--pink-deep);
+            font-size: 10px;
+            font-weight: 700;
+            margin-top: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        /* EXPERIENCE SECTIONS */
+
+        .experience-section {
+            padding: 110px 0;
+            background: #fffdfd;
+        }
+
+        .experience-section.alt {
+            background: #fff7fa;
+        }
+
+        .experience-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .section-number {
+            font-family: var(--serif);
+            font-size: 55px;
+            color: #f1d0dc;
+            font-style: italic;
+            line-height: 1;
+        }
+
+        .experience-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .experience-layout.reverse .experience-visual {
+            order: 2;
+        }
+
+        .experience-layout.reverse .experience-copy {
+            order: 1;
+        }
+
+        .experience-visual {
+            min-height: 350px;
+            position: relative;
+            background: linear-gradient(145deg, #f9e1ea, #f2c5d6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(168,78,117,0.08);
+        }
+
+        .experience-visual img {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+        }
+
+        .visual-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 35px;
+            color: #a85c7d;
+        }
+
+        .visual-placeholder i {
+            font-size: 65px;
+            margin-bottom: 22px;
+        }
+
+        .visual-placeholder p {
+            font-family: var(--serif);
+            font-size: 25px;
+            max-width: 260px;
+        }
+
+        .visual-placeholder span {
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 12px;
+            color: #a06d83;
+        }
+
+        .visual-label {
+            position: absolute;
+            left: 20px;
+            bottom: 20px;
+            background: rgba(255,255,255,0.92);
+            padding: 10px 15px;
+            color: var(--pink-deep);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .experience-copy .eyebrow {
+            margin-bottom: 12px;
+        }
+
+        .experience-copy h3 {
+            font-family: var(--serif);
+            font-size: clamp(27px, 3vw, 37px);
+            font-weight: 500;
+            color: #624456;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .experience-copy p {
+            color: #806d77;
+            font-size: 13px;
+            line-height: 2;
+            margin-bottom: 16px;
+        }
+
+        .experience-copy strong {
+            color: var(--pink-deep);
+        }
+
+        .experience-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .meta-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 12px;
+            background: #f9e5ed;
+            color: var(--pink-deep);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .experience-points {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .experience-points li {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            color: #806d77;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .experience-points i {
+            color: var(--pink-dark);
+            margin-top: 4px;
+            font-size: 11px;
+        }
+
+        /* SPARKLE FEATURE */
+
+        .sparkle-feature {
+            background: linear-gradient(120deg, #fff4f8, #f8e0e9);
+            padding: 30px;
+            margin-top: 30px;
+            border-left: 3px solid var(--pink-dark);
+        }
+
+        .sparkle-feature h4 {
+            font-family: var(--serif);
+            font-size: 21px;
+            color: #624456;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .sparkle-feature p {
+            font-size: 12px;
+            line-height: 1.9;
+            color: #806d77;
+            margin: 0;
+        }
+
+        /* PERSONAL DEVELOPMENT */
+
+        .development-section {
+            padding: 110px 0;
+            background: #fceef3;
+        }
+
+        .development-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 50px;
+        }
+
+        .development-card {
+            background: white;
+            padding: 35px;
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 22px;
+            transition: 0.35s ease;
+        }
+
+        .development-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(168,78,117,0.08);
+        }
+
+        .development-icon {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            background: #f9e5ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pink-deep);
+            font-size: 20px;
+        }
+
+        .development-card h3 {
+            font-family: var(--serif);
+            font-size: 23px;
+            font-weight: 500;
+            color: #624456;
+            margin-bottom: 10px;
+        }
+
+        .development-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* PARALLAX BAND */
+
+        .timeline-band {
+            padding: 100px 8%;
+            background:
+                linear-gradient(rgba(116,61,86,0.80), rgba(116,61,86,0.80)),
+                linear-gradient(120deg, #d58ba9, #a84e75);
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+            text-align: center;
+            color: white;
+        }
+
+        .timeline-band .eyebrow {
+            color: #f7cddd;
+        }
+
+        .timeline-band h2 {
+            font-family: var(--serif);
+            font-size: clamp(34px, 5vw, 55px);
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        .timeline-band p {
+            max-width: 620px;
+            margin: 20px auto 0;
+            color: rgba(255,255,255,0.82);
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        /* CLOSING */
+
+        .closing-section {
+            padding: 105px 8%;
+            text-align: center;
+            background: #f9e5ed;
+        }
+
+        .closing-section h2 {
+            font-family: var(--serif);
+            font-size: clamp(34px, 5vw, 52px);
+            font-weight: 500;
+            color: #624456;
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.35;
+        }
+
+        .closing-section h2 span {
+            color: var(--pink-deep);
+            font-style: italic;
+        }
+
+        .closing-section p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            max-width: 590px;
+            margin: 22px auto 0;
+        }
+
+        .closing-heart {
+            color: var(--pink-dark);
+            font-size: 22px;
+            margin-top: 30px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #55384a;
+            color: #fff0f5;
+            padding: 35px 7%;
+        }
+
+        .footer-content {
+            max-width: 1120px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-family: var(--serif);
+            font-size: 23px;
+        }
+
+        .footer-content p {
+            font-size: 10px;
+            color: #d8b8c7;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 18px;
+        }
+
+        .footer-socials a {
+            color: #f5c8da;
+            transition: 0.3s;
+        }
+
+        .footer-socials a:hover {
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* REVEAL ANIMATIONS */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+
+            .navbar {
+                gap: 17px;
+            }
+
+            .navbar a {
+                font-size: 10px;
+            }
+
+            .overview-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .experience-layout {
+                gap: 35px;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .nav-container {
+                height: 70px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .navbar {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(255,248,250,0.98);
+                padding: 25px 7%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 22px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .navbar.open {
+                display: flex;
+            }
+
+            .navbar a {
+                font-size: 12px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 75px 0;
+            }
+
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-decoration {
+                width: 240px;
+                height: 280px;
+                margin-top: 20px;
+            }
+
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .intro-number {
+                font-size: 75px;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-heading {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .experience-layout,
+            .experience-layout.reverse {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .experience-layout.reverse .experience-visual,
+            .experience-layout.reverse .experience-copy {
+                order: initial;
+            }
+
+            .experience-visual,
+            .experience-visual img {
+                min-height: 280px;
+            }
+
+            .development-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .development-card {
+                padding: 27px;
+            }
+
+            .timeline-band {
+                background-attachment: scroll;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+
+        @media (max-width: 400px) {
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .development-card {
+                flex-direction: column;
+            }
+
+            .experience-visual,
+            .experience-visual img {
+                min-height: 230px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+        }
+
+    
+.project-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:35px}.stat{background:white;border:1px solid var(--border);padding:25px}.stat b{display:block;font:500 34px var(--serif);color:var(--pink-deep)}.stat small{font-size:11px;color:var(--muted)}.project-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.project-nav a{padding:10px 15px;border:1px solid var(--border);background:white;color:var(--pink-deep);font-size:12px}.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:35px}.chart-card{background:white;border:1px solid var(--border);padding:28px;min-width:0}.chart-card h3{font:500 24px var(--serif);margin-bottom:20px}.bar-row{margin:15px 0}.bar-label{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:6px}.track{height:12px;background:#f9e5ed}.fill{height:100%;background:var(--pink-dark)}.baseline{background:#a84e75}.note{font-size:12px;line-height:1.8;color:var(--muted);margin-top:20px}.architecture{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:35px}.architecture article{background:white;border:1px solid var(--border);padding:22px;text-align:center}.architecture i{color:var(--pink-deep);font-size:25px;margin-bottom:12px}.architecture h3{font:500 20px var(--serif);margin-bottom:10px}.architecture p{font-size:12px;line-height:1.8;color:var(--muted)}.timeline-list{margin-top:35px;border-left:2px solid var(--border);padding-left:25px}.timeline-list article{margin-bottom:26px}.timeline-list h3{font:500 23px var(--serif);color:var(--pink-deep)}.timeline-list p{font-size:13px;line-height:1.9;color:var(--muted)}.overview-card p{font-size:13px}.reveal{opacity:1;transform:none}.js .reveal:not(.visible){opacity:0;transform:translateY(30px)}@media(max-width:700px){.project-stats,.architecture{grid-template-columns:repeat(2,1fr)}.chart-grid{grid-template-columns:1fr}.stat{padding:18px}.chart-card{padding:20px}}@media(prefers-reduced-motion:reduce){.js .reveal:not(.visible){opacity:1;transform:none}}
+</style>
+</head>
+
+<body>
+
+    <div class="scroll-progress"></div>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">My Portfolio.</a>
+
+            <nav class="navbar" id="navbar">
+
+                <a href="index.html">Home</a>
+                <a href="aboutme.html">About Me</a>
+                <a href="academic.html">Academic Achievements</a>
+                <a href="projects.html" class="active" aria-current="page">Projects</a>
+                <a href="certificates.html">Certificates</a>
+                <a href="experiences.html">Experiences</a>
+                <a href="reflections.html">Reflections</a>
+
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+<main><section class="hero"><div class="hero-content"><div class="reveal"><p class="eyebrow">Technology · Creativity · Problem-solving</p><h1>Ideas turned into <span>reality.</span></h1><p class="hero-subtitle">A collection of projects that bring together my interest in programming, mathematics and artificial intelligence. From an academic analytics system to this portfolio, each project represents an opportunity to learn by building.</p><a class="hero-button" href="#edumetrics">EXPLORE MY PROJECTS <i class="fa-solid fa-arrow-down"></i></a></div><div class="hero-decoration reveal"><div class="tape"></div><div class="hero-decoration-inner"><i class="fa-solid fa-code"></i><p>From curiosity to creation.</p><span>My development journey</span></div></div></div></section><section id="edumetrics" class="experience-section "><div class="container"><div class="reveal"><p class="eyebrow">01 — Flagship project · 2026</p><h2 class="section-title">EduMetrics.</h2><p class="section-description">AI-powered academic analytics for Singapore secondary school students.</p></div><div class="experience-layout" style="margin-top:35px"><div class="experience-visual reveal"><div class="visual-placeholder"><i class="fa-solid fa-chart-line"></i><p>EduMetrics</p><span>Academic analytics · Artificial intelligence</span></div><div class="visual-label">Flagship project</div></div><div class="experience-copy reveal"><h3>Your potential, our priority.</h3><div class="experience-meta"><span class="meta-tag">Full-stack web application</span><span class="meta-tag">Machine learning</span><span class="meta-tag">2026</span></div><p>As a secondary school student, I wanted to explore how academic results could become more than a collection of grades. EduMetrics brings examination records, performance trends, goal setting and study planning together in one platform.</p><p>The project supports G2, G3 and mixed subject levels (SBB), with personalised subject selections and grade-aware analytics. I developed it as a learning project combining web development, data engineering and applied machine learning.</p><a class="hero-button" href="/edumetrics/dashboard.html">LAUNCH EDUMETRICS <i class="fa-solid fa-arrow-right"></i></a></div></div><div class="project-stats reveal"><div class="stat"><b>30,600</b><small>Synthetic examination records across two datasets</small></div><div class="stat"><b>20,400</b><small>Training samples across two datasets</small></div><div class="stat"><b>2</b><small>Grade-specific prediction models</small></div><div class="stat"><b>3</b><small>Supported profile configurations</small></div></div><nav class="project-nav" aria-label="Case study sections"><a href="#features">Features</a><a href="#architecture">Architecture</a><a href="#evaluation">ML evaluation</a><a href="#journey">Development</a><a href="/edumetrics/dashboard.html">Live application</a></nav></div></section><section id="features" class="experience-section alt"><div class="container"><div class="reveal"><p class="eyebrow">02 — Product capabilities</p><h2 class="section-title">More than a grade tracker.</h2><p class="section-description">A connected set of tools for understanding results and planning the next step.</p></div><div class="overview-grid"><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-gauge-high"></i></div><h3>Dashboard</h3><p>Academic snapshot, next scheduled examinations, latest results and AI insights.</p></article><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-clipboard-list"></i></div><h3>Examination records</h3><p>Subject-specific marks, combined subject components, weighted overall results and adaptive goals.</p></article><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-calendar-days"></i></div><h3>Exam calendar</h3><p>Multiple examinations per day, upcoming schedules and reminders.</p></article><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-calculator"></i></div><h3>Score calculator</h3><p>L1R4, L1R5 and ELR2B2 for G3 profiles; ELMAB3 for G2 and SBB profiles, with indicative pathway planning.</p></article><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-chart-column"></i></div><h3>Subject analysis</h3><p>Visualise individual subject performance and historical patterns.</p></article><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-chart-line"></i></div><h3>Progress tracker</h3><p>Track aggregate trends, goal achievement and milestones.</p></article><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-file-lines"></i></div><h3>Academic reports</h3><p>Generate academic summaries and printable reports.</p></article><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-brain"></i></div><h3>AI predictor</h3><p>Experimental Random Forest forecasts using the appropriate G2 or G3 model.</p></article><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-lightbulb"></i></div><h3>AI recommendations</h3><p>Adaptive goals, academic health, subject priorities, risk indicators and weekly study plans.</p></article><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-sliders"></i></div><h3>What-if simulator</h3><p>Explore hypothetical grade changes and annual targets without altering actual records.</p></article><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-user-gear"></i></div><h3>Personalised profiles</h3><p>Subject-level settings, examination weightings and account management.</p></article></div></div></section><section id="architecture" class="experience-section "><div class="container"><div class="reveal"><p class="eyebrow">03 — Engineering & architecture</p><h2 class="section-title">Connecting the pieces.</h2><p class="section-description">A full-stack architecture separates the interface, data storage and analytical services.</p></div><div class="architecture reveal"><article><i class="fa-solid fa-display"></i><h3>Frontend</h3><p>HTML, CSS, JavaScript and Chart.js</p></article><article><i class="fa-solid fa-database"></i><h3>Firebase</h3><p>Authentication and Firestore student records</p></article><article><i class="fa-solid fa-server"></i><h3>Python API</h3><p>Flask, authenticated requests and cached results</p></article><article><i class="fa-solid fa-brain"></i><h3>Analytics</h3><p>Pandas, scikit-learn and adaptive recommendation rules</p></article></div><p class="note">The browser authenticates with Firebase and sends an ID token to the Flask API. The backend verifies the token, retrieves the student’s records, routes subjects to their grade-specific models and returns predictions or recommendations. The API is deployed on Render, with Git and GitHub used for version control.</p></div></section><section id="evaluation" class="experience-section alt"><div class="container"><div class="reveal"><p class="eyebrow">04 — Machine learning experiments</p><h2 class="section-title">Testing, not just predicting.</h2><p class="section-description">I compared models against a simple previous-grade baseline using student-grouped cross-validation. Mean absolute error (MAE) measures the average error in grade points; lower is better.</p></div><div class="chart-grid"><article class="chart-card reveal"><h3>G3 · Feature comparison</h3><div class="bar-row"><div class="bar-label"><span>Baseline</span><strong>0.661</strong></div><div class="track"><div class="fill baseline" style="width:82.62%"></div></div></div><div class="bar-row"><div class="bar-label"><span>Previous grade only</span><strong>0.723</strong></div><div class="track"><div class="fill " style="width:90.38%"></div></div></div><div class="bar-row"><div class="bar-label"><span>Previous + average</span><strong>0.698</strong></div><div class="track"><div class="fill " style="width:87.25%"></div></div></div><div class="bar-row"><div class="bar-label"><span>All features · Random Forest</span><strong>0.683</strong></div><div class="track"><div class="fill " style="width:85.38%"></div></div></div><div class="bar-row"><div class="bar-label"><span>Gradient Boosting</span><strong>0.727</strong></div><div class="track"><div class="fill " style="width:90.88%"></div></div></div></article><article class="chart-card reveal"><h3>G2 · Algorithm comparison</h3><div class="bar-row"><div class="bar-label"><span>Baseline</span><strong>0.601</strong></div><div class="track"><div class="fill baseline" style="width:75.12%"></div></div></div><div class="bar-row"><div class="bar-label"><span>Random Forest</span><strong>0.639</strong></div><div class="track"><div class="fill " style="width:79.83%"></div></div></div><div class="bar-row"><div class="bar-label"><span>Gradient Boosting</span><strong>0.650</strong></div><div class="track"><div class="fill " style="width:81.31%"></div></div></div></article></div><div class="sparkle-feature reveal"><h4>What the results actually mean</h4><p>Adding historical averages, trends and volatility improved the G3 Random Forest compared with the simpler feature sets. However, neither final Random Forest beat its previous-grade baseline. The forecasts remain experimental, not validated predictions of real student outcomes. The recommendation engine therefore combines statistical patterns, explicit academic rules and subject-specific strategies rather than relying solely on the model.</p></div><p class="note">Each synthetic dataset contains 150 simulated students, 17 subjects and six examinations (15,300 records), producing 10,200 training samples. The charts use a common 0–0.8 MAE scale; G2 and G3 have different grade ranges, so their errors should not be directly compared as equivalent performance.</p></div></section><section id="journey" class="experience-section "><div class="container"><div class="reveal"><p class="eyebrow">05 — Development journey</p><h2 class="section-title">From concept to implementation.</h2><p class="section-description">The project evolved through iterative development, experimentation and debugging.</p></div><div class="timeline-list reveal"><article><h3>01 · Foundation</h3><p>Built authentication, student onboarding, subject selection and Firestore storage.</p></article><article><h3>02 · Academic analytics</h3><p>Implemented examination records, weighted results, aggregate calculations and visualisations.</p></article><article><h3>03 · Machine learning</h3><p>Generated synthetic data, engineered historical features, evaluated models and compared baseline performance.</p></article><article><h3>04 · Inclusive grade handling</h3><p>Added native G2 models and per-subject G2/G3 routing for SBB students.</p></article><article><h3>05 · Recommendations</h3><p>Combined predictions, historical trends, aggregate simulations and study-time allocation.</p></article><article><h3>06 · Integration and deployment</h3><p>Connected the frontend to the authenticated cloud API and tested the main workflows.</p></article></div><div class="overview-grid"><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-bug"></i></div><h3>Debugging & caching</h3><p>Investigated stale prediction caches, subject-name mismatches and missing history.</p></article><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-scale-balanced"></i></div><h3>Academic rules</h3><p>Handled different grade scales, weighted marks and subject eligibility constraints.</p></article><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-shield-halved"></i></div><h3>Responsible AI</h3><p>Used synthetic training data, acknowledged model limitations and kept forecasts separate from guaranteed outcomes.</p></article></div></div></section><section id="reflection" class="experience-section "><div class="container"><div class="reveal"><p class="eyebrow">06 — Project reflection</p><h2 class="section-title">What building EduMetrics taught me.</h2><p class="section-description">The most valuable part of this project was learning to connect technical decisions with a real problem.</p></div><div class="intro-text reveal" style="margin-top:30px"><p>Developing EduMetrics helped me move beyond individual programming exercises towards building a connected application. I learnt how data structures, authentication, frontend design and backend logic influence one another.</p><p>The machine learning experiments were particularly meaningful because they showed that a more complex model is not necessarily a better one. Evaluating against a baseline and acknowledging limitations are essential parts of responsible AI development.</p><p>My next steps would be to improve validation using appropriately sourced data, strengthen testing and refine the user experience. The academic health and priority scores are heuristic indicators, not clinically or educationally validated measures, and pathway calculations are planning aids rather than official admission decisions.</p></div><div class="overview-grid"><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-code"></i></div><h3>Full-stack development</h3><p>Responsive interfaces, JavaScript, Firebase and authenticated REST APIs.</p></article><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-database"></i></div><h3>Data engineering</h3><p>Synthetic data generation, preprocessing, structured storage and feature engineering.</p></article><article class="overview-card reveal"><div class="overview-icon"><i class="fa-solid fa-chart-simple"></i></div><h3>Applied AI</h3><p>Regression, cross-validation, baseline comparison and hybrid recommendation design.</p></article></div></div></section><section class="timeline-band"><div class="reveal"><p class="eyebrow">Learning through creation</p><h2>Turning knowledge into something meaningful.</h2><p>Building EduMetrics has encouraged me to explore the intersection of mathematics, programming and artificial intelligence.</p></div></section><section id="portfolio" class="experience-section "><div class="container"><div class="reveal"><p class="eyebrow">07 — Web development project</p><h2 class="section-title">My personal portfolio.</h2><p class="section-description">A responsive website documenting my academic journey, experiences, certificates and projects.</p></div><div class="experience-layout" style="margin-top:35px"><div class="experience-visual reveal"><div class="visual-placeholder"><i class="fa-solid fa-laptop-code"></i><p>My Portfolio.</p><span>Design · Development · Personal identity</span></div></div><div class="experience-copy reveal"><h3>A digital space of my own.</h3><div class="experience-meta"><span class="meta-tag">HTML</span><span class="meta-tag">CSS</span><span class="meta-tag">JavaScript</span></div><p>This website brings together my achievements, learning experiences and technical interests in a consistent visual identity. I explored responsive layouts, scroll animations, navigation and interactive certificate galleries.</p><a class="hero-button" href="index.html">EXPLORE MY PORTFOLIO <i class="fa-solid fa-arrow-right"></i></a></div></div></div></section><section class="closing-section"><div class="reveal"><p class="eyebrow">Looking ahead</p><h2>There is always something new to <span>create.</span></h2><p>I hope to continue developing my skills in AI and data engineering, exploring new ideas and building projects that solve meaningful problems.</p><div class="closing-heart"><i class="fa-solid fa-heart"></i></div></div></section></main>    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-logo">
+                My Portfolio.
+            </div>
+
+            <p>
+                © <span id="year"></span> My Portfolio. All rights reserved.
+            </p>
+
+            <div class="footer-socials">
+
+                <a href="index.html" aria-label="Home">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+
+                <a href="aboutme.html" aria-label="About me">
+                    <i class="fa-solid fa-user"></i>
+                </a>
+
+                <a href="projects.html" aria-label="Projects">
+                    <i class="fa-solid fa-folder-open"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MOBILE NAVIGATION
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navbar = document.getElementById("navbar");
+
+        menuToggle.addEventListener("click", () => {
+
+            const isOpen =
+                menuToggle.getAttribute("aria-expanded") === "true";
+
+            menuToggle.setAttribute("aria-expanded", String(!isOpen));
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Open navigation" : "Close navigation"
+            );
+
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fa-solid fa-bars"></i>'
+                : '<i class="fa-solid fa-xmark"></i>';
+
+            navbar.classList.toggle("open", !isOpen);
+
+        });
+
+
+        // CLOSE MOBILE MENU AFTER LINK CLICK
+
+        navbar.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navbar.classList.remove("open");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation");
+
+                menuToggle.innerHTML =
+                    '<i class="fa-solid fa-bars"></i>';
+
+            });
+
+        });
+
+
+        // SCROLL PROGRESS
+
+        const progress = document.querySelector(".scroll-progress");
+
+        function updateProgress() {
+
+            const scrollable =
+                document.documentElement.scrollHeight - window.innerHeight;
+
+            const percentage = scrollable > 0
+                ? (window.scrollY / scrollable) * 100
+                : 0;
+
+            progress.style.width = percentage + "%";
+
+        }
+
+        window.addEventListener("scroll", updateProgress, {
+            passive: true
+        });
+
+        updateProgress();
+
+
+        // SCROLL REVEAL ANIMATIONS
+
+        document.documentElement.classList.add("js");
+        const revealItems = document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window) {
+
+            const observer = new IntersectionObserver(entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.12
+            });
+
+            revealItems.forEach(item => {
+                observer.observe(item);
+            });
+
+        } else {
+
+            revealItems.forEach(item => {
+                item.classList.add("visible");
+            });
+
+        }
+
+
+        // AUTOMATIC COPYRIGHT YEAR
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    
+        </script>
+
+</body>
+</html>

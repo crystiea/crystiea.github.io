@@ -1,0 +1,1169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduMetrics | What-If Simulator</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+body{margin:0;background:#fff7fa;color:#593d4b;font-family:Montserrat,sans-serif}.analysis-page,.analysis-page *{box-sizing:border-box}.analysis-page{max-width:1200px;margin:auto;padding:32px 24px 60px;font-family:Montserrat,sans-serif}.analysis-page h1,.analysis-page h2,.analysis-page h3,.analysis-page p,.analysis-page button,.analysis-page select{font-family:inherit}.analysis-page h1{font-size:28px;color:white;margin:10px 0;font-weight:800}.analysis-page h2{font-size:19px;color:#a31752;margin:0 0 8px;font-weight:750}.analysis-page p{font-size:13px;line-height:1.7;margin:6px 0;color:#805b6d}.analysis-page i{color:#b93d76}.analysis-hero{background:linear-gradient(120deg,#a92f68,#d65d91);border-radius:22px;padding:30px;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px}.analysis-hero p,.analysis-hero i{color:white}.analysis-hero>i{font-size:46px;opacity:.85}.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800}.filters{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:20px 0}.filters label{display:grid;gap:7px;font-size:12px;font-weight:700;color:#a31752}.analysis-page select{border:1px solid #eac5d6;border-radius:9px;padding:10px 14px;background:white;color:#a31752;font-size:13px;max-width:100%}.panel{background:white;border:1px solid #f1d9e5;border-radius:18px;padding:23px;margin-top:20px;box-shadow:0 5px 20px #a3175209}.section-no{font-size:11px;font-weight:800;color:#c34f82;letter-spacing:1.3px;display:block;margin-bottom:8px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}.stat{background:#fff4f9;border:1px solid #f1d9e5;border-radius:13px;padding:16px;min-width:0;overflow-wrap:anywhere}.stat i{font-size:18px;margin-bottom:10px}.stat small{display:block;color:#805b6d;font-size:11px;font-weight:600}.stat strong{display:block;color:#a31752;font-size:18px;margin:8px 0;font-weight:750}.stat p{font-size:11px}.chart-wrap{position:relative;height:300px;margin-top:18px}.bars{display:grid;gap:14px;margin-top:20px}.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:650;color:#a31752}.track{height:10px;border-radius:8px;background:#f9e3ee;margin-top:7px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#e89abb,#b83c76);border-radius:8px}.notice{padding:14px;background:#fff4f9;border-radius:10px;color:#92516e;font-size:13px;line-height:1.6;margin-top:12px}.insight{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #f5e2eb}.insight:last-child{border:0}.insight i{margin-top:5px}.insight strong{font-size:13px;color:#a31752}.analysis-page [hidden]{display:none!important}.analysis-page a{color:#a31752;font-weight:700}.analysis-page table{width:100%;border-collapse:collapse;font-size:12px}.analysis-page td,.analysis-page th{text-align:left;padding:10px;border-bottom:1px solid #f3e1ea}.analysis-page th{color:#a31752}.table-wrap{overflow:auto;margin-top:15px}.analysis-page footer{text-align:center;font-size:11px;color:#a58e9a;margin-top:30px}@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.analysis-page{padding:18px 12px}.panel{padding:16px}.analysis-hero{padding:22px}.analysis-hero h1{font-size:23px}.analysis-hero>i{display:none}.stat strong{font-size:15px}.chart-wrap{height:250px}}
+
+.analysis-page .component-subject{font-weight:700;color:#a31752;margin-top:18px}.component-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}.component-card{border:1px solid #efd1df;border-radius:15px;background:#fff8fb;padding:18px;min-width:0}.component-heading{display:flex;align-items:center;gap:12px}.component-icon{display:grid;place-items:center;width:40px;height:40px;background:#f8dce9;border-radius:11px;flex-shrink:0}.component-heading h3{font-size:16px;font-weight:750;color:#a31752;margin:0 0 4px}.component-heading small{font-size:11px;color:#805b6d}.component-card .bars{margin:18px 0}.component-card .bar-label{align-items:baseline;flex-wrap:wrap;gap:5px 12px}.component-card .bar-label span:last-child{white-space:nowrap}.component-total{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:#f8e1ec;border-radius:9px;color:#a31752;font-size:12px;font-weight:600;flex-wrap:wrap}.component-total strong{font-size:16px}.analysis-page .component-insight{font-size:11px;margin:12px 0 0}.component-insight i{margin-right:4px}@media(max-width:700px){.component-grid{grid-template-columns:1fr}}
+
+.heatmap td:not(:first-child){text-align:center;min-width:75px}.heat-cell{display:block;padding:9px 7px;border-radius:7px;font-weight:700}.heat-legend{display:flex;align-items:center;gap:5px;margin-top:15px;font-size:10px;color:#805b6d;flex-wrap:wrap}.heat-legend i{width:25px;height:9px;border-radius:3px;background:#fce5ef}.heat-legend i:nth-of-type(2){background:#efb4cf}.heat-legend i:nth-of-type(3){background:#d875a1}.heat-legend i:nth-of-type(4){background:#ad3970}.milestone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.milestone{display:flex;gap:12px;background:#fff5f9;border:1px solid #efd1df;border-radius:12px;padding:15px}.milestone strong{font-size:13px;color:#a31752}.milestone p{font-size:12px}.goal-summary{display:flex;gap:20px;align-items:center;margin:18px 0;flex-wrap:wrap}.goal-ring{width:100px;height:100px;border-radius:50%;display:grid;place-items:center}.goal-ring span{background:white;border-radius:50%;width:78px;height:78px;display:grid;place-items:center;color:#a31752;font-weight:800}.goal-tag{display:inline-block;background:#f8e1ec;color:#a31752;border-radius:7px;padding:5px 8px;font-weight:700;font-size:11px}@media(max-width:650px){.milestone-grid{grid-template-columns:1fr}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+.analysis-page .sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.analysis-page .sim-card{background:#fff8fb;border:1px solid #efd1df;border-radius:14px;padding:20px;min-width:0}.sim-card h3{font-size:14px;color:#a31752;margin:0 0 12px;overflow-wrap:anywhere}.sim-card label,.sim-controls label{display:grid;gap:8px;font-size:12px;font-weight:700;color:#a31752}.sim-controls{display:flex;flex-wrap:wrap;gap:16px;margin:18px 0}.analysis-page input[type=number]{width:90px;padding:10px;border:1px solid #eac5d6;border-radius:8px;font:600 13px Montserrat,sans-serif;color:#a31752;background:white}.analysis-page input[type=range]{width:100%;accent-color:#c92f6f;min-width:0}.sim-input{display:flex;align-items:center;gap:12px;margin:14px 0}.sim-grade{display:flex;justify-content:space-between;gap:10px;padding:12px;background:#f8e1ec;border-radius:9px;color:#a31752;font-size:13px}.analysis-page .sim-btn{border:1px solid #d65d91;border-radius:9px;background:#a31752;color:white;padding:11px 16px;font:700 12px Montserrat,sans-serif;cursor:pointer}.analysis-page .sim-btn.secondary{background:white;color:#a31752}.sim-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.sim-score{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.sim-score small{display:block;font-size:11px;color:#805b6d}.sim-score strong{display:block;font-size:24px;color:#a31752;margin-top:8px}.sim-card .sim-delta{margin-top:14px;border-top:1px solid #efd1df;padding-top:10px}.sim-breakdown{font-size:11px;line-height:1.7;color:#805b6d;margin-top:10px}.sim-card .track{margin-bottom:12px}.sim-card input:disabled{opacity:.5}.sim-target{font-weight:700;color:#a31752}@media(max-width:700px){.analysis-page .sim-grid{grid-template-columns:1fr}.sim-controls label{max-width:100%}}
+</style><style>.elm-scroll{overflow-x:auto;margin-top:12px}.elm-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #edc8da;border-radius:10px;overflow:hidden;color:#a31752;font-size:.9rem;text-align:left}.elm-table th,.elm-table td{padding:12px 16px;border-bottom:1px solid #efd5e2;white-space:nowrap}.elm-table th{background:#f4d6e5;font-weight:700}.elm-table tr:nth-child(odd) td{background:#fff8fb}.elm-table tr:nth-child(even) td{background:#fceef5}.elm-table tr:last-child td{border-bottom:0}.elm-table td:last-child{font-weight:700}.elm-reference{max-width:340px;margin-top:20px;color:#a31752}.elm-reference .elm-table{margin-top:8px;font-size:.8rem}.elm-reference .elm-table td,.elm-reference .elm-table th{padding:7px 12px}</style></head>
+
+
+<body class="dashboard-page">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <div class="header-left">
+
+            <button type="button"
+                    class="menu-button"
+                    id="menuToggle"
+                    aria-label="Open menu"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars" style="color: #b94f7f;"></i>
+
+            </button>
+
+            <a href="dashboard.html" class="brand-logo">
+
+                <div class="brand-logo-icon">
+                    <i class="fa-solid fa-chart-line" style="color: white;"></i>
+                </div>
+
+                <h2>EduMetrics<span>.</span></h2>
+
+            </a>
+
+        </div>
+
+        <div class="header-right">
+
+            <!-- NOTIFICATIONS -->
+            <div class="notification-container">
+
+                <button type="button"
+                        class="notification-button"
+                        id="notificationToggle"
+                        aria-label="Notifications">
+
+                    <i class="fa-regular fa-bell" style="color: #b94f7f;"></i>
+
+                </button>
+
+                <div class="notification-box" id="notificationBox">
+
+                    <div class="notification-header">
+
+                        <div>
+                            <h3>Notifications</h3>
+                            <p>Your latest updates</p>
+                        </div>
+
+                        <i class="fa-regular fa-bell" style="color: #b94f7f;"></i>
+
+                    </div>
+
+                    <div class="notification-content" id="notificationContent">
+
+                        <div class="notification-empty">
+
+                            <i class="fa-regular fa-bell-slash" style="color: #b94f7f;"></i>
+
+                            <b>You're all caught up!</b>
+
+                            <p>
+                                New notifications will appear here when available.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PROFILE -->
+            <div class="profile" id="profileSection">
+
+                <a href="profile.html"
+                   class="profile-link"
+                   id="profileLink"
+                   aria-label="Open profile">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <i class="fa-solid fa-user" style="color: white;"></i>
+                    </div>
+
+                    <b class="username" id="username">Loading...</b>
+
+                </a>
+
+                <button type="button"
+                        class="dashboard-login-button"
+                        id="loginButton"
+                        hidden>
+                    Login
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- SIDEBAR -->
+    <aside class="menu-list"
+          id="sidebar"
+          aria-label="Main navigation">
+
+        <div class="sidebar-top">
+
+            <div class="sidebar-heading">
+
+                <span>MENU</span>
+
+                <button type="button"
+                        class="sidebar-close"
+                        id="sidebarClose"
+                        aria-label="Close menu">
+
+                    <i class="fa-solid fa-xmark" style="color: #b94f7f;"></i>
+
+                </button>
+
+            </div>
+
+            <!-- OVERVIEW -->
+            <div class="menu-category">
+
+                <span class="menu-category-title">OVERVIEW</span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="dashboard.html" class="menu-item">
+
+                        <i class="fa-solid fa-house" style="color: #b94f7f;"></i>
+
+                        <b>Dashboard</b>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <!-- ACADEMIC -->
+            <div class="menu-category">
+
+                <span class="menu-category-title">ACADEMIC</span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="examresults.html" class="menu-item">
+
+                        <i class="fa-solid fa-clipboard-list" style="color: #b94f7f;"></i>
+
+                        <b>Examination Results</b>
+
+                    </a>
+
+                    <a href="examcalendar.html"
+                       class="menu-item">
+
+                        <i class="fa-solid fa-calendar-days" style="color: #b94f7f;"></i>
+
+                        <b>Exam Calendar</b>
+
+                    </a>
+
+                    <a href="scorecalculator.html" class="menu-item">
+
+                        <i class="fa-solid fa-calculator" style="color: #b94f7f;"></i>
+
+                        <b>Score Calculator</b>
+
+                    </a>
+
+                    <a href="subjectanalysis.html" class="menu-item">
+
+                        <i class="fa-solid fa-chart-column" style="color: #b94f7f;"></i>
+
+                        <b>Subject Analysis</b>
+
+                    </a>
+
+                    <a href="progresstracker.html" class="menu-item">
+
+                        <i class="fa-solid fa-arrow-trend-up" style="color: #b94f7f;"></i>
+
+                        <b>Progress Tracker</b>
+
+                    </a>
+
+                    <a href="reports.html" class="menu-item">
+
+                        <i class="fa-solid fa-file-lines" style="color: #b94f7f;"></i>
+
+                        <b>Academic Reports</b>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <!-- AI & INSIGHTS -->
+            <div class="menu-category">
+
+                <span class="menu-category-title">AI & INSIGHTS</span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="aipredictor.html" class="menu-item">
+
+                        <i class="fa-solid fa-brain" style="color: #b94f7f;"></i>
+
+                        <b>AI Predictor</b>
+
+                    </a>
+
+                    <a href="recommendations.html" class="menu-item">
+
+                        <i class="fa-solid fa-lightbulb" style="color: #b94f7f;"></i>
+
+                        <b>AI Recommendations</b>
+
+                    </a>
+
+                    <a href="whatifsimulator.html" class="menu-item active" aria-current="page">
+
+                        <i class="fa-solid fa-sliders" style="color: #b94f7f;"></i>
+
+                        <b>What-If Simulator</b>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </div>
+
+        <!-- ACCOUNT -->
+        <div class="sidebar-bottom">
+
+            <div class="menu-category">
+
+                <span class="menu-category-title">ACCOUNT</span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="profile.html" class="menu-item">
+
+                        <i class="fa-solid fa-user-gear" style="color: #b94f7f;"></i>
+
+                        <b>Profile & Settings</b>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <button type="button"
+                    class="menu-item logout-menu-item"
+                    id="logoutTrigger">
+
+                <i class="fa-solid fa-arrow-right-from-bracket" style="color: #b94f7f;"></i>
+
+                <b>Log out</b>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+
+<main class="analysis-page"><section class="analysis-hero"><div><span class="eyebrow">EXPLORE YOUR POSSIBILITIES</span><h1>What-If Simulator</h1><p>Experiment with your marks and discover how different outcomes could affect your academic performance.</p></div><i class="fa-solid fa-sliders"></i></section><div id="status" class="notice" role="status">Loading your examination records...</div><div id="analysisContent" hidden>
+<section class="panel"><span class="section-no">01 / OVERVIEW</span><h2><i class="fa-solid fa-chart-pie"></i> Simulation Overview</h2><p>Actual results are never changed by this simulator.</p><div id="overview" class="stats"></div></section>
+<section class="panel"><span class="section-no">02 / CONFIGURATION</span><h2><i class="fa-solid fa-gear"></i> Simulation Configuration</h2><div class="sim-controls"><label>Academic year<select id="yearFilter"></select></label><label>Secondary level<select id="levelFilter"></select></label><label>Baseline examination<select id="examFilter"></select></label><label>Simulation mode<select id="mode"><option value="exam">Individual examination</option><option value="annual">Weighted annual impact</option></select></label></div><div class="sim-controls" id="r2Controls"><label>First R2 subject<select id="r2one"></select></label><label>Second R2 subject<select id="r2two"></select></label></div><p id="r2Note">R2 selections are local to this simulation. Choose subjects relevant to your intended course.</p><div id="modeNote" class="notice"></div></section>
+<section class="panel"><span class="section-no">03 / SUBJECTS</span><h2><i class="fa-solid fa-sliders"></i> Adjust Subject Results</h2><p>Adjust marks from 0 to 100. Grades update automatically. Combined subjects use their overall mark.</p><div class="sim-actions"><button class="sim-btn secondary" id="reset">Reset to actual results</button><button class="sim-btn" id="boost">Try +5 marks for every subject</button></div><div id="subjects" class="sim-grid"></div></section>
+<section class="panel"><span class="section-no">04 / AGGREGATES</span><h2><i class="fa-solid fa-calculator"></i> Simulated Aggregate Scores</h2><p>Lower scores are better. These are hypothetical raw scores using EduMetrics' existing calculator rules.</p><div id="aggregates" class="sim-grid" aria-live="polite"></div></section>
+<section class="panel"><span class="section-no">05 / COMPARISON</span><h2><i class="fa-solid fa-chart-column"></i> Performance Comparison</h2><p>Compare actual and hypothetical marks for the selected mode.</p><div id="comparison" class="sim-grid"></div></section>
+<section class="panel"><span class="section-no">06 / TARGET PLANNER</span><h2><i class="fa-solid fa-bullseye"></i> Target Score Planner</h2><div class="sim-controls"><label>Aggregate<select id="targetType"><option value="l1r4">L1R4</option><option value="l1r5">L1R5</option><option value="elr2b2">ELR2B2</option></select></label><label>Desired raw score<input id="target" type="number" min="5" max="54" value="10" step="1"></label></div><div id="targetResult" class="notice" aria-live="polite"></div><div id="suggestions" class="sim-grid"></div><p>Suggestions test higher mark boundaries for one subject at a time, keeping other marks fixed. They are not AI predictions or a guarantee of admission.</p></section>
+<section class="panel"><span class="section-no">07 / ANNUAL TARGET</span><h2><i class="fa-solid fa-bullseye"></i> Annual Grade Target Planner</h2><p>Plan the remaining marks needed for your desired annual subject grade using actual results and your saved examination weightages. Uses the academic year and level selected above.</p><div class="sim-controls"><label>Subject<select id="annualSubject"></select></label><label>Desired overall grade<select id="annualGoal"></select></label></div><div id="annualPlan"></div></section></div><footer>EduMetrics · Track. Analyse. Achieve.</footer></main><script type="module">
+
+        import { auth, db } from "./firebase.js";
+
+        import {
+            collection,
+            addDoc,
+            getDocs,
+            getDoc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            doc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+
+        // ==========================================
+        // DASHBOARD HEADER ELEMENTS
+        // ==========================================
+
+        const username = document.getElementById("username");
+        const loginButton = document.getElementById("loginButton");
+
+        const sidebar = document.getElementById("sidebar");
+        const menuToggle = document.getElementById("menuToggle");
+        const sidebarClose = document.getElementById("sidebarClose");
+        const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+        const logoutTrigger = document.getElementById("logoutTrigger");
+
+        const notificationToggle = document.getElementById("notificationToggle");
+        const notificationBox = document.getElementById("notificationBox");
+        const notificationContent = document.getElementById("notificationContent");
+
+        // ==========================================
+        // SIDEBAR
+        // ==========================================
+
+        function openSidebar() {
+
+            sidebar.classList.add("open");
+            sidebarBackdrop.classList.add("visible");
+
+            menuToggle.setAttribute("aria-expanded", "true");
+
+            document.body.classList.add("sidebar-open");
+
+        }
+
+        function closeSidebar() {
+
+            sidebar.classList.remove("open");
+            sidebarBackdrop.classList.remove("visible");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+            document.body.classList.remove("sidebar-open");
+
+        }
+
+        menuToggle.addEventListener("click", openSidebar);
+        sidebarClose.addEventListener("click", closeSidebar);
+        sidebarBackdrop.addEventListener("click", closeSidebar);
+
+
+        // ==========================================
+        // NOTIFICATIONS
+        // ==========================================
+
+        notificationToggle.addEventListener("click", function(event) {
+
+            event.stopPropagation();
+
+            notificationBox.classList.toggle("show");
+
+        });
+
+        document.addEventListener("click", function(event) {
+
+            if (
+                !notificationBox.contains(event.target) &&
+                !notificationToggle.contains(event.target)
+            ) {
+
+                notificationBox.classList.remove("show");
+
+            }
+
+        });
+
+
+        // ==========================================
+        // LOGIN BUTTON
+        // ==========================================
+
+        loginButton.addEventListener("click", function() {
+
+            window.location.href = "login.html";
+
+        });
+
+
+        // ==========================================
+        // LOGOUT
+        // ==========================================
+
+        import { signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+        logoutTrigger.addEventListener("click", async function() {
+
+            const confirmed = confirm("Are you sure you want to log out?");
+
+            if (!confirmed) return;
+
+            try {
+
+                await signOut(auth);
+
+                window.location.href = "login.html";
+
+            } catch (error) {
+
+                console.error("Logout error:", error);
+
+                alert("Unable to log out. Please try again.");
+
+            }
+
+        });
+
+
+        // ==========================================
+        // KEYBOARD
+        // ==========================================
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                closeSidebar();
+
+                notificationBox.classList.remove("show");
+
+            }
+
+        });
+
+        // ==========================================
+        // EXAMINATION NOTIFICATIONS
+        // ==========================================
+
+        function getDateDifference(examDate) {
+
+            const [year, month, day] = examDate.split("-").map(Number);
+
+            const exam = new Date(year, month - 1, day);
+            const today = new Date();
+
+            exam.setHours(0, 0, 0, 0);
+            today.setHours(0, 0, 0, 0);
+
+            return Math.round(
+                (exam - today) / (1000 * 60 * 60 * 24)
+            );
+
+        }
+
+
+        async function loadExamNotifications(user) {
+
+            try {
+
+                const examsRef = collection(
+                    db,
+                    "users",
+                    user.uid,
+                    "examCalendar"
+                );
+
+                const examSnapshot = await getDocs(examsRef);
+
+
+                const reminders = collection(db,"users",user.uid,"notifications");
+                const existing = await getDocs(reminders);
+                const wanted = new Map();
+                for(const item of examSnapshot.docs){const e=item.data();if(!e.date)continue;const days=getDateDifference(e.date);if(days<0||days>7)continue;const stage=days===0?0:days===1?1:days<=3?3:7;wanted.set(`exam_${item.id}`,{type:"exam_reminder",examId:item.id,title:"Upcoming Examination",examName:e.name,subject:e.subject||"",examDate:e.date,stage});}
+                for(const item of existing.docs){if(item.data().type==="exam_reminder"&&!wanted.has(item.id))await deleteDoc(item.ref);}
+                for(const [id,data] of wanted){const old=existing.docs.find(x=>x.id===id)?.data();if(!old||Object.keys(data).some(k=>old[k]!==data[k]))await setDoc(doc(reminders,id),{...data,dismissed:false,createdAt:new Date()});}
+                await displayExamNotifications(user);
+
+            } catch (error) {
+
+                console.error("Notification loading error:", error);
+
+            }
+
+        }
+
+
+        async function displayExamNotifications(user) {
+
+            const notificationsRef = collection(
+                db,
+                "users",
+                user.uid,
+                "notifications"
+            );
+
+            const snapshot = await getDocs(notificationsRef);
+
+            notificationContent.innerHTML = "";
+
+
+            const activeNotifications = snapshot.docs
+                .map(item => ({
+                    id: item.id,
+                    ...item.data()
+                }))
+                .filter(item => item.dismissed !== true && item.examDate && getDateDifference(item.examDate)>=0);
+
+
+            if (activeNotifications.length === 0) {
+
+                notificationContent.innerHTML = `
+
+                    <div class="notification-empty">
+
+                        <i class="fa-regular fa-bell-slash"
+                        style="color: #b94f7f;"></i>
+
+                        <b>You're all caught up!</b>
+
+                        <p>
+                            New notifications will appear here when available.
+                        </p>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            activeNotifications.sort((a, b) =>
+                a.examDate.localeCompare(b.examDate)
+            );
+
+
+            activeNotifications.forEach(notification => {
+
+                const card = document.createElement("div");
+
+                card.style.cssText = `
+                    padding: 15px;
+                    border-bottom: 1px solid #f2dce6;
+                    display: flex;
+                    gap: 12px;
+                    align-items: flex-start;
+                `;
+
+
+                const icon = document.createElement("i");
+
+                icon.className = "fa-solid fa-calendar-check";
+
+                icon.style.cssText = `
+                    color: #b94f7f;
+                    font-size: 19px;
+                    margin-top: 3px;
+                `;
+
+
+                const details = document.createElement("div");
+
+                details.style.flex = "1";
+
+
+                const title = document.createElement("b");
+
+                title.textContent = notification.title;
+
+
+                const description = document.createElement("p");
+
+                const daysRemaining =
+                    getDateDifference(notification.examDate);
+
+                description.textContent =
+                    `${notification.examName}${notification.subject ? " · " + notification.subject : ""} · ${
+                        daysRemaining === 0
+                            ? "Today"
+                            : daysRemaining === 1
+                                ? "Tomorrow"
+                                : `In ${daysRemaining} days`
+                    }`
+                description.style.cssText = `
+                    font-size: 12px;
+                    color: #927b87;
+                    margin: 6px 0;
+                `;
+
+
+                const date = document.createElement("small");
+
+                const [year, month, day] =
+                    notification.examDate.split("-").map(Number);
+
+                date.textContent = new Date(
+                    year,
+                    month - 1,
+                    day
+                ).toLocaleDateString("en-SG", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                });
+
+                date.style.color = "#b94f7f";
+
+
+                const clearButton = document.createElement("button");
+
+                clearButton.type = "button";
+                clearButton.textContent = "Clear";
+
+                clearButton.style.cssText = `
+                    border: none;
+                    background: transparent;
+                    color: #b94f7f;
+                    cursor: pointer;
+                    font-size: 12px;
+                    font-weight: 700;
+                    padding: 5px 5px;
+                `;
+
+
+                clearButton.addEventListener("click", async () => {
+
+                    try {
+
+                        await updateDoc(
+                            doc(
+                                db,
+                                "users",
+                                user.uid,
+                                "notifications",
+                                notification.id
+                            ),
+                            {
+                                dismissed: true,
+                                dismissedAt: new Date()
+                            }
+                        );
+
+                        await displayExamNotifications(user);
+
+                    } catch (error) {
+
+                        console.error(
+                            "Unable to clear notification:",
+                            error
+                        );
+
+                    }
+
+                });
+
+
+                details.append(
+                    title,
+                    description,
+                    date,
+                    clearButton
+                );
+
+                card.append(icon, details);
+
+                notificationContent.appendChild(card);
+
+            });
+
+        }
+
+
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stages=['WA1','WA2','WA3','WA4','EOY','PRELIM','O_LEVEL','N_LEVEL','SBB_NATIONAL'];
+const label=t=>({PRELIM:'Preliminary',O_LEVEL:'O-Level',N_LEVEL:'N-Level',SBB_NATIONAL:'National Examination'}[t]||t||'Examination');
+const mark=v=>v===null||v===undefined||String(v).trim()===''||!Number.isFinite(Number(v))||Number(v)<0||Number(v)>100?null:Number(v);
+const fmt=v=>v===null||v===undefined?'--':Number(v.toFixed(2))+'%';
+const pp=v=>(v>0?'+':'')+Number(v.toFixed(2))+' pp';
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const grade=(m,l)=>m===null?'--':(l==='G2'?[[75,'1'],[70,'2'],[65,'3'],[60,'4'],[50,'5'],[0,'6']]:[[75,'A1'],[70,'A2'],[65,'B3'],[60,'B4'],[55,'C5'],[50,'C6'],[45,'D7'],[40,'E8'],[0,'F9']]).find(x=>m>=x[0])[1];
+const gradeRank=(g,l)=>(l==='G2'?['1','2','3','4','5','6']:['A1','A2','B3','B4','C5','C6','D7','E8','F9']).indexOf(String(g));
+let profile={}, exams=[], profileSubjects=[];
+const key=(n,l)=>JSON.stringify([String(n).trim().toLowerCase(),String(l||'')]);
+function options(el,items,preferred){el.replaceChildren(...items.map(([v,t])=>new Option(t,v)));if(items.some(x=>x[0]===preferred))el.value=preferred;}
+        const GRADE_POINTS = {
+            "A1": 1,
+            "A2": 2,
+            "B3": 3,
+            "B4": 4,
+            "C5": 5,
+            "C6": 6,
+            "D7": 7,
+            "E8": 8,
+            "F9": 9
+        };
+
+
+        // ==========================================
+        // GENERAL HELPERS
+        // ==========================================
+
+        function escapeHTML(value) {
+            return String(value ?? "")
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+        }
+
+        function normaliseName(value) {
+            return String(value || "")
+                .trim()
+                .replace(/\s+/g, " ")
+                .toLowerCase();
+        }
+
+        function normaliseSubjectName(subject) {
+
+            if (typeof subject === "string") {
+                return subject.trim();
+            }
+
+            return (
+                subject?.subject ||
+                subject?.name ||
+                subject?.title ||
+                ""
+            ).trim();
+        }
+
+        function getSubjectStream(subject) {
+
+            if (typeof subject === "string") {
+                return "G3";
+            }
+
+            return String(
+                subject?.stream ||
+                subject?.level ||
+                "G3"
+            ).toUpperCase();
+        }
+
+        function getSubjectCategory(name, storedCategory = "") {
+
+            const value = String(storedCategory).toLowerCase();
+
+            if (value.includes("humanities")) return "humanities";
+            if (value.includes("math")) return "math";
+            if (value.includes("science")) return "science";
+
+            const subject = name.toLowerCase();
+
+            if (
+                subject.includes("humanities") ||
+                subject.includes("history") ||
+                subject.includes("geography") ||
+                subject.includes("social studies")
+            ) {
+                return "humanities";
+            }
+
+            if (
+                subject.includes("math") ||
+                subject.includes("mathematics")
+            ) {
+                return "math";
+            }
+
+            if (
+                subject.includes("science") ||
+                subject.includes("biology") ||
+                subject.includes("chemistry") ||
+                subject.includes("physics")
+            ) {
+                return "science";
+            }
+
+            return "other";
+        }
+
+        function isEnglish(name) {
+            return /^english$/i.test(name.trim());
+        }
+
+        function isHigherMotherTongue(name) {
+            return /higher\s*(chinese|malay|tamil)/i.test(name);
+        }
+
+        function isMotherTongue(name) {
+            return /^(chinese|malay|tamil)$/i.test(name.trim());
+        }
+
+        function getMotherTongueLanguage(name) {
+            return name.match(/(chinese|malay|tamil)/i)?.[0]?.toLowerCase() || null;
+        }
+
+        function isReligiousKnowledge(name) {
+            return /religious knowledge/i.test(name);
+        }
+
+        function getGradeValue(item) {
+
+            return String(
+                item?.aggregateGrade ||
+                item?.grade ||
+                item?.mark ||
+                ""
+            ).trim().toUpperCase();
+        }
+
+        function getGradePoints(item) {
+
+            const grade = getGradeValue(item);
+
+            return GRADE_POINTS[grade] ?? null;
+        }
+
+        function isMotherTongueBGradeEligible(result) {
+
+            const grade = String(result.grade || "").toUpperCase();
+
+            // Mother Tongue B is counted only when Merit or Pass is recorded.
+            if (grade === "MERIT" || grade === "PASS") {
+                return true;
+            }
+
+            return false;
+        }
+
+        function isEligible(result) {
+
+            if (!result || !result.name) return false;
+            if (isReligiousKnowledge(result.name)) return false;
+
+            // Only G3 results are converted into the G3 grade-point scale.
+            if (result.stream === "G2") return false;
+
+            if (result.points === null) return false;
+
+            if (isMotherTongue(result.name)) {
+                return isMotherTongueBGradeEligible(result);
+            }
+
+            return true;
+        }
+
+
+        function prepareExamResults(exam) {
+
+            const results = [];
+
+            const examSubjects = Array.isArray(exam.subjects)
+                ? exam.subjects
+                : [];
+
+            for (const item of examSubjects) {
+
+                const name = normaliseSubjectName(item);
+
+                if (!name) continue;
+
+                const grade = getGradeValue(item);
+                const points = getGradePoints(item);
+
+                const profileSubject = profileSubjects.find(subject =>
+                    normaliseName(subject.name) === normaliseName(name)
+                );
+
+                const stream = String(
+                    item?.level ||
+                    item?.stream ||
+                    profileSubject?.stream ||
+                    "G3"
+                ).toUpperCase();
+
+                results.push({
+                    name,
+                    grade: grade || "—",
+                    points,
+                    category: getSubjectCategory(
+                        name,
+                        item?.category || ""
+                    ),
+                    stream
+                });
+            }
+
+            return results;
+        }
+
+
+        // ==========================================
+        // EXAMINATION COMPLETENESS
+        // ==========================================
+
+        function isCompleteExam(exam) {
+
+            if (!profileSubjects.length) return false;
+
+            const results = prepareExamResults(exam);
+
+            return profileSubjects.every(subject => {
+
+                const matchingResult = results.find(result =>
+                    normaliseName(result.name) === normaliseName(subject.name)
+                );
+
+                return Boolean(
+                    matchingResult &&
+                    matchingResult.grade !== "—"
+                );
+            });
+        }
+
+        function chooseL1(subjects) {
+
+            const english = subjects.find(item =>
+                isEnglish(item.name)
+            );
+
+            const higherMT = subjects
+                .filter(item => isHigherMotherTongue(item.name))
+                .sort((a, b) => a.points - b.points)[0];
+
+            if (!english) return higherMT || null;
+            if (!higherMT) return english;
+
+            return english.points <= higherMT.points
+                ? english
+                : higherMT;
+        }
+
+        function removeChosenSubjects(subjects, chosen) {
+
+            const chosenNames = new Set(
+                chosen.map(item => normaliseName(item.name))
+            );
+
+            return subjects.filter(item =>
+                !chosenNames.has(normaliseName(item.name))
+            );
+        }
+
+        function removeSameMotherTongueLanguage(subjects, l1) {
+
+            const language = getMotherTongueLanguage(l1.name);
+
+            if (!language) return subjects;
+
+            return subjects.filter(item => {
+
+                const otherLanguage = getMotherTongueLanguage(item.name);
+
+                return otherLanguage !== language;
+            });
+        }
+
+
+        // ==========================================
+        // CALCULATE L1R4 / L1R5
+        // ==========================================
+
+        function calculateL1R(subjects, numberOfR) {
+
+            const l1 = chooseL1(subjects);
+
+            if (!l1) {
+                return {
+                    score: null,
+                    subjects: [],
+                    reason: "An English or Higher Mother Tongue result is required."
+                };
+            }
+
+            const selected = [l1];
+
+            let remaining = removeChosenSubjects(subjects, selected);
+
+            remaining = removeSameMotherTongueLanguage(remaining, l1);
+
+            // R1: Best Humanities.
+            const humanities = remaining
+                .filter(item => item.category === "humanities")
+                .sort((a, b) => a.points - b.points)[0];
+
+            if (humanities) {
+                selected.push(humanities);
+            }
+
+            remaining = removeChosenSubjects(subjects, selected);
+
+            remaining = removeSameMotherTongueLanguage(remaining, l1);
+
+            // R2: Best Mathematics or Science.
+            const mathScience = remaining
+                .filter(item =>
+                    item.category === "math" ||
+                    item.category === "science"
+                )
+                .sort((a, b) => a.points - b.points)[0];
+
+            if (mathScience) {
+                selected.push(mathScience);
+            }
+
+            remaining = removeChosenSubjects(subjects, selected);
+
+            remaining = removeSameMotherTongueLanguage(remaining, l1);
+
+            // R3: Best remaining Humanities, Mathematics or Science.
+            const r3 = remaining
+                .filter(item =>
+                    ["humanities", "math", "science"].includes(item.category)
+                )
+                .sort((a, b) => a.points - b.points)[0];
+
+            if (r3 && selected.length < numberOfR + 1) {
+                selected.push(r3);
+            }
+
+            remaining = removeChosenSubjects(subjects, selected);
+
+            remaining = removeSameMotherTongueLanguage(remaining, l1);
+
+            // Remaining R subjects: best eligible subjects.
+            while (
+                selected.length < numberOfR + 1 &&
+                remaining.length > 0
+            ) {
+
+                remaining.sort((a, b) => a.points - b.points);
+
+                selected.push(remaining.shift());
+
+                remaining = removeChosenSubjects(subjects, selected);
+            }
+
+            if (selected.length < numberOfR + 1) {
+
+                return {
+                    score: null,
+                    subjects: selected,
+                    reason: `Not enough eligible subjects for L1R${numberOfR}.`
+                };
+            }
+
+            return {
+                score: selected.reduce(
+                    (total, item) => total + item.points,
+                    0
+                ),
+                subjects: selected,
+                reason: ""
+            };
+        }
+
+
+
+let baseline=null, draft=[], savedR2={}, annualBase=null;
+const round=v=>Math.round((v+Number.EPSILON)*100)/100;
+const notice=t=>`<div class="notice">${esc(t)}</div>`;
+const score=v=>Number.isFinite(v)?v:'--';
+const rank=e=>stages.includes(e.type)?stages.indexOf(e.type):99;
+const selected=()=>exams.filter(e=>String(e.year)===$('yearFilter').value&&String(e.level)===$('levelFilter').value);
+const levelOf=s=>String(s.level||s.stream||profileSubjects.find(p=>normaliseName(p.name)===normaliseName(normaliseSubjectName(s)))?.stream||'G3').toUpperCase();
+const asSubject=(s,m)=>{const l=levelOf(s),g=grade(m,l);return {...s,level:l,mark:m,grade:g,aggregateGrade:baseline?.stream==='SBB'&&l==='G3'?({A1:'1',A2:'1',B3:'1',B4:'2',C5:'2',C6:'2',D7:'3',E8:'4',F9:'5'}[g]):g};};
+function annual(replacement){const st=profile.examStructure;if(typeof st?.hasWA4!=='boolean')return null;const types=['WA1','WA2','WA3',...(st.hasWA4?['WA4']:[]),'EOY'],weights=types.map(t=>st.weightings?.[t]);if(weights.some(w=>typeof w!=='number'||!Number.isFinite(w)||w<0||w>100)||Math.abs(weights.reduce((a,b)=>a+b,0)-100)>.000001||!types.includes(baseline?.type))return null;const matches=types.map(t=>selected().filter(e=>e.type===t));if(matches.some(m=>m.length!==1||!isCompleteExam(m[0])))return null;const parts=matches.map(m=>m[0].id===baseline.id?replacement:m[0]);const subjects=[];for(const s of profileSubjects){const rs=parts.map(e=>e.subjects.find(r=>normaliseName(normaliseSubjectName(r))===normaliseName(s.name)));if(rs.some(r=>!r||mark(r.mark)===null)||rs.some(r=>levelOf(r)!==levelOf(rs[0])))return null;subjects.push(asSubject(rs[0],round(rs.reduce((a,r,i)=>a+Number(r.mark)*weights[i]/100,0))));}return subjects.length?{...baseline,type:'OVERALL',subjects}:null;}
+
+const elmMode=()=>['G2','SBB'].includes(String(profile.stream||'G3').toUpperCase());
+const mixedMode=()=>String(profile.stream||'').toUpperCase()==='SBB';
+const elmMap={A1:1,A2:1,B3:1,B4:2,C5:2,C6:2,D7:3,E8:4,F9:5};
+function calculateElm(e){
+ const empty={score:null,subjects:[]}; if(!e||!isCompleteExam(e))return empty;
+ const unique=new Map();
+ for(const r of e.subjects){const name=normaliseSubjectName(r),stream=levelOf(r),g=String(r.grade??'').trim().toUpperCase();
+ if(!name||isReligiousKnowledge(name)||/^(cca|co.curricular activities)$/i.test(name))continue;
+ const points=stream==='G2'&&/^[1-6]$/.test(g)?Number(g):stream==='G3'?elmMap[g]:null;if(!points)continue;
+ const n=normaliseName(name),key=/^(higher |lower )?(chinese|malay|tamil|mother tongue)( language)?$/i.test(n)?'mother tongue':/^(english|english language)$/.test(n)?'english':/^(e[- ]?math(s|ematics)?|math(s|ematics)?)$/.test(n)?'mathematics':n;
+ if(!unique.has(key)||unique.get(key).points>points)unique.set(key,{name,stream,grade:g,points,key});}
+ const el=unique.get('english'),ma=unique.get('mathematics'),rest=[...unique.values()].filter(r=>r!==el&&r!==ma).sort((a,b)=>a.points-b.points||a.name.localeCompare(b.name));
+ if(!el||!ma||rest.length<3)return empty;const subjects=[el,ma,...rest.slice(0,3)];return {score:subjects.reduce((a,r)=>a+r.points,0),subjects};
+}
+function elmBreakdown(result){if(!result.subjects.length)return '';const mixed=mixedMode();return `<div class="elm-scroll"><table class="elm-table"><thead><tr><th>Component</th><th>Subject</th>${mixed?'<th>Original grade</th>':''}<th>G2 points</th></tr></thead><tbody>${result.subjects.map((r,i)=>`<tr><td>${['EL','MA','B1','B2','B3'][i]}</td><td>${esc(r.name)}${mixed?' ('+esc(r.stream)+')':''}</td>${mixed?'<td>'+esc(r.grade)+'</td>':''}<td>${r.points}</td></tr>`).join('')}</tbody></table></div>${mixed?'<div class="elm-reference"><strong>G3 to G2 conversion</strong><table class="elm-table"><thead><tr><th>G3 grade</th><th>G2 points</th></tr></thead><tbody>'+[['A1, A2, B3',1],['B4, C5, C6',2],['D7',3],['E8',4],['F9',5]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+'</tbody></table></div>':''}`;}
+function configureStream(){if(!elmMode())return;labels={elmab3:'ELMAB3'};$('r2Controls').style.display='none';$('r2Note').style.display='none';options($('targetType'),[['elmab3','ELMAB3']]);$('target').max=30;$('target').value=12;$('aggregates').style.gridTemplateColumns='minmax(0,1fr)';}
+
+function aggregate(e){if(elmMode())return {elmab3:calculateElm(e)};const empty={l1r4:{score:null,subjects:[]},l1r5:{score:null,subjects:[]},elr2b2:{score:null,subjects:[]}};if(!e||!isCompleteExam(e))return empty;const s=prepareExamResults(e).filter(isEligible).sort((a,b)=>a.points-b.points);const a=calculateL1R(s,4),b=calculateL1R(s,5);const english=s.find(x=>isEnglish(x.name)),one=s.find(x=>normaliseName(x.name)===normaliseName($('r2one').value)),two=s.find(x=>normaliseName(x.name)===normaliseName($('r2two').value));let c=empty.elr2b2;if(english&&one&&two&&new Set([english,one,two]).size===3){const chosen=[english,one,two],langs=new Set(chosen.map(x=>getMotherTongueLanguage(x.name)).filter(Boolean));const rest=removeChosenSubjects(s,chosen).filter(x=>!langs.has(getMotherTongueLanguage(x.name))).sort((a,b)=>a.points-b.points);if(rest.length>=2){const subjects=[...chosen,...rest.slice(0,2)];c={score:subjects.reduce((a,x)=>a+x.points,0),subjects};}}return {l1r4:a,l1r5:b,elr2b2:c};}
+function simulated(values=draft){return {...baseline,subjects:baseline.subjects.map((s,i)=>values[i]===null||values[i]===mark(s.mark)?{...s}:asSubject(s,values[i]))};}
+function modeExam(e){return $('mode').value==='annual'?annual(e):e;}
+function refreshLevels(){options($('levelFilter'),[...new Set(exams.filter(e=>String(e.year)===$('yearFilter').value).map(e=>String(e.level)))].sort().map(l=>[l,'Secondary '+l]));refreshExams();}
+function refreshExams(){const es=selected().sort((a,b)=>rank(a)-rank(b));options($('examFilter'),es.map(e=>[e.id,label(e.type)]),es.at(-1)?.id);loadBaseline();}
+function loadBaseline(){baseline=selected().find(e=>e.id===$('examFilter').value);if(!baseline)return;draft=baseline.subjects.map(s=>mark(s.mark));const names=prepareExamResults(baseline).filter(s=>s.stream==='G3'&&!isEnglish(s.name)).map(s=>s.name);for(const [id,pref] of [['r2one',savedR2.subjectOne],['r2two',savedR2.subjectTwo]])options($(id),[['','Choose subject'],...[...new Set(names)].map(n=>[n,n])],$(id).value||pref);annualBase=annual(baseline);$('mode').options[1].disabled=!annualBase;if(!annualBase)$('mode').value='exam';renderInputs();refresh();initPlanner();}
+function renderInputs(){$('subjects').innerHTML=baseline.subjects.map((s,i)=>{const m=draft[i],l=levelOf(s);return `<article class="sim-card"><h3>${esc(normaliseSubjectName(s))} · ${esc(l)}</h3><p>Actual: ${esc(fmt(mark(s.mark)))} · ${esc(s.grade||'--')}</p><label for="range${i}">Hypothetical mark</label><div class="sim-input"><input aria-label="Hypothetical mark for ${esc(normaliseSubjectName(s))}" id="range${i}" type="range" min="0" max="100" step="0.01" value="${m??0}" ${m===null?'disabled':''}><input aria-label="Numerical mark for ${esc(normaliseSubjectName(s))}" id="num${i}" type="number" min="0" max="100" step="0.01" value="${m??''}" placeholder="Mark"></div><div class="sim-grade"><span>Simulated grade</span><strong id="grade${i}">${esc(m===null?s.grade||'--':grade(m,l))}</strong></div></article>`;}).join('');baseline.subjects.forEach((s,i)=>{const change=(el,other)=>{const m=mark(el.value);if(m===null)return;draft[i]=round(m);other.value=draft[i];$('range'+i).disabled=false;$('grade'+i).textContent=grade(draft[i],levelOf(s));refresh();};$('range'+i).addEventListener('input',()=>change($('range'+i),$('num'+i)));$('num'+i).addEventListener('input',()=>change($('num'+i),$('range'+i)));$('num'+i).addEventListener('blur',()=>{$('num'+i).value=draft[i]??'';});});}
+let labels={l1r4:'L1R4',l1r5:'L1R5',elr2b2:'ELR2B2'};
+function refresh(){if(!baseline)return;const actual=modeExam(baseline),hyp=modeExam(simulated()),a=aggregate(actual),b=aggregate(hyp);$('modeNote').textContent=$('mode').value==='annual'?'Only the selected examination changes. Other examinations stay fixed; current profile weightings are used.':annualBase?'Annual impact is available for this examination.':'Annual impact requires all configured examinations, complete numerical marks and valid current weightings.';$('overview').innerHTML=Object.keys(labels).map(k=>`<div class="stat"><small>Actual ${labels[k]}</small><strong>${score(a[k].score)}</strong></div>`).join('')+`<div class="stat"><small>Baseline</small><strong>${esc(label(actual?.type||baseline.type))}</strong><p>${esc(baseline.year)} · Secondary ${esc(baseline.level)}</p></div>`;$('aggregates').innerHTML=Object.keys(labels).map(k=>{const x=a[k].score,y=b[k].score,d=x===null||y===null?null:x-y;return `<article class="sim-card"><h3>${labels[k]}</h3><div class="sim-score"><div><small>Actual</small><strong>${score(x)}</strong></div><div><small>Simulated</small><strong>${score(y)}</strong></div></div><p class="sim-delta">${d===null?(elmMode()?'Unavailable: complete English, Mathematics and three eligible subjects are required.':'Unavailable: check complete eligible results and R2 selections.'):d===0?'No change':Math.abs(d)+' points '+(d>0?'improved':'higher')}</p><div class="sim-breakdown">${elmMode()?elmBreakdown(b[k]):b[k].subjects.map(s=>esc(s.name+' · '+s.grade)).join('<br>')}</div></article>`;}).join('');$('comparison').innerHTML=(hyp?.subjects||[]).map((s,i)=>{const old=actual?.subjects[i],m=mark(s.mark),o=mark(old?.mark);return `<article class="sim-card"><h3>${esc(normaliseSubjectName(s))}</h3><div class="bar-label"><span>Actual</span><span>${esc(fmt(o))}</span></div><div class="track"><div class="fill" style="width:${o??0}%;opacity:.45"></div></div><div class="bar-label"><span>Simulated</span><span>${esc(fmt(m))}</span></div><div class="track"><div class="fill" style="width:${m??0}%"></div></div><p>${m===null||o===null?'No numerical comparison':esc(pp(m-o))}</p></article>`;}).join('')||notice('No complete annual comparison available.');renderTarget(b);}
+function renderTarget(b){const k=$('targetType').value,t=Number($('target').value),v=b[k].score;$('suggestions').innerHTML='';if(!Number.isInteger(t)||t< (k==='l1r5'?6:5)||t>(k==='elmab3'?30:k==='l1r5'?54:45)){$('targetResult').textContent='Enter a valid raw aggregate target.';return;}if(v===null){$('targetResult').textContent='A valid simulated aggregate is required.';return;}$('targetResult').textContent=v<=t?`Your simulated ${labels[k]} of ${v} meets your target of ${t}.`:`Your simulated ${labels[k]} is ${v}. You need ${v-t} fewer points to reach ${t}.`;if(v<=t)return;const candidates=[];baseline.subjects.forEach((s,i)=>{const m=draft[i];if(m===null||m>=100||(!elmMode()&&levelOf(s)!=='G3'))return;const boundaries=(levelOf(s)==='G2'?[50,60,65,70,75,100]:[40,45,50,55,60,65,70,75,100]).filter(x=>x>m);for(const n of boundaries){const test=draft.slice();test[i]=n;const next=aggregate(modeExam(simulated(test)))[k].score;if(next!==null&&next<v){candidates.push({name:normaliseSubjectName(s),m,n,next});break;}}});candidates.sort((a,b)=>a.next-b.next||(a.n-a.m)-(b.n-b.m));$('suggestions').innerHTML=candidates.slice(0,5).map(c=>`<article class="sim-card"><h3>${esc(c.name)}</h3><p>Try ${fmt(c.n)} instead of ${fmt(c.m)} (+${round(c.n-c.m)} pp).</p><strong class="sim-target">${labels[k]} → ${c.next}</strong></article>`).join('')||notice('No tested single-subject boundary improvement reduces this aggregate. Try adjusting multiple subjects.');}
+
+function plannerSubjects(){
+ const items=new Map();
+ for(const e of selected())for(const r of e.subjects){const n=normaliseSubjectName(r),l=levelOf(r);if(n)items.set(key(n,l),{n,l});}
+ return items;
+}
+function initPlanner(){const old=$('annualSubject').value;options($('annualSubject'),[...plannerSubjects()].map(([k,v])=>[k,v.n+' · '+v.l]),old);plannerGrades();}
+function plannerGrades(){const l=plannerSubjects().get($('annualSubject').value)?.l;const old=$('annualGoal').value;const bounds=l==='G2'?[[75,'1'],[70,'2'],[65,'3'],[60,'4'],[50,'5'],[0,'6']]:[[75,'A1'],[70,'A2'],[65,'B3'],[60,'B4'],[55,'C5'],[50,'C6'],[45,'D7'],[40,'E8'],[0,'F9']];options($('annualGoal'),bounds.map(([m,g])=>[String(m),g+' — '+m+'%']),old);renderAnnualPlan();}
+function renderAnnualPlan(){
+ const out=$('annualPlan'),sub=plannerSubjects().get($('annualSubject').value),st=profile.examStructure;
+ if(!sub||!['G2','G3'].includes(sub.l)){out.innerHTML=notice('Choose a supported subject.');return;}
+ const types=['WA1','WA2','WA3',...(st?.hasWA4===true?['WA4']:[]),'EOY'];const weights=types.map(t=>st?.weightings?.[t]);
+ if(typeof st?.hasWA4!=='boolean'||weights.some(w=>typeof w!=='number'||!Number.isFinite(w)||w<0||w>100)||Math.abs(weights.reduce((a,b)=>a+b,0)-100)>1e-6){out.innerHTML=notice('Set valid examination weightages in your profile first.');return;}
+ const rows=[];for(const [i,t] of types.entries()){const es=selected().filter(e=>e.type===t);if(es.length>1){out.innerHTML=notice('Multiple records for '+t+'. Resolve duplicates before planning.');return;}const matches=(es[0]?.subjects||[]).filter(r=>normaliseName(normaliseSubjectName(r))===normaliseName(sub.n));if(matches.length>1||matches.some(r=>levelOf(r)!==sub.l)){out.innerHTML=notice('Subject level or duplicate records differ across examinations. Cannot safely calculate an annual target.');return;}const m=mark(matches[0]?.mark);rows.push({t,w:weights[i],m,missing:!!matches[0]&&m===null});}
+ const done=rows.filter(r=>r.m!==null),pending=rows.filter(r=>r.m===null&&r.w>0),earned=done.reduce((a,r)=>a+r.m*r.w/100,0),left=pending.reduce((a,r)=>a+r.w,0),target=Number($('annualGoal').value),need=left?Math.max(0,(target-earned)*100/left):0,ceil=v=>Math.ceil((v-1e-9)*100)/100;
+ const cards=rows.map(r=>`<article class="sim-card"><h3>${esc(r.t)}</h3><p>Weightage: ${r.w}%</p><strong class="sim-target">${r.m===null?(r.w===0?'Not weighted':r.missing?'Mark not recorded':'Not recorded'):fmt(r.m)}</strong><p>${r.m===null?'Unrecorded marks are treated as unknown.':'Secured: '+round(r.m*r.w/100)+' annual points'}</p></article>`).join('');
+ out.innerHTML=`<div class="sim-grid">${cards}</div><div class="stats" style="margin-top:18px"><div class="stat"><small>Weighted marks secured</small><strong>${round(earned)}</strong></div><div class="stat"><small>Remaining weightage</small><strong>${round(left)}%</strong></div><div class="stat"><small>Required remaining weighted average</small><strong>${left?fmt(ceil(need)):'--'}</strong></div><div class="stat"><small>Maximum possible annual mark</small><strong>${fmt(round(earned+left))}</strong></div></div>`;
+ if(!left){out.innerHTML+=notice('All weighted marks are recorded. Annual mark: '+fmt(round(earned))+' · '+grade(round(earned),sub.l)+'. '+(earned+1e-9>=target?'Target met.':'Target not met.'));return;}
+ if(need>100+1e-9){out.innerHTML+=notice('This target cannot be reached even with 100% in every unrecorded examination.');return;}
+ out.innerHTML+=`<div class="notice">${need===0?'Your target is already secured, even if remaining marks are zero.':'Aim for at least '+fmt(ceil(need))+' in each remaining weighted examination if you want an equal-mark plan.'} Different combinations can also reach the same target.</div><h3 style="margin:20px 0 12px">Explore different mark combinations</h3><div class="sim-controls"><label>Calculate required mark for<select id="solveExam">${pending.map(r=>`<option value="${r.t}">${r.t}</option>`).join('')}</select></label></div><div id="planInputs" class="sim-controls"></div><div id="planAnswer" class="notice" aria-live="polite"></div><p>Uses current profile weightages and a conservative unrounded grade threshold. Grade-only records are unknown, not zero. No results are saved or changed.</p>`;
+ const solve=$('solveExam');solve.value=pending.at(-1).t;
+ function rebuild(){const others=pending.filter(r=>r.t!==solve.value);$('planInputs').innerHTML=others.map(r=>`<label>${r.t} planned mark (${r.w}%)<input type="number" min="0" max="100" step="0.01" id="plan_${r.t}" value="${ceil(need)}"></label>`).join('');function calc(){const values=others.map(r=>mark($('plan_'+r.t).value));if(values.some(v=>v===null)){$('planAnswer').textContent='Enter valid marks from 0 to 100.';return;}const chosen=pending.find(r=>r.t===solve.value),required=Math.max(0,(target-earned-others.reduce((a,r,i)=>a+values[i]*r.w/100,0))*100/chosen.w);$('planAnswer').textContent=required>100+1e-9?'This combination requires more than 100% in '+chosen.t+'. Increase other planned marks.':'Minimum '+chosen.t+' mark: '+fmt(ceil(required))+' to reach your annual target.';}others.forEach(r=>$('plan_'+r.t).addEventListener('input',calc));calc();}solve.addEventListener('change',rebuild);rebuild();
+}
+$('annualSubject').addEventListener('change',plannerGrades);$('annualGoal').addEventListener('change',renderAnnualPlan);
+
+$('yearFilter').addEventListener('change',refreshLevels);$('levelFilter').addEventListener('change',refreshExams);$('examFilter').addEventListener('change',loadBaseline);for(const id of ['mode','r2one','r2two','targetType'])$(id).addEventListener('change',refresh);$('target').addEventListener('input',refresh);$('reset').addEventListener('click',()=>{draft=baseline.subjects.map(s=>mark(s.mark));renderInputs();refresh();});$('boost').addEventListener('click',()=>{draft=draft.map(m=>m===null?null:Math.min(100,round(m+5)));renderInputs();refresh();});
+onAuthStateChanged(auth,async user=>{if(!user){location.href='login.html';return;}try{const ref=doc(db,'users',user.uid),[snap,records,r2]=await Promise.all([getDoc(ref),getDocs(collection(ref,'examinations')),getDoc(doc(ref,'aggregateSettings','elr2b2')).catch(()=>null)]);if(auth.currentUser?.uid!==user.uid)return;profile=snap.data()||{};configureStream();savedR2=r2?.data()||{};username.textContent=(profile.fullName||user.displayName||'Student').trim().split(/\s+/)[0];profileSubjects=(Array.isArray(profile.subjects)?profile.subjects:[]).map(s=>({name:normaliseSubjectName(s),stream:getSubjectStream(s)})).filter(s=>s.name);exams=records.docs.map(d=>({...d.data(),id:d.id})).filter(e=>/^\d{4}$/.test(String(e.year))&&e.type!=='OVERALL'&&Array.isArray(e.subjects)&&e.subjects.length);const years=[...new Set(exams.map(e=>String(e.year)))].sort((a,b)=>Number(b)-Number(a));if(!years.length){$('status').innerHTML='No examination records yet. <a href="examresults.html">Add examination results</a> to begin.';}else{options($('yearFilter'),years.map(y=>[y,y]));$('analysisContent').hidden=false;$('status').hidden=true;refreshLevels();}await loadExamNotifications(user);}catch(e){console.error(e);$('status').hidden=false;$('status').textContent='Unable to load academic records. Please refresh and try again.';}});
+</script></body></html>

@@ -1,0 +1,1804 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Examination Structure | EduMetrics</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        :root {
+            --pink: #d66b9a;
+            --pink-dark: #c25483;
+            --pink-light: #fff0f6;
+            --pink-pale: #fffafd;
+            --text: #a34472;
+            --muted: #a85c7e;
+            --border: #f2dce7;
+            --danger: #d34f70;
+            --success: #379b78;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255, 248, 251, 0.94),
+                    rgba(255, 237, 245, 0.90)
+                ),
+                url("./images/subjectsbg.png");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        /* BACKGROUND */
+
+        .background-decoration {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .decoration {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(2px);
+            opacity: 0.45;
+            transition: transform 0.15s ease-out;
+        }
+
+        .decoration-one {
+            width: 340px;
+            height: 340px;
+            background: rgba(232, 143, 180, 0.22);
+            top: -130px;
+            right: -80px;
+        }
+
+        .decoration-two {
+            width: 250px;
+            height: 250px;
+            background: rgba(214, 93, 145, 0.12);
+            bottom: -90px;
+            left: -80px;
+        }
+
+        .decoration-three {
+            width: 120px;
+            height: 120px;
+            background: rgba(244, 183, 207, 0.3);
+            top: 45%;
+            left: 8%;
+        }
+
+        /* PAGE LAYOUT */
+
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .structure-container {
+            width: 100%;
+            max-width: 850px;
+            position: relative;
+            padding: 42px 48px;
+
+            background: rgba(255, 255, 255, 0.93);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+
+            box-shadow:
+                0 20px 60px rgba(125, 57, 88, 0.10),
+                0 3px 12px rgba(125, 57, 88, 0.04);
+
+            backdrop-filter: blur(18px);
+
+            animation: fadeUp 0.7s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* TOP BAR */
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: 'Outfit', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            color: #493541;
+        }
+
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 11px;
+            background: var(--pink);
+            color: white;
+            font-size: 15px;
+        }
+
+        .step-label {
+            padding: 9px 14px;
+            border-radius: 30px;
+
+            background: #fff0f6;
+            color: #a34472;
+
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* PROGRESS */
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #f7e4ed;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 35px;
+        }
+
+        .progress-fill {
+            width: 100%;
+            height: 100%;
+            background: #d66b9a;
+            border-radius: 20px;
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #c25483;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.7px;
+            margin-bottom: 11px;
+        }
+
+        .intro h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(29px, 4vw, 38px);
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: #493541;
+            margin-bottom: 12px;
+        }
+
+        .intro h1 span {
+            color: #d66b9a;
+        }
+
+        .intro p {
+            color: #a85c7e;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 630px;
+        }
+
+        /* PROFILE INFORMATION */
+
+        .profile-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            margin-top: 18px;
+            padding: 11px 16px;
+
+            background: #fff0f6;
+            border: 1px solid #f2cadd;
+            border-radius: 11px;
+
+            color: #a34472;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .profile-info i {
+            color: #c25483;
+        }
+
+        /* SECTION */
+
+        .selection-section {
+            margin-bottom: 25px;
+            padding: 23px;
+
+            background: #fffafd;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .section-icon {
+            width: 41px;
+            height: 41px;
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+            background: #ffe8f1;
+            color: #c25483;
+            font-size: 16px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: #a34472;
+        }
+
+        .section-heading p {
+            margin-top: 4px;
+            color: #a85c7e;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* WA4 OPTIONS */
+
+        .wa4-options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .wa4-option {
+            position: relative;
+        }
+
+        .wa4-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .wa4-option label {
+            min-height: 65px;
+            padding: 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            border: 1.5px solid #efd3e1;
+            border-radius: 12px;
+
+            background: white;
+            color: #a34472;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .wa4-option label i {
+            color: #d66b9a;
+        }
+
+        .wa4-option label:hover {
+            border-color: #d66b9a;
+            background: #fff4f8;
+        }
+
+        .wa4-option input:checked + label {
+            border-color: #d66b9a;
+            background: #fff0f6;
+            color: #a34472;
+            box-shadow: 0 3px 10px rgba(214, 93, 145, 0.10);
+        }
+
+        .wa4-option input:checked + label i {
+            color: #c25483;
+        }
+
+        .wa4-option input:focus-visible + label {
+            outline: 3px solid rgba(214, 93, 145, 0.25);
+            outline-offset: 3px;
+        }
+
+        /* WEIGHTINGS */
+
+        .weighting-description {
+            color: #a85c7e;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .weighting-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .weighting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+
+            padding: 13px 15px;
+
+            background: white;
+            border: 1px solid #efd3e1;
+            border-radius: 11px;
+
+            transition: border-color 0.2s ease;
+        }
+
+        .weighting-row:focus-within {
+            border-color: #d66b9a;
+            box-shadow: 0 0 0 3px rgba(214, 107, 154, 0.08);
+        }
+
+        .weighting-row.hidden {
+            display: none;
+        }
+
+        .exam-name {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .exam-name strong {
+            color: #a34472;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .exam-name span {
+            color: #b17b99;
+            font-size: 11px;
+        }
+
+        .percentage-input {
+            width: 105px;
+            height: 43px;
+            flex-shrink: 0;
+
+            padding: 0 12px;
+
+            border: 1px solid #e9c7d8;
+            border-radius: 9px;
+
+            background: #fffafd;
+            color: #a34472;
+
+            font-size: 14px;
+            font-weight: 700;
+            text-align: right;
+
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        .percentage-input:focus {
+            border-color: #d66b9a;
+            box-shadow: 0 0 0 3px rgba(214, 107, 154, 0.10);
+        }
+
+        .percentage-input::placeholder {
+            color: #c6a5b5;
+            font-weight: 400;
+        }
+
+        .percentage-suffix {
+            color: #c25483;
+            font-size: 13px;
+            font-weight: 700;
+            margin-left: -8px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* TOTAL */
+
+        .total-panel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+
+            margin-top: 20px;
+            padding: 17px 19px;
+
+            border-radius: 13px;
+            background: #fff0f6;
+            border: 1px solid #f2cadd;
+        }
+
+        .total-label {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .total-label strong {
+            color: #a34472;
+            font-size: 14px;
+        }
+
+        .total-label span {
+            color: #b17b99;
+            font-size: 11px;
+        }
+
+        .total-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            color: #d34f70;
+            white-space: nowrap;
+        }
+
+        .total-value.valid {
+            color: #379b78;
+        }
+
+        .total-value.invalid {
+            color: #d34f70;
+        }
+
+        .total-status {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            font-size: 12px;
+            font-weight: 600;
+            color: #b17b99;
+        }
+
+        .total-status.valid {
+            color: #379b78;
+        }
+
+        .total-status.invalid {
+            color: #d34f70;
+        }
+
+        .total-status i {
+            color: inherit;
+        }
+
+        /* INFORMATION NOTE */
+
+        .information-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+
+            padding: 16px;
+
+            background: #fff7fa;
+            border: 1px solid #f3dce7;
+            border-radius: 12px;
+
+            margin-top: 22px;
+        }
+
+        .information-note i {
+            color: #d66b9a;
+            font-size: 16px;
+            margin-top: 2px;
+        }
+
+        .information-note p {
+            color: #a85c7e;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* VALIDATION */
+
+        .validation-message {
+            display: none;
+            align-items: center;
+            gap: 8px;
+
+            margin-top: 18px;
+
+            color: #c43d68;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .validation-message.show {
+            display: flex;
+        }
+
+        .validation-message i {
+            color: #d34f70;
+        }
+
+        /* NAVIGATION */
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+
+            margin-top: 30px;
+            padding-top: 25px;
+
+            border-top: 1px solid #f1e5eb;
+        }
+
+        .back,
+        .continue {
+            min-height: 52px;
+            min-width: 145px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            padding: 13px 23px;
+
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .back {
+            border: 1.5px solid #e9c7d8;
+            background: white;
+            color: #a34472;
+        }
+
+        .back:hover {
+            background: #fff0f6;
+        }
+
+        .continue {
+            border: 1.5px solid #c25483;
+            background: #d66b9a;
+            color: white;
+
+            box-shadow: 0 4px 10px rgba(194, 84, 131, 0.2);
+        }
+
+        .continue:hover {
+            background: #c25483;
+            transform: translateY(-2px);
+        }
+
+        .continue:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .continue i {
+            color: white;
+        }
+
+        .back i {
+            color: #a34472;
+        }
+
+        .footer-note {
+            margin-top: 16px;
+            text-align: center;
+            color: #b17b99;
+            font-size: 11px;
+        }
+
+        .footer-note i {
+            color: #d66b9a;
+            margin-right: 5px;
+        }
+
+        /* LOADING */
+
+        .loading-message {
+            padding: 25px;
+            text-align: center;
+            color: #a85c7e;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+            .page-wrapper {
+                padding: 22px 12px;
+                align-items: flex-start;
+            }
+
+            .structure-container {
+                padding: 28px 19px;
+                border-radius: 19px;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .intro h1 {
+                font-size: 30px;
+            }
+
+            .selection-section {
+                padding: 17px;
+            }
+
+            .navigation {
+                flex-direction: column-reverse;
+            }
+
+            .back,
+            .continue {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .step-label {
+                font-size: 9px;
+                padding: 8px 10px;
+            }
+
+            .wa4-options {
+                grid-template-columns: 1fr;
+            }
+
+            .percentage-input {
+                width: 85px;
+            }
+
+            .weighting-row {
+                padding: 11px;
+            }
+        }
+
+        /* ACCESSIBILITY */
+
+        button:focus-visible {
+            outline: 3px solid rgba(214, 93, 145, 0.3);
+            outline-offset: 3px;
+        }
+
+        ::selection {
+            background: #f4c3d8;
+            color: #672344;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BACKGROUND DECORATION -->
+    <div class="background-decoration">
+        <div class="decoration decoration-one"></div>
+        <div class="decoration decoration-two"></div>
+        <div class="decoration decoration-three"></div>
+    </div>
+
+
+    <main class="page-wrapper">
+
+        <div class="structure-container">
+
+            <!-- TOP BAR -->
+            <div class="top-row">
+
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-chart-line" style="color:white"></i>
+                    </div>
+
+                    EduMetrics
+                </div>
+
+                <span class="step-label">STEP 3 OF 3</span>
+
+            </div>
+
+
+            <!-- PROGRESS -->
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+
+
+            <!-- INTRODUCTION -->
+            <section class="intro">
+
+                <div class="eyebrow">
+                    One last step
+                </div>
+
+                <h1>
+                    Understand your <span>examination structure.</span>
+                </h1>
+
+                <p>
+                    Every school has a different assessment structure.
+                    Tell us which examinations your school conducts and
+                    how much each examination contributes to your overall
+                    yearly result.
+                </p>
+
+                <div class="profile-info" id="profile-info">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    Loading your academic profile...
+                </div>
+
+            </section>
+
+
+            <div id="loading-message" class="loading-message">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Loading your examination settings...
+            </div>
+
+
+            <div id="form-content" hidden>
+
+                <!-- WA4 QUESTION -->
+                <section class="selection-section">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+
+                        <div>
+                            <h2>Examination structure</h2>
+                            <p>
+                                Does your school conduct Weighted Assessment 4 (WA4)?
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="wa4-options">
+
+                        <div class="wa4-option">
+
+                            <input
+                                type="radio"
+                                id="wa4-yes"
+                                name="hasWA4"
+                                value="yes"
+                            >
+
+                            <label for="wa4-yes">
+                                <i class="fa-solid fa-check-circle"></i>
+                                Yes, my school has WA4
+                            </label>
+
+                        </div>
+
+
+                        <div class="wa4-option">
+
+                            <input
+                                type="radio"
+                                id="wa4-no"
+                                name="hasWA4"
+                                value="no"
+                            >
+
+                            <label for="wa4-no">
+                                <i class="fa-solid fa-circle-minus"></i>
+                                No, my school does not
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EXAMINATION WEIGHTINGS -->
+                <section class="selection-section">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+
+                        <div>
+                            <h2>Examination weightings</h2>
+                            <p>
+                                How much does each examination contribute
+                                to your overall yearly score?
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <p class="weighting-description">
+                        Enter the actual percentage allocated to each
+                        examination by your school. All percentages must
+                        add up to exactly 100%.
+                    </p>
+
+
+                    <div class="weighting-list">
+
+                        <!-- WA1 -->
+                        <div class="weighting-row">
+
+                            <div class="exam-name">
+                                <strong>Weighted Assessment 1</strong>
+                                <span>WA1</span>
+                            </div>
+
+                            <div class="input-wrapper">
+
+                                <input
+                                    class="percentage-input"
+                                    type="number"
+                                    id="wa1"
+                                    min="0"
+                                    max="100"
+                                    step="1"
+                                    placeholder="e.g. 10"
+                                    inputmode="decimal"
+                                >
+
+                                <span class="percentage-suffix">%</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- WA2 -->
+                        <div class="weighting-row">
+
+                            <div class="exam-name">
+                                <strong>Weighted Assessment 2</strong>
+                                <span>WA2</span>
+                            </div>
+
+                            <div class="input-wrapper">
+
+                                <input
+                                    class="percentage-input"
+                                    type="number"
+                                    id="wa2"
+                                    min="0"
+                                    max="100"
+                                    step="1"
+                                    placeholder="e.g. 15"
+                                    inputmode="decimal"
+                                >
+
+                                <span class="percentage-suffix">%</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- WA3 -->
+                        <div class="weighting-row">
+
+                            <div class="exam-name">
+                                <strong>Weighted Assessment 3</strong>
+                                <span>WA3</span>
+                            </div>
+
+                            <div class="input-wrapper">
+
+                                <input
+                                    class="percentage-input"
+                                    type="number"
+                                    id="wa3"
+                                    min="0"
+                                    max="100"
+                                    step="1"
+                                    placeholder="e.g. 15"
+                                    inputmode="decimal"
+                                >
+
+                                <span class="percentage-suffix">%</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- WA4 -->
+                        <div class="weighting-row hidden" id="wa4-row">
+
+                            <div class="exam-name">
+                                <strong>Weighted Assessment 4</strong>
+                                <span>WA4</span>
+                            </div>
+
+                            <div class="input-wrapper">
+
+                                <input
+                                    class="percentage-input"
+                                    type="number"
+                                    id="wa4"
+                                    min="0"
+                                    max="100"
+                                    step="1"
+                                    placeholder="e.g. 15"
+                                    inputmode="decimal"
+                                    disabled
+                                >
+
+                                <span class="percentage-suffix">%</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- EOY -->
+                        <div class="weighting-row">
+
+                            <div class="exam-name">
+                                <strong>End-of-Year Examination</strong>
+                                <span>EOY</span>
+                            </div>
+
+                            <div class="input-wrapper">
+
+                                <input
+                                    class="percentage-input"
+                                    type="number"
+                                    id="eoy"
+                                    min="0"
+                                    max="100"
+                                    step="1"
+                                    placeholder="e.g. 45"
+                                    inputmode="decimal"
+                                >
+
+                                <span class="percentage-suffix">%</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TOTAL -->
+                    <div class="total-panel">
+
+                        <div class="total-label">
+                            <strong>Total weighting</strong>
+                            <span>Your percentages must equal 100%.</span>
+                        </div>
+
+                        <div class="total-value invalid" id="total-value">
+                            0%
+                        </div>
+
+                    </div>
+
+
+                    <div class="total-status" id="total-status">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Enter your examination percentages.
+                    </div>
+
+
+                    <!-- INFORMATION -->
+                    <div class="information-note">
+
+                        <i class="fa-solid fa-lightbulb"></i>
+
+                        <p>
+                            <strong style="color: #a85c7e;">Why do we need this?</strong>
+                            EduMetrics uses these weightings to calculate
+                            your overall yearly performance. This ensures
+                            that examinations contributing more to your
+                            final result have a proportionately greater
+                            influence on your score.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- VALIDATION -->
+                <div class="validation-message" id="validation-message">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    <span id="validation-text"></span>
+
+                </div>
+
+
+                <!-- NAVIGATION -->
+                <div class="navigation">
+
+                    <a href="subjects.html" class="back">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back
+                    </a>
+
+
+                    <button
+                        type="button"
+                        class="continue"
+                        id="continue-button"
+                    >
+                        Complete Setup
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+
+                <p class="footer-note">
+                    <i class="fa-solid fa-lock"></i>
+                    Your academic information stays within your profile.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script type="module">
+
+        import { auth, db } from "./firebase.js";
+
+        import {
+            doc,
+            getDoc,
+            setDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+
+        // ==========================================
+        // DOM ELEMENTS
+        // ==========================================
+
+        const profileInfo = document.getElementById("profile-info");
+
+        const loadingMessage = document.getElementById("loading-message");
+
+        const formContent = document.getElementById("form-content");
+
+        const continueButton = document.getElementById("continue-button");
+
+        const wa4Yes = document.getElementById("wa4-yes");
+
+        const wa4No = document.getElementById("wa4-no");
+
+        const wa4Row = document.getElementById("wa4-row");
+
+        const totalValue = document.getElementById("total-value");
+
+        const totalStatus = document.getElementById("total-status");
+
+        const validationMessage = document.getElementById("validation-message");
+
+        const validationText = document.getElementById("validation-text");
+
+
+        const weightInputs = {
+            WA1: document.getElementById("wa1"),
+            WA2: document.getElementById("wa2"),
+            WA3: document.getElementById("wa3"),
+            WA4: document.getElementById("wa4"),
+            EOY: document.getElementById("eoy")
+        };
+
+
+        // ==========================================
+        // USER INFORMATION
+        // ==========================================
+
+        let currentUser = null;
+
+        let studentLevel = "";
+
+        let studentStream = "";
+
+        let isSaving = false;
+
+
+        // ==========================================
+        // AUTHENTICATION
+        // ==========================================
+
+        function getCurrentUser() {
+
+            return new Promise((resolve) => {
+
+                const unsubscribe = onAuthStateChanged(auth, (user) => {
+
+                    unsubscribe();
+
+                    resolve(user);
+
+                });
+
+            });
+
+        }
+
+
+        // ==========================================
+        // WA4 VISIBILITY
+        // ==========================================
+
+        function getHasWA4() {
+
+            if (wa4Yes.checked) return true;
+
+            if (wa4No.checked) return false;
+
+            return null;
+
+        }
+
+
+        function updateWA4Visibility() {
+
+            const hasWA4 = getHasWA4();
+
+            if (hasWA4 === true) {
+
+                wa4Row.classList.remove("hidden");
+
+                weightInputs.WA4.disabled = false;
+
+            } else if (hasWA4 === false) {
+
+                wa4Row.classList.add("hidden");
+
+                weightInputs.WA4.disabled = true;
+
+                weightInputs.WA4.value = "";
+
+            }
+
+            updateTotal();
+
+        }
+
+
+        wa4Yes.addEventListener("change", () => {
+
+            clearError();
+
+            updateWA4Visibility();
+
+        });
+
+
+        wa4No.addEventListener("change", () => {
+
+            clearError();
+
+            updateWA4Visibility();
+
+        });
+
+
+        // ==========================================
+        // GET CURRENT WEIGHTINGS
+        // ==========================================
+
+        function getActiveWeightings() {
+
+            const hasWA4 = getHasWA4();
+
+            const activeWeightings = {
+
+                WA1: weightInputs.WA1.value,
+
+                WA2: weightInputs.WA2.value,
+
+                WA3: weightInputs.WA3.value,
+
+                EOY: weightInputs.EOY.value
+
+            };
+
+            if (hasWA4 === true) {
+
+                activeWeightings.WA4 = weightInputs.WA4.value;
+
+            }
+
+            return activeWeightings;
+
+        }
+
+
+        // ==========================================
+        // CALCULATE TOTAL
+        // ==========================================
+
+        function updateTotal() {
+
+            const hasWA4 = getHasWA4();
+
+            const activeWeightings = getActiveWeightings();
+
+            let total = 0;
+
+            Object.values(activeWeightings).forEach(value => {
+
+                if (value !== "") {
+
+                    total += Number(value) || 0;
+
+                }
+
+            });
+
+
+            // Avoid displaying unnecessary decimal places.
+            const displayTotal = Number(total.toFixed(2));
+
+            totalValue.textContent = `${displayTotal}%`;
+
+
+            if (displayTotal === 100) {
+
+                totalValue.className = "total-value valid";
+
+                totalStatus.className = "total-status valid";
+
+                totalStatus.innerHTML =
+                    '<i class="fa-solid fa-circle-check"></i>' +
+                    'Your examination weightings add up to 100%.';
+
+            } else {
+
+                totalValue.className = "total-value invalid";
+
+                totalStatus.className = "total-status invalid";
+
+                if (hasWA4 === null) {
+
+                    totalStatus.innerHTML =
+                        '<i class="fa-solid fa-circle-info"></i>' +
+                        'Please indicate whether your school has WA4.';
+
+                } else if (displayTotal < 100) {
+
+                    totalStatus.innerHTML =
+                        '<i class="fa-solid fa-circle-exclamation"></i>' +
+                        `You have ${Number((100 - displayTotal).toFixed(2))}% remaining.`;
+
+                } else {
+
+                    totalStatus.innerHTML =
+                        '<i class="fa-solid fa-circle-exclamation"></i>' +
+                        `Your weightings exceed 100% by ${Number((displayTotal - 100).toFixed(2))}%.`;
+
+                }
+
+            }
+
+        }
+
+
+        // Update the total whenever an input changes.
+        Object.values(weightInputs).forEach(input => {
+
+            input.addEventListener("input", () => {
+
+                clearError();
+
+                updateTotal();
+
+            });
+
+        });
+
+
+        // ==========================================
+        // VALIDATION
+        // ==========================================
+
+        function showError(message) {
+
+            validationText.textContent = message;
+
+            validationMessage.classList.add("show");
+
+        }
+
+
+        function clearError() {
+
+            validationMessage.classList.remove("show");
+
+            validationText.textContent = "";
+
+        }
+
+
+        function validateForm() {
+
+            clearError();
+
+            const hasWA4 = getHasWA4();
+
+            if (hasWA4 === null) {
+
+                showError(
+                    "Please indicate whether your school conducts WA4."
+                );
+
+                return false;
+
+            }
+
+
+            const activeWeightings = getActiveWeightings();
+
+            for (const [exam, value] of Object.entries(activeWeightings)) {
+
+                if (value === "") {
+
+                    showError(
+                        `Please enter the percentage allocated to ${exam}.`
+                    );
+
+                    weightInputs[exam].focus();
+
+                    return false;
+
+                }
+
+                const percentage = Number(value);
+
+                if (
+                    !Number.isFinite(percentage) ||
+                    percentage < 0 ||
+                    percentage > 100
+                ) {
+
+                    showError(
+                        `${exam} must have a percentage between 0% and 100%.`
+                    );
+
+                    weightInputs[exam].focus();
+
+                    return false;
+
+                }
+
+            }
+
+
+            const total = Object.values(activeWeightings).reduce(
+                (sum, value) => sum + Number(value),
+                0
+            );
+
+
+            if (Number(total.toFixed(2)) !== 100) {
+
+                showError(
+                    `Your examination weightings must add up to exactly 100%. Your current total is ${Number(total.toFixed(2))}%.`
+                );
+
+                return false;
+
+            }
+
+
+            return true;
+
+        }
+
+
+        // ==========================================
+        // RESTORE SAVED EXAMINATION STRUCTURE
+        // ==========================================
+
+        function restoreExamStructure(examStructure) {
+
+            if (!examStructure || typeof examStructure !== "object") {
+
+                return;
+
+            }
+
+
+            if (typeof examStructure.hasWA4 === "boolean") {
+
+                if (examStructure.hasWA4) {
+
+                    wa4Yes.checked = true;
+
+                } else {
+
+                    wa4No.checked = true;
+
+                }
+
+            }
+
+
+            const savedWeightings = examStructure.weightings || {};
+
+
+            weightInputs.WA1.value = savedWeightings.WA1 ?? "";
+
+            weightInputs.WA2.value = savedWeightings.WA2 ?? "";
+
+            weightInputs.WA3.value = savedWeightings.WA3 ?? "";
+
+            weightInputs.WA4.value = savedWeightings.WA4 ?? "";
+
+            weightInputs.EOY.value = savedWeightings.EOY ?? "";
+
+
+            updateWA4Visibility();
+
+            updateTotal();
+
+        }
+
+
+        // ==========================================
+        // SAVE EXAMINATION STRUCTURE
+        // ==========================================
+
+        async function saveExamStructure() {
+
+            if (isSaving) return;
+
+            if (!validateForm()) return;
+
+
+            if (!currentUser) {
+
+                showError("Please sign in again before continuing.");
+
+                return;
+
+            }
+
+
+            const hasWA4 = getHasWA4();
+
+            const activeWeightings = getActiveWeightings();
+
+
+            const weightings = {
+
+                WA1: Number(activeWeightings.WA1),
+
+                WA2: Number(activeWeightings.WA2),
+
+                WA3: Number(activeWeightings.WA3),
+
+                WA4: hasWA4
+                    ? Number(activeWeightings.WA4)
+                    : 0,
+
+                EOY: Number(activeWeightings.EOY)
+
+            };
+
+
+            isSaving = true;
+
+            continueButton.disabled = true;
+
+            const originalHTML = continueButton.innerHTML;
+
+            continueButton.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+
+            try {
+
+                const userRef = doc(db, "users", currentUser.uid);
+
+
+                await setDoc(userRef, {
+
+                    examStructure: {
+
+                        hasWA4: hasWA4,
+
+                        weightings: weightings,
+
+                        totalWeight: 100,
+
+                        updatedAt: serverTimestamp()
+
+                    },
+
+                    updatedAt: serverTimestamp()
+
+                }, {
+
+                    merge: true
+
+                });
+
+
+                continueButton.innerHTML =
+                    '<i class="fa-solid fa-check"></i> Setup Complete!';
+
+
+                window.location.href = "dashboard.html";
+
+
+            } catch (error) {
+
+                console.error(
+                    "Error saving examination structure:",
+                    error
+                );
+
+                showError(
+                    "Your examination settings could not be saved. Please check your connection and try again."
+                );
+
+                continueButton.disabled = false;
+
+                continueButton.innerHTML = originalHTML;
+
+                isSaving = false;
+
+            }
+
+        }
+
+
+        continueButton.addEventListener("click", saveExamStructure);
+
+
+        // ==========================================
+        // LOAD STUDENT PROFILE
+        // ==========================================
+
+        async function loadStudentProfile() {
+
+            currentUser = await getCurrentUser();
+
+
+            if (!currentUser) {
+
+                profileInfo.innerHTML =
+                    '<i class="fa-solid fa-circle-exclamation"></i>' +
+                    'Please sign in to continue.';
+
+                loadingMessage.textContent =
+                    "You must be signed in to configure your examination structure.";
+
+                continueButton.disabled = true;
+
+                return;
+
+            }
+
+
+            try {
+
+                const userRef = doc(db, "users", currentUser.uid);
+
+                const userSnapshot = await getDoc(userRef);
+
+
+                if (!userSnapshot.exists()) {
+
+                    window.location.href = "levels.html";
+
+                    return;
+
+                }
+
+
+                const profile = userSnapshot.data();
+
+
+                studentLevel = profile.level || "";
+
+                studentStream = profile.stream || "";
+
+
+                // Ensure earlier onboarding steps are completed.
+                if (!studentLevel || !studentStream) {
+
+                    window.location.href = "levels.html";
+
+                    return;
+
+                }
+
+
+                if (
+                    !Array.isArray(profile.subjects) ||
+                    profile.subjects.length === 0
+                ) {
+
+                    window.location.href = "subjects.html";
+
+                    return;
+
+                }
+
+
+                profileInfo.innerHTML =
+                    '<i class="fa-solid fa-graduation-cap"></i>' +
+                    `${studentLevel} · ${studentStream}`;
+
+
+                // Restore existing settings, if available.
+                restoreExamStructure(profile.examStructure);
+
+
+                loadingMessage.style.display = "none";
+
+                formContent.hidden = false;
+
+
+            } catch (error) {
+
+                console.error(
+                    "Error loading student profile:",
+                    error
+                );
+
+                loadingMessage.textContent =
+                    "Unable to load your profile. Please refresh the page.";
+
+                continueButton.disabled = true;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // INITIALISE PAGE
+        // ==========================================
+
+        loadStudentProfile();
+
+
+        // ==========================================
+        // BACKGROUND PARALLAX
+        // ==========================================
+
+        document.addEventListener("mousemove", event => {
+
+            const x =
+                (event.clientX / window.innerWidth - 0.5) * 18;
+
+            const y =
+                (event.clientY / window.innerHeight - 0.5) * 18;
+
+
+            document.querySelector(".decoration-one").style.transform =
+                `translate(${x}px, ${y}px)`;
+
+
+            document.querySelector(".decoration-two").style.transform =
+                `translate(${-x}px, ${-y}px)`;
+
+
+            document.querySelector(".decoration-three").style.transform =
+                `translate(${x * 0.5}px, ${-y * 0.5}px)`;
+
+        });
+
+    </script>
+
+</body>
+</html>

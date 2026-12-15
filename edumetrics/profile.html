@@ -1,0 +1,1675 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduMetrics - My Profile</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="profile-page">
+
+    <!-- HEADER -->
+    <header class="profile-header">
+
+        <a href="dashboard.html" class="brand-logo">
+            <div class="brand-logo-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h2>EduMetrics<span>.</span></h2>
+        </a>
+
+        <div class="profile-header-actions">
+            <a href="dashboard.html" class="back-dashboard">
+                <i class="fa-solid fa-arrow-left"></i>
+                Dashboard
+            </a>
+        </div>
+
+    </header>
+
+
+    <main class="profile-main">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="profile-intro">
+            <div>
+                <p class="profile-eyebrow">YOUR ACCOUNT</p>
+                <h1>My <span>Profile.</span></h1>
+                <p>Manage your personal information, academic details and preferences.</p>
+            </div>
+
+            <div class="profile-intro-icon">
+                <i class="fa-solid fa-user-pen"></i>
+            </div>
+        </section>
+
+
+        <!-- PROFILE MESSAGE -->
+        <div id="profile-message" class="profile-message" role="status"></div>
+
+
+        <!-- PERSONAL INFORMATION -->
+        <section class="profile-section">
+
+            <div class="profile-section-heading">
+                <div>
+                    <p class="profile-section-label">PERSONAL DETAILS</p>
+                    <h2>Personal Information</h2>
+                    <p>View and update your account information.</p>
+                </div>
+
+                <div class="profile-section-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+
+
+            <div class="profile-information-grid">
+
+                <!-- FULL NAME -->
+                <div class="profile-field">
+                    <div class="profile-field-heading">
+                        <label>Full Name</label>
+
+                        <button class="profile-edit-button"
+                                type="button"
+                                data-edit="fullName"
+                                aria-label="Edit full name">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="profile-field-value" id="fullName-value">
+                        Loading...
+                    </div>
+
+                    <div class="profile-edit-area" id="fullName-edit">
+                        <input type="text" id="fullName-input" maxlength="80">
+                        <div class="profile-edit-actions">
+                            <button type="button" class="profile-save-button" data-save="fullName">
+                                Save
+                            </button>
+                            <button type="button" class="profile-cancel-button" data-cancel="fullName">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="profile-field">
+                    <div class="profile-field-heading">
+                        <label>Email Address</label>
+
+                        <button class="profile-edit-button"
+                                type="button"
+                                data-edit="email"
+                                id="edit-email-button"
+                                aria-label="Edit email address">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="profile-field-value" id="email-value">
+                        Loading...
+                    </div>
+
+                    <div class="profile-edit-area" id="email-edit">
+                        <input type="email" id="email-input" autocomplete="email">
+
+                        <div class="profile-edit-actions">
+                            <button type="button" class="profile-save-button" data-save="email">
+                                Save
+                            </button>
+                            <button type="button" class="profile-cancel-button" data-cancel="email">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="profile-field-note" id="email-note"></p>
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="profile-field">
+                    <div class="profile-field-heading">
+                        <label>Password</label>
+
+                        <button class="profile-edit-button"
+                                type="button"
+                                id="edit-password-button"
+                                aria-label="Change password">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="profile-field-value password-value">
+                        ********
+                    </div>
+
+                    <p class="profile-field-note" id="password-note">
+                        Your password is protected and cannot be displayed.
+                    </p>
+                </div>
+
+
+                <!-- ACADEMIC LEVEL -->
+                <div class="profile-field">
+                    <div class="profile-field-heading">
+                        <label>Academic Level</label>
+
+                        <button class="profile-edit-button"
+                                type="button"
+                                data-edit="level"
+                                aria-label="Edit academic level">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="profile-field-value" id="level-value">
+                        Loading...
+                    </div>
+
+                    <div class="profile-edit-area" id="level-edit">
+                        <select id="level-input">
+                            <option value="">Select your level</option>
+                            <option value="Secondary 1">Secondary 1</option>
+                            <option value="Secondary 2">Secondary 2</option>
+                            <option value="Secondary 3">Secondary 3</option>
+                            <option value="Secondary 4">Secondary 4</option>
+                        </select>
+
+                        <div class="profile-edit-actions">
+                            <button type="button" class="profile-save-button" data-save="level">
+                                Save
+                            </button>
+                            <button type="button" class="profile-cancel-button" data-cancel="level">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- STREAM -->
+                <div class="profile-field">
+                    <div class="profile-field-heading">
+                        <label>Academic Stream</label>
+
+                        <button class="profile-edit-button"
+                                type="button"
+                                data-edit="stream"
+                                aria-label="Edit academic stream">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="profile-field-value" id="stream-value">
+                        Loading...
+                    </div>
+
+                    <div class="profile-edit-area" id="stream-edit">
+                        <select id="stream-input">
+                            <option value="">Select your stream</option>
+                            <option value="G3">G3</option>
+                            <option value="G2">G2</option>
+                            <option value="SBB">SBB</option>
+                        </select>
+
+                        <div class="profile-edit-actions">
+                            <button type="button" class="profile-save-button" data-save="stream">
+                                Save
+                            </button>
+                            <button type="button" class="profile-cancel-button" data-cancel="stream">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUBJECTS -->
+        <section class="profile-section">
+
+            <div class="profile-section-heading">
+                <div>
+                    <p class="profile-section-label">ACADEMIC INFORMATION</p>
+                    <h2>My Subjects</h2>
+                    <p>View the subjects currently linked to your account.</p>
+                </div>
+
+                <div class="profile-section-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+            </div>
+
+
+            <div class="profile-subjects-container">
+
+                <div class="profile-subjects-top">
+                    <div>
+                        <h3>Your Selected Subjects</h3>
+                        <p id="subject-count">Loading your subjects...</p>
+                    </div>
+
+                    <a href="subjects.html" class="edit-subjects-button">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        Edit Subjects
+                    </a>
+                </div>
+
+
+                <div id="profile-subjects-list" class="profile-subjects-list">
+                    <p class="profile-loading">Loading subjects...</p>
+                </div>
+
+                <div id="sbb-subject-note" class="sbb-subject-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Your subject levels can be managed individually when your academic stream is SBB.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NOTIFICATIONS -->
+        <section class="profile-section">
+
+            <div class="profile-section-heading">
+                <div>
+                    <p class="profile-section-label">YOUR PREFERENCES</p>
+                    <h2>Notifications</h2>
+                    <p>Choose which reminders and updates you would like to receive.</p>
+                </div>
+
+                <div class="profile-section-icon">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+            </div>
+
+
+            <div class="profile-settings-list">
+
+                <div class="profile-setting-row">
+                    <div class="profile-setting-description">
+                        <h3>Academic Performance Reminders</h3>
+                        <p>Receive reminders to update and review your academic performance.</p>
+                    </div>
+
+                    <label class="profile-toggle">
+                        <input type="checkbox" id="notification-academic">
+                        <span class="profile-toggle-slider"></span>
+                    </label>
+                </div>
+
+
+                <div class="profile-setting-row">
+                    <div class="profile-setting-description">
+                        <h3>New Analytics and Reports</h3>
+                        <p>Get notified when new academic insights or reports become available.</p>
+                    </div>
+
+                    <label class="profile-toggle">
+                        <input type="checkbox" id="notification-analytics">
+                        <span class="profile-toggle-slider"></span>
+                    </label>
+                </div>
+
+
+                <div class="profile-setting-row">
+                    <div class="profile-setting-description">
+                        <h3>Study Goal Reminders</h3>
+                        <p>Receive reminders about your study goals and progress.</p>
+                    </div>
+
+                    <label class="profile-toggle">
+                        <input type="checkbox" id="notification-goals">
+                        <span class="profile-toggle-slider"></span>
+                    </label>
+                </div>
+
+
+                <div class="profile-setting-row">
+                    <div class="profile-setting-description">
+                        <h3>Email Notifications</h3>
+                        <p>Allow EduMetrics to send selected notifications to your email.</p>
+                    </div>
+
+                    <label class="profile-toggle">
+                        <input type="checkbox" id="notification-email">
+                        <span class="profile-toggle-slider"></span>
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="profile-notification-footer">
+                <p id="notification-status">Your notification preferences are saved to your account.</p>
+
+                <button type="button" class="profile-save-button" id="save-notifications">
+                    Save Preferences
+                </button>
+            </div>
+
+        </section>
+
+        <!-- EXAMINATION STRUCTURE -->
+        <section class="profile-section">
+
+            <div class="profile-section-heading">
+                <div>
+                    <p class="profile-section-label">ACADEMIC SETTINGS</p>
+                    <h2>Examination Structure</h2>
+                    <p>Manage how your school calculates your overall examination results.</p>
+                </div>
+
+                <div class="profile-section-icon">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+            </div>
+
+            <div class="profile-subjects-container">
+
+                <div class="profile-subjects-top">
+                    <div>
+                        <h3>Your Examination Weightings</h3>
+                        <p>These percentages are used by EduMetrics when calculating your overall results.</p>
+                    </div>
+                </div>
+
+                <div class="profile-exam-wa4-setting">
+                    <div>
+                        <h4>Does your school have WA4?</h4>
+                        <p>Enable this if your school includes a fourth weighted assessment.</p>
+                    </div>
+
+                    <label class="profile-toggle">
+                        <input type="checkbox" id="profile-has-wa4">
+                        <span class="profile-toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="profile-exam-weight-grid">
+
+                    <div class="profile-exam-weight-field">
+                        <label for="profile-wa1">WA1 (%)</label>
+                        <input type="number" id="profile-wa1" min="0" max="100" step="0.1">
+                    </div>
+
+                    <div class="profile-exam-weight-field">
+                        <label for="profile-wa2">WA2 (%)</label>
+                        <input type="number" id="profile-wa2" min="0" max="100" step="0.1">
+                    </div>
+
+                    <div class="profile-exam-weight-field">
+                        <label for="profile-wa3">WA3 (%)</label>
+                        <input type="number" id="profile-wa3" min="0" max="100" step="0.1">
+                    </div>
+
+                    <div class="profile-exam-weight-field" id="profile-wa4-field">
+                        <label for="profile-wa4">WA4 (%)</label>
+                        <input type="number" id="profile-wa4" min="0" max="100" step="0.1">
+                    </div>
+
+                    <div class="profile-exam-weight-field">
+                        <label for="profile-eoy">EOY (%)</label>
+                        <input type="number" id="profile-eoy" min="0" max="100" step="0.1">
+                    </div>
+
+                </div>
+
+                <div class="profile-exam-total">
+                    <span>Total weighting</span>
+                    <strong id="profile-exam-total">0%</strong>
+                </div>
+
+                <p id="exam-structure-status" class="profile-field-note">
+                    Your examination structure is saved to your account.
+                </p>
+
+                <div class="profile-notification-footer">
+                    <p>All applicable examination weightings must add up to exactly 100%.</p>
+
+                    <button type="button" class="profile-save-button" id="save-exam-structure">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Examination Structure
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PRIVACY AND SECURITY -->
+        <section class="profile-section">
+
+            <div class="profile-section-heading">
+                <div>
+                    <p class="profile-section-label">ACCOUNT PROTECTION</p>
+                    <h2>Privacy & Security</h2>
+                    <p>Understand how your account and academic information are protected.</p>
+                </div>
+
+                <div class="profile-section-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+            </div>
+
+
+            <div class="profile-security-card">
+
+                <div class="profile-security-icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <div>
+                    <h3>Account Security</h3>
+                    <p>
+                        Your account is authenticated through Firebase Authentication.
+                        Your password is not displayed or stored as readable text by EduMetrics.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="profile-security-card">
+
+                <div class="profile-security-icon">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+
+                <div>
+                    <h3>How Your Academic Data Is Used</h3>
+                    <p>
+                        Your academic profile and subject selections are stored in
+                        Cloud Firestore under your account. EduMetrics uses this
+                        information to organise your academic records and provide
+                        performance analytics and insights.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="profile-security-actions">
+
+                <button type="button" class="profile-logout-button" id="profile-logout">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    Sign Out
+                </button>
+
+                <button type="button" class="profile-delete-button" id="delete-account">
+                    <i class="fa-solid fa-trash-can"></i>
+                    Delete Account
+                </button>
+
+            </div>
+
+            <p class="profile-delete-note">
+                Deleting your account is permanent. You will need to confirm the action before it proceeds.
+            </p>
+
+        </section>
+
+
+        <!-- ABOUT EDUMETRICS -->
+        <section class="profile-section">
+
+            <div class="profile-section-heading">
+                <div>
+                    <p class="profile-section-label">LEARN MORE</p>
+                    <h2>About EduMetrics</h2>
+                    <p>More information about the platform.</p>
+                </div>
+
+                <div class="profile-section-icon">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+            </div>
+
+
+            <div class="profile-about-card">
+
+                <div class="profile-about-logo">
+                    <div class="brand-logo-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <h2>EduMetrics<span>.</span></h2>
+                </div>
+
+                <p class="profile-about-description">
+                    EduMetrics is an academic analytics platform designed to help
+                    secondary school students understand their academic performance
+                    through organised data, visualisations and AI-powered insights.
+                </p>
+
+
+                <div class="profile-about-details">
+
+                    <div>
+                        <span>Version</span>
+                        <strong>1.0.0</strong>
+                    </div>
+
+                    <div>
+                        <span>Platform</span>
+                        <strong>Web Application</strong>
+                    </div>
+
+                    <div>
+                        <span>Target Audience</span>
+                        <strong>Secondary Students</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="profile-about-how">
+                    <h3>How EduMetrics Works</h3>
+
+                    <p>
+                        Students provide their academic information and subject
+                        selections. EduMetrics organises this information into
+                        structured academic records, which can then be used to
+                        generate performance summaries, track progress and
+                        support data-driven learning decisions.
+                    </p>
+                </div>
+
+
+                <div class="profile-feedback">
+                    <h3>Contact & Feedback</h3>
+
+                    <p>Have an idea or suggestion to improve EduMetrics?</p>
+
+                    <textarea id="profile-feedback-input"
+                              rows="4"
+                              maxlength="1000"
+                              placeholder="Write your feedback here..."></textarea>
+
+                    <button type="button" class="profile-save-button" id="send-feedback">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Submit Feedback
+                    </button>
+
+                    <p id="feedback-status" class="profile-field-note"></p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="profile-footer">
+            <p>© 2026 EduMetrics. All rights reserved.</p>
+            <a href="dashboard.html">Back to Dashboard</a>
+        </footer>
+
+    </main>
+
+
+    <!-- CONFIRMATION MODAL -->
+    <div class="profile-modal-overlay" id="profile-modal">
+
+        <div class="profile-modal">
+
+            <div class="profile-modal-icon" id="modal-icon">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </div>
+
+            <h2 id="modal-title">Are you sure?</h2>
+
+            <p id="modal-description">Please confirm your action.</p>
+
+            <div class="profile-modal-actions">
+                <button type="button" class="profile-cancel-button" id="modal-cancel">
+                    Cancel
+                </button>
+
+                <button type="button" class="profile-delete-button" id="modal-confirm">
+                    Confirm
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FIREBASE -->
+    <script type="module">
+
+        import { auth, db } from "./firebase.js";
+
+        import {
+            doc,
+            getDoc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        import {
+            onAuthStateChanged,
+            signOut,
+            updateProfile,
+            updateEmail,
+            sendPasswordResetEmail,
+            deleteUser
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+
+        // ==========================================
+        // ELEMENTS
+        // ==========================================
+
+        const message = document.getElementById("profile-message");
+
+        const profileFields = {
+            fullName: {
+                value: document.getElementById("fullName-value"),
+                input: document.getElementById("fullName-input"),
+                edit: document.getElementById("fullName-edit")
+            },
+
+            email: {
+                value: document.getElementById("email-value"),
+                input: document.getElementById("email-input"),
+                edit: document.getElementById("email-edit")
+            },
+
+            level: {
+                value: document.getElementById("level-value"),
+                input: document.getElementById("level-input"),
+                edit: document.getElementById("level-edit")
+            },
+
+            stream: {
+                value: document.getElementById("stream-value"),
+                input: document.getElementById("stream-input"),
+                edit: document.getElementById("stream-edit")
+            }
+        };
+
+        let currentUser = null;
+        let currentProfile = {};
+        let currentSubjects = [];
+        let pendingModalAction = null;
+
+
+        // ==========================================
+        // MESSAGE
+        // ==========================================
+
+        function showMessage(text, type = "success") {
+            message.textContent = text;
+            message.className = `profile-message ${type} show`;
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+
+        function showFieldMessage(element, text, type = "success") {
+            element.textContent = text;
+            element.className = `profile-field-note ${type}`;
+        }
+
+
+        // ==========================================
+        // AUTH PROVIDER CHECK
+        // ==========================================
+
+        function isGoogleAccount(user) {
+            return user.providerData.some(
+                provider => provider.providerId === "google.com"
+            );
+        }
+
+        function hasPasswordAccount(user) {
+            return user.providerData.some(
+                provider => provider.providerId === "password"
+            );
+        }
+
+
+        // ==========================================
+        // LOAD PROFILE
+        // ==========================================
+
+        async function loadProfile(user) {
+
+            currentUser = user;
+
+            const userRef = doc(db, "users", user.uid);
+            const snapshot = await getDoc(userRef);
+
+            if (!snapshot.exists()) {
+                showMessage(
+                    "Your student profile could not be found. Please contact support.",
+                    "error"
+                );
+                return;
+            }
+
+            currentProfile = snapshot.data();
+            currentSubjects = Array.isArray(currentProfile.subjects)
+                ? currentProfile.subjects
+                : [];
+
+            renderProfile();
+            renderSubjects();
+            renderExamStructure();
+            await loadNotifications();
+
+        }
+
+
+        // ==========================================
+        // DISPLAY PROFILE INFORMATION
+        // ==========================================
+
+        function renderProfile() {
+
+            const fullName = currentProfile.fullName || currentUser.displayName || "Not provided";
+            const email = currentUser.email || currentProfile.email || "Not provided";
+
+            profileFields.fullName.value.textContent = fullName;
+            profileFields.email.value.textContent = email;
+            profileFields.level.value.textContent = currentProfile.level || "Not selected";
+            profileFields.stream.value.textContent = currentProfile.stream || "Not selected";
+
+            profileFields.fullName.input.value = fullName;
+            profileFields.email.input.value = email;
+            profileFields.level.input.value = currentProfile.level || "";
+            profileFields.stream.input.value = currentProfile.stream || "";
+
+            // Google-managed email cannot be changed here.
+            const googleAccount = isGoogleAccount(currentUser);
+
+            const emailButton = document.getElementById("edit-email-button");
+            const emailNote = document.getElementById("email-note");
+
+            if (googleAccount) {
+                emailButton.disabled = true;
+                emailButton.title = "Your email is managed by Google.";
+                emailNote.textContent = "This email is managed by your Google account and cannot be changed here.";
+            } else {
+                emailButton.disabled = false;
+                emailNote.textContent = "Changing your email may require you to sign in again.";
+            }
+
+            // Password editing is only relevant to email/password accounts.
+            const passwordButton = document.getElementById("edit-password-button");
+            const passwordNote = document.getElementById("password-note");
+
+            if (hasPasswordAccount(currentUser)) {
+                passwordButton.disabled = false;
+                passwordNote.textContent = "For security, request a password-reset email to change your password.";
+            } else {
+                passwordButton.disabled = true;
+                passwordNote.textContent = "Your account uses Google sign-in, so there is no EduMetrics password to change.";
+            }
+
+            document.getElementById("sbb-subject-note").style.display =
+                currentProfile.stream === "SBB" ? "flex" : "none";
+
+        }
+
+
+        // ==========================================
+        // INLINE EDITING
+        // ==========================================
+
+        document.querySelectorAll("[data-edit]").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const field = button.dataset.edit;
+
+                if (field === "email" && isGoogleAccount(currentUser)) {
+                    return;
+                }
+
+                Object.values(profileFields).forEach(item => {
+                    item.edit.classList.remove("active");
+                });
+
+                profileFields[field].input.value =
+                    profileFields[field].value.textContent === "Not provided" ||
+                    profileFields[field].value.textContent === "Not selected"
+                        ? ""
+                        : profileFields[field].value.textContent;
+
+                profileFields[field].edit.classList.add("active");
+                profileFields[field].input.focus();
+
+            });
+
+        });
+
+
+        document.querySelectorAll("[data-cancel]").forEach(button => {
+
+            button.addEventListener("click", () => {
+                profileFields[button.dataset.cancel].edit.classList.remove("active");
+            });
+
+        });
+
+
+        document.querySelectorAll("[data-save]").forEach(button => {
+
+            button.addEventListener("click", async () => {
+
+                const field = button.dataset.save;
+                const input = profileFields[field].input;
+                const newValue = input.value.trim();
+
+                if (!newValue) {
+                    showMessage("Please enter a valid value.", "error");
+                    return;
+                }
+
+                if (field === "email" &&
+                    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newValue)) {
+                    showMessage("Please enter a valid email address.", "error");
+                    return;
+                }
+
+                if (field === "fullName" && newValue.length < 2) {
+                    showMessage("Your name must contain at least 2 characters.", "error");
+                    return;
+                }
+
+                button.disabled = true;
+                button.textContent = "Saving...";
+
+                try {
+
+                    const userRef = doc(db, "users", currentUser.uid);
+
+                    if (field === "fullName") {
+
+                        await updateProfile(currentUser, {
+                            displayName: newValue
+                        });
+
+                        await setDoc(userRef, {
+                            fullName: newValue,
+                            updatedAt: serverTimestamp()
+                        }, { merge: true });
+
+                        currentProfile.fullName = newValue;
+
+                    }
+
+
+                    else if (field === "email") {
+
+                        if (isGoogleAccount(currentUser)) {
+                            throw new Error("Google account emails must be changed through Google.");
+                        }
+
+                        await updateEmail(currentUser, newValue);
+
+                        await setDoc(userRef, {
+                            email: newValue,
+                            updatedAt: serverTimestamp()
+                        }, { merge: true });
+
+                        currentProfile.email = newValue;
+
+                    }
+
+
+                    else if (field === "level") {
+
+                        await setDoc(userRef, {
+                            level: newValue,
+                            updatedAt: serverTimestamp()
+                        }, { merge: true });
+
+                        currentProfile.level = newValue;
+
+                    }
+
+
+                    else if (field === "stream") {
+
+                        const oldStream = currentProfile.stream;
+                        let updatedSubjects = [...currentSubjects];
+
+                        // When switching away from SBB, use the selected stream
+                        // for every subject.
+                        if (newValue !== "SBB") {
+
+                            updatedSubjects = updatedSubjects.map(subject => ({
+                                ...subject,
+                                stream: newValue
+                            }));
+
+                        }
+
+                        // When switching to SBB, preserve existing subject levels
+                        // where possible. Students can review them on subjects.html.
+                        else if (oldStream !== "SBB") {
+
+                            updatedSubjects = updatedSubjects.map(subject => ({
+                                ...subject,
+                                stream: oldStream || "G3"
+                            }));
+
+                        }
+
+                        await setDoc(userRef, {
+                            stream: newValue,
+                            subjects: updatedSubjects,
+                            updatedAt: serverTimestamp()
+                        }, { merge: true });
+
+                        currentProfile.stream = newValue;
+                        currentSubjects = updatedSubjects;
+                        currentProfile.subjects = updatedSubjects;
+
+                    }
+
+
+                    profileFields[field].edit.classList.remove("active");
+
+                    renderProfile();
+                    renderSubjects();
+
+                    if (field === "level" || field === "stream") {
+
+                        showMessage(
+                            "Your academic information has been updated. Please review your subject selections to make sure they match your new academic details.",
+                            "success"
+                        );
+
+                    } else {
+
+                        showMessage("Your information has been updated successfully.");
+
+                    }
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    let errorMessage = "Unable to save your changes. Please try again.";
+
+                    if (error.code === "auth/requires-recent-login") {
+                        errorMessage = "For security, please sign out and sign in again before changing this information.";
+                    } else if (error.code === "auth/email-already-in-use") {
+                        errorMessage = "This email address is already linked to another account.";
+                    } else if (error.code === "auth/invalid-email") {
+                        errorMessage = "Please enter a valid email address.";
+                    } else if (error.code === "auth/operation-not-allowed") {
+                        errorMessage = "This change is not enabled for your account.";
+                    } else if (error.message) {
+                        errorMessage = error.message;
+                    }
+
+                    showMessage(errorMessage, "error");
+
+                } finally {
+
+                    button.disabled = false;
+
+                    const fieldNames = {
+                        fullName: "Save",
+                        email: "Save",
+                        level: "Save",
+                        stream: "Save"
+                    };
+
+                    button.textContent = fieldNames[field];
+
+                }
+
+            });
+
+        });
+
+
+        // ==========================================
+        // PASSWORD RESET
+        // ==========================================
+
+        document.getElementById("edit-password-button").addEventListener("click", async () => {
+
+            if (!currentUser || !hasPasswordAccount(currentUser)) {
+                return;
+            }
+
+            try {
+
+                await sendPasswordResetEmail(auth, currentUser.email);
+
+                showMessage(
+                    `A password-reset email has been sent to ${currentUser.email}. Follow the instructions in that email to change your password.`
+                );
+
+            } catch (error) {
+
+                console.error(error);
+                showMessage("Unable to send the password-reset email. Please try again.", "error");
+
+            }
+
+        });
+
+
+        // ==========================================
+        // SUBJECTS
+        // ==========================================
+
+        function renderSubjects() {
+
+            const container = document.getElementById("profile-subjects-list");
+            const count = document.getElementById("subject-count");
+
+            container.innerHTML = "";
+
+            if (!currentSubjects.length) {
+
+                count.textContent = "No subjects have been added yet.";
+
+                container.innerHTML = `
+                    <div class="profile-empty-subjects">
+                        <i class="fa-solid fa-book-open"></i>
+                        <p>You have not selected any subjects yet.</p>
+                        <a href="subjects.html">Add your subjects</a>
+                    </div>
+                `;
+
+                return;
+            }
+
+            count.textContent =
+                `${currentSubjects.length} subject${currentSubjects.length === 1 ? "" : "s"} selected`;
+
+            const categoryIcons = {
+                mathematics: "fa-calculator",
+                sciences: "fa-flask",
+                languages: "fa-language",
+                humanities: "fa-landmark",
+                others: "fa-book"
+            };
+
+            currentSubjects.forEach(subject => {
+
+                const category = (subject.category || "others").toLowerCase();
+                const icon = categoryIcons[category] || categoryIcons.others;
+
+                const subjectCard = document.createElement("div");
+                subjectCard.className = "profile-subject-card";
+
+                const iconElement = document.createElement("div");
+                iconElement.className = "profile-subject-icon";
+
+                const iconTag = document.createElement("i");
+                iconTag.className = `fa-solid ${icon}`;
+                iconElement.appendChild(iconTag);
+
+                const details = document.createElement("div");
+                details.className = "profile-subject-details";
+
+                const subjectName = document.createElement("h4");
+                subjectName.textContent = subject.subject || "Unnamed subject";
+
+                const subjectStream = document.createElement("p");
+                const subjectLevel = subject.stream || subject.level;
+
+                subjectStream.textContent =
+                    currentProfile.stream === "SBB"
+                        ? (subjectLevel || "Stream not assigned")
+                        : (currentProfile.stream || subjectLevel || "Not assigned");
+
+                details.appendChild(subjectName);
+                details.appendChild(subjectStream);
+
+                const card = document.createElement("div");
+                card.className = "profile-subject-card-inner";
+
+                card.appendChild(iconElement);
+                card.appendChild(details);
+
+                subjectCard.appendChild(card);
+                container.appendChild(subjectCard);
+
+            });
+
+        }
+
+
+        // ==========================================
+        // NOTIFICATIONS
+        // ==========================================
+
+        const notificationInputs = {
+            academic: document.getElementById("notification-academic"),
+            analytics: document.getElementById("notification-analytics"),
+            goals: document.getElementById("notification-goals"),
+            email: document.getElementById("notification-email")
+        };
+
+
+        async function loadNotifications() {
+
+            const preferences = currentProfile.notifications || {};
+
+            notificationInputs.academic.checked =
+                preferences.academic ?? true;
+
+            notificationInputs.analytics.checked =
+                preferences.analytics ?? true;
+
+            notificationInputs.goals.checked =
+                preferences.goals ?? true;
+
+            notificationInputs.email.checked =
+                preferences.email ?? false;
+
+        }
+
+
+        document.getElementById("save-notifications").addEventListener("click", async () => {
+
+            const button = document.getElementById("save-notifications");
+            const status = document.getElementById("notification-status");
+
+            button.disabled = true;
+            button.textContent = "Saving...";
+
+            try {
+
+                const preferences = {
+                    academic: notificationInputs.academic.checked,
+                    analytics: notificationInputs.analytics.checked,
+                    goals: notificationInputs.goals.checked,
+                    email: notificationInputs.email.checked
+                };
+
+                await setDoc(doc(db, "users", currentUser.uid), {
+                    notifications: preferences,
+                    updatedAt: serverTimestamp()
+                }, { merge: true });
+
+                currentProfile.notifications = preferences;
+
+                status.textContent = "Your notification preferences have been saved.";
+                status.className = "profile-success-text";
+
+            } catch (error) {
+
+                console.error(error);
+
+                status.textContent = "Unable to save your preferences. Please try again.";
+                status.className = "profile-error-text";
+
+            } finally {
+
+                button.disabled = false;
+                button.innerHTML = "Save Preferences";
+
+            }
+
+        });
+
+        // ==========================================
+        // EXAMINATION STRUCTURE
+        // ==========================================
+
+        const examInputs = {
+            WA1: document.getElementById("profile-wa1"),
+            WA2: document.getElementById("profile-wa2"),
+            WA3: document.getElementById("profile-wa3"),
+            WA4: document.getElementById("profile-wa4"),
+            EOY: document.getElementById("profile-eoy")
+        };
+
+        const hasWA4Input = document.getElementById("profile-has-wa4");
+        const wa4Field = document.getElementById("profile-wa4-field");
+        const examTotal = document.getElementById("profile-exam-total");
+        const examStatus = document.getElementById("exam-structure-status");
+        const saveExamButton = document.getElementById("save-exam-structure");
+
+
+        function updateExamTotal() {
+
+            const hasWA4 = hasWA4Input.checked;
+
+            const total =
+                Number(examInputs.WA1.value || 0) +
+                Number(examInputs.WA2.value || 0) +
+                Number(examInputs.WA3.value || 0) +
+                (hasWA4 ? Number(examInputs.WA4.value || 0) : 0) +
+                Number(examInputs.EOY.value || 0);
+
+            examTotal.textContent = `${Number(total.toFixed(2))}%`;
+
+            const valid = Math.abs(total - 100) < 0.001;
+
+            examTotal.classList.toggle("valid", valid);
+            examTotal.classList.toggle("invalid", !valid);
+
+            return total;
+        }
+
+
+        function updateWA4Visibility() {
+
+            const enabled = hasWA4Input.checked;
+
+            examInputs.WA4.disabled = !enabled;
+
+            wa4Field.classList.toggle("disabled", !enabled);
+
+            if (!enabled) {
+                examInputs.WA4.value = "";
+            }
+
+            updateExamTotal();
+        }
+
+
+        function renderExamStructure() {
+
+            const structure = currentProfile.examStructure || {};
+            const weightings = structure.weightings || {};
+
+            hasWA4Input.checked = structure.hasWA4 ?? false;
+
+            Object.keys(examInputs).forEach(exam => {
+
+                const value = weightings[exam];
+
+                examInputs[exam].value =
+                    value !== undefined && value !== null
+                        ? value
+                        : "";
+
+            });
+
+            updateWA4Visibility();
+            updateExamTotal();
+
+            if (!structure.weightings) {
+
+                examStatus.textContent =
+                    "No examination structure has been configured yet.";
+
+            } else {
+
+                examStatus.textContent =
+                    "Your examination structure is loaded from your account.";
+
+            }
+
+        }
+
+
+        hasWA4Input.addEventListener("change", updateWA4Visibility);
+
+        Object.values(examInputs).forEach(input => {
+
+            input.addEventListener("input", updateExamTotal);
+
+        });
+
+
+        saveExamButton.addEventListener("click", async () => {
+
+            if (!currentUser) {
+                showFieldMessage(
+                    examStatus,
+                    "Please sign in before saving your examination structure.",
+                    "error"
+                );
+                return;
+            }
+
+            const hasWA4 = hasWA4Input.checked;
+
+            const applicableExams = hasWA4
+                ? ["WA1", "WA2", "WA3", "WA4", "EOY"]
+                : ["WA1", "WA2", "WA3", "EOY"];
+
+            const weightings = {};
+
+            for (const exam of applicableExams) {
+
+                const value = examInputs[exam].value.trim();
+
+                if (value === "") {
+
+                    showFieldMessage(
+                        examStatus,
+                        `Please enter a weighting for ${exam}.`,
+                        "error"
+                    );
+
+                    examInputs[exam].focus();
+                    return;
+
+                }
+
+                const number = Number(value);
+
+                if (!Number.isFinite(number) || number < 0 || number > 100) {
+
+                    showFieldMessage(
+                        examStatus,
+                        `${exam} must have a percentage between 0 and 100.`,
+                        "error"
+                    );
+
+                    examInputs[exam].focus();
+                    return;
+
+                }
+
+                weightings[exam] = number;
+
+            }
+
+            // WA4 is saved as zero when it is not applicable.
+            if (!hasWA4) {
+                weightings.WA4 = 0;
+            }
+
+            const total = applicableExams.reduce(
+                (sum, exam) => sum + weightings[exam],
+                0
+            );
+
+            if (Math.abs(total - 100) >= 0.001) {
+
+                showFieldMessage(
+                    examStatus,
+                    `Your examination weightings currently total ${Number(total.toFixed(2))}%. They must add up to exactly 100%.`,
+                    "error"
+                );
+
+                return;
+
+            }
+
+            saveExamButton.disabled = true;
+            saveExamButton.textContent = "Saving...";
+
+            try {
+
+                const examStructure = {
+                    hasWA4,
+                    weightings,
+                    totalWeight: 100,
+                    updatedAt: serverTimestamp()
+                };
+
+                await setDoc(
+                    doc(db, "users", currentUser.uid),
+                    {
+                        examStructure,
+                        updatedAt: serverTimestamp()
+                    },
+                    { merge: true }
+                );
+
+                currentProfile.examStructure = examStructure;
+
+                showFieldMessage(
+                    examStatus,
+                    "Your examination structure has been updated successfully.",
+                    "success"
+                );
+
+                updateExamTotal();
+
+            } catch (error) {
+
+                console.error(error);
+
+                showFieldMessage(
+                    examStatus,
+                    "Unable to save your examination structure. Please try again.",
+                    "error"
+                );
+
+            } finally {
+
+                saveExamButton.disabled = false;
+
+                saveExamButton.innerHTML =
+                    '<i class="fa-solid fa-floppy-disk"></i> Save Examination Structure';
+
+            }
+
+        });
+
+
+        // ==========================================
+        // SIGN OUT
+        // ==========================================
+
+        document.getElementById("profile-logout").addEventListener("click", () => {
+
+            openModal(
+                "Sign Out",
+                "Are you sure you want to sign out of your EduMetrics account?",
+                "Sign Out",
+                async () => {
+
+                    await signOut(auth);
+                    window.location.href = "login.html";
+
+                }
+            );
+
+        });
+
+
+        // ==========================================
+        // DELETE ACCOUNT
+        // ==========================================
+
+        document.getElementById("delete-account").addEventListener("click", () => {
+
+            openModal(
+                "Delete Your Account?",
+                "This action is permanent. Your EduMetrics profile document and authentication account will be deleted. You will not be able to recover this account.",
+                "Delete Account",
+                async () => {
+
+                    try {
+
+                        // Firebase requires a recent sign-in for account deletion.
+                        // If the session is too old, the user must sign in again.
+                        await deleteDoc(doc(db, "users", currentUser.uid));
+                        await deleteUser(currentUser);
+
+                        window.location.href = "signup.html";
+
+                    } catch (error) {
+
+                        console.error(error);
+
+                        if (error.code === "auth/requires-recent-login") {
+                            showMessage(
+                                "For your security, please sign out and sign in again before deleting your account.",
+                                "error"
+                            );
+                        } else {
+                            showMessage(
+                                "Unable to delete your account. Please try again.",
+                                "error"
+                            );
+                        }
+
+                    }
+
+                }
+            );
+
+        });
+
+
+        // ==========================================
+        // MODAL
+        // ==========================================
+
+        const modal = document.getElementById("profile-modal");
+        const modalTitle = document.getElementById("modal-title");
+        const modalDescription = document.getElementById("modal-description");
+        const modalConfirm = document.getElementById("modal-confirm");
+
+        function openModal(title, description, confirmText, action) {
+
+            modalTitle.textContent = title;
+            modalDescription.textContent = description;
+            modalConfirm.textContent = confirmText;
+
+            pendingModalAction = action;
+
+            modal.classList.add("active");
+
+        }
+
+
+        document.getElementById("modal-cancel").addEventListener("click", () => {
+
+            modal.classList.remove("active");
+            pendingModalAction = null;
+
+        });
+
+
+        modalConfirm.addEventListener("click", async () => {
+
+            if (!pendingModalAction) return;
+
+            const action = pendingModalAction;
+
+            modalConfirm.disabled = true;
+            modalConfirm.textContent = "Please wait...";
+
+            try {
+
+                await action();
+
+            } catch (error) {
+
+                console.error(error);
+                showMessage("Something went wrong. Please try again.", "error");
+
+            } finally {
+
+                modalConfirm.disabled = false;
+                modalConfirm.textContent = "Confirm";
+                modal.classList.remove("active");
+                pendingModalAction = null;
+
+            }
+
+        });
+
+
+        // ==========================================
+        // FEEDBACK
+        // ==========================================
+
+        document.getElementById("send-feedback").addEventListener("click", async () => {
+
+            const input = document.getElementById("profile-feedback-input");
+            const status = document.getElementById("feedback-status");
+            const feedback = input.value.trim();
+
+            if (!feedback) {
+                showFieldMessage(status, "Please write some feedback first.", "error");
+                return;
+            }
+
+            try {
+
+                await setDoc(doc(db, "users", currentUser.uid), {
+                    lastFeedback: {
+                        message: feedback,
+                        submittedAt: serverTimestamp()
+                    }
+                }, { merge: true });
+
+                input.value = "";
+
+                showFieldMessage(
+                    status,
+                    "Thank you! Your feedback has been saved.",
+                    "success"
+                );
+
+            } catch (error) {
+
+                console.error(error);
+
+                showFieldMessage(
+                    status,
+                    "Unable to submit feedback. Please try again.",
+                    "error"
+                );
+
+            }
+
+        });
+
+
+        // ==========================================
+        // AUTH STATE
+        // ==========================================
+
+        onAuthStateChanged(auth, async user => {
+
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            try {
+
+                await loadProfile(user);
+
+            } catch (error) {
+
+                console.error(error);
+
+                showMessage(
+                    "Unable to load your profile. Please refresh the page.",
+                    "error"
+                );
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

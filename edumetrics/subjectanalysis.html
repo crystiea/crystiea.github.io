@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduMetrics | Subject Analysis</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+body{margin:0;background:#fff7fa;color:#593d4b;font-family:Montserrat,sans-serif}.analysis-page,.analysis-page *{box-sizing:border-box}.analysis-page{max-width:1200px;margin:auto;padding:32px 24px 60px;font-family:Montserrat,sans-serif}.analysis-page h1,.analysis-page h2,.analysis-page h3,.analysis-page p,.analysis-page button,.analysis-page select{font-family:inherit}.analysis-page h1{font-size:28px;color:white;margin:10px 0;font-weight:800}.analysis-page h2{font-size:19px;color:#a31752;margin:0 0 8px;font-weight:750}.analysis-page p{font-size:13px;line-height:1.7;margin:6px 0;color:#805b6d}.analysis-page i{color:#b93d76}.analysis-hero{background:linear-gradient(120deg,#a92f68,#d65d91);border-radius:22px;padding:30px;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px}.analysis-hero p,.analysis-hero i{color:white}.analysis-hero>i{font-size:46px;opacity:.85}.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800}.filters{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:20px 0}.filters label{display:grid;gap:7px;font-size:12px;font-weight:700;color:#a31752}.analysis-page select{border:1px solid #eac5d6;border-radius:9px;padding:10px 14px;background:white;color:#a31752;font-size:13px;max-width:100%}.panel{background:white;border:1px solid #f1d9e5;border-radius:18px;padding:23px;margin-top:20px;box-shadow:0 5px 20px #a3175209}.section-no{font-size:11px;font-weight:800;color:#c34f82;letter-spacing:1.3px;display:block;margin-bottom:8px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}.stat{background:#fff4f9;border:1px solid #f1d9e5;border-radius:13px;padding:16px;min-width:0;overflow-wrap:anywhere}.stat i{font-size:18px;margin-bottom:10px}.stat small{display:block;color:#805b6d;font-size:11px;font-weight:600}.stat strong{display:block;color:#a31752;font-size:18px;margin:8px 0;font-weight:750}.stat p{font-size:11px}.chart-wrap{position:relative;height:300px;margin-top:18px}.bars{display:grid;gap:14px;margin-top:20px}.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:650;color:#a31752}.track{height:10px;border-radius:8px;background:#f9e3ee;margin-top:7px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#e89abb,#b83c76);border-radius:8px}.notice{padding:14px;background:#fff4f9;border-radius:10px;color:#92516e;font-size:13px;line-height:1.6;margin-top:12px}.insight{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #f5e2eb}.insight:last-child{border:0}.insight i{margin-top:5px}.insight strong{font-size:13px;color:#a31752}.analysis-page [hidden]{display:none!important}.analysis-page a{color:#a31752;font-weight:700}.analysis-page table{width:100%;border-collapse:collapse;font-size:12px}.analysis-page td,.analysis-page th{text-align:left;padding:10px;border-bottom:1px solid #f3e1ea}.analysis-page th{color:#a31752}.table-wrap{overflow:auto;margin-top:15px}.analysis-page footer{text-align:center;font-size:11px;color:#a58e9a;margin-top:30px}@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.analysis-page{padding:18px 12px}.panel{padding:16px}.analysis-hero{padding:22px}.analysis-hero h1{font-size:23px}.analysis-hero>i{display:none}.stat strong{font-size:15px}.chart-wrap{height:250px}}
+
+.analysis-page .component-subject{font-weight:700;color:#a31752;margin-top:18px}.component-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}.component-card{border:1px solid #efd1df;border-radius:15px;background:#fff8fb;padding:18px;min-width:0}.component-heading{display:flex;align-items:center;gap:12px}.component-icon{display:grid;place-items:center;width:40px;height:40px;background:#f8dce9;border-radius:11px;flex-shrink:0}.component-heading h3{font-size:16px;font-weight:750;color:#a31752;margin:0 0 4px}.component-heading small{font-size:11px;color:#805b6d}.component-card .bars{margin:18px 0}.component-card .bar-label{align-items:baseline;flex-wrap:wrap;gap:5px 12px}.component-card .bar-label span:last-child{white-space:nowrap}.component-total{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:#f8e1ec;border-radius:9px;color:#a31752;font-size:12px;font-weight:600;flex-wrap:wrap}.component-total strong{font-size:16px}.analysis-page .component-insight{font-size:11px;margin:12px 0 0}.component-insight i{margin-right:4px}@media(max-width:700px){.component-grid{grid-template-columns:1fr}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+
+
+<body class="dashboard-page">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <div class="header-left">
+
+            <button type="button"
+                    class="menu-button"
+                    id="menuToggle"
+                    aria-label="Open menu"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars" style="color: #b94f7f;"></i>
+
+            </button>
+
+            <a href="dashboard.html" class="brand-logo">
+
+                <div class="brand-logo-icon">
+                    <i class="fa-solid fa-chart-line" style="color: white;"></i>
+                </div>
+
+                <h2>EduMetrics<span>.</span></h2>
+
+            </a>
+
+        </div>
+
+        <div class="header-right">
+
+            <!-- NOTIFICATIONS -->
+            <div class="notification-container">
+
+                <button type="button"
+                        class="notification-button"
+                        id="notificationToggle"
+                        aria-label="Notifications">
+
+                    <i class="fa-regular fa-bell" style="color: #b94f7f;"></i>
+
+                </button>
+
+                <div class="notification-box" id="notificationBox">
+
+                    <div class="notification-header">
+
+                        <div>
+                            <h3>Notifications</h3>
+                            <p>Your latest updates</p>
+                        </div>
+
+                        <i class="fa-regular fa-bell" style="color: #b94f7f;"></i>
+
+                    </div>
+
+                    <div class="notification-content" id="notificationContent">
+
+                        <div class="notification-empty">
+
+                            <i class="fa-regular fa-bell-slash" style="color: #b94f7f;"></i>
+
+                            <b>You're all caught up!</b>
+
+                            <p>
+                                New notifications will appear here when available.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PROFILE -->
+            <div class="profile" id="profileSection">
+
+                <a href="profile.html"
+                   class="profile-link"
+                   id="profileLink"
+                   aria-label="Open profile">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <i class="fa-solid fa-user" style="color: white;"></i>
+                    </div>
+
+                    <b class="username" id="username">Loading...</b>
+
+                </a>
+
+                <button type="button"
+                        class="dashboard-login-button"
+                        id="loginButton"
+                        hidden>
+                    Login
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- SIDEBAR -->
+    <aside class="menu-list"
+          id="sidebar"
+          aria-label="Main navigation">
+
+        <div class="sidebar-top">
+
+            <div class="sidebar-heading">
+
+                <span>MENU</span>
+
+                <button type="button"
+                        class="sidebar-close"
+                        id="sidebarClose"
+                        aria-label="Close menu">
+
+                    <i class="fa-solid fa-xmark" style="color: #b94f7f;"></i>
+
+                </button>
+
+            </div>
+
+            <!-- OVERVIEW -->
+            <div class="menu-category">
+
+                <span class="menu-category-title">OVERVIEW</span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="dashboard.html" class="menu-item">
+
+                        <i class="fa-solid fa-house" style="color: #b94f7f;"></i>
+
+                        <b>Dashboard</b>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <!-- ACADEMIC -->
+            <div class="menu-category">
+
+                <span class="menu-category-title">ACADEMIC</span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="examresults.html" class="menu-item">
+
+                        <i class="fa-solid fa-clipboard-list" style="color: #b94f7f;"></i>
+
+                        <b>Examination Results</b>
+
+                    </a>
+
+                    <a href="examcalendar.html"
+                       class="menu-item">
+
+                        <i class="fa-solid fa-calendar-days" style="color: #b94f7f;"></i>
+
+                        <b>Exam Calendar</b>
+
+                    </a>
+
+                    <a href="scorecalculator.html" class="menu-item">
+
+                        <i class="fa-solid fa-calculator" style="color: #b94f7f;"></i>
+
+                        <b>Score Calculator</b>
+
+                    </a>
+
+                    <a href="subjectanalysis.html" class="menu-item active" aria-current="page">
+
+                        <i class="fa-solid fa-chart-column" style="color: #b94f7f;"></i>
+
+                        <b>Subject Analysis</b>
+
+                    </a>
+
+                    <a href="progresstracker.html" class="menu-item">
+
+                        <i class="fa-solid fa-arrow-trend-up" style="color: #b94f7f;"></i>
+
+                        <b>Progress Tracker</b>
+
+                    </a>
+
+                    <a href="reports.html" class="menu-item">
+
+                        <i class="fa-solid fa-file-lines" style="color: #b94f7f;"></i>
+
+                        <b>Academic Reports</b>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <!-- AI & INSIGHTS -->
+            <div class="menu-category">
+
+                <span class="menu-category-title">AI & INSIGHTS</span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="aipredictor.html" class="menu-item">
+
+                        <i class="fa-solid fa-brain" style="color: #b94f7f;"></i>
+
+                        <b>AI Predictor</b>
+
+                    </a>
+
+                    <a href="recommendations.html" class="menu-item">
+
+                        <i class="fa-solid fa-lightbulb" style="color: #b94f7f;"></i>
+
+                        <b>AI Recommendations</b>
+
+                    </a>
+
+                    <a href="whatifsimulator.html" class="menu-item">
+
+                        <i class="fa-solid fa-sliders" style="color: #b94f7f;"></i>
+
+                        <b>What-If Simulator</b>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </div>
+
+        <!-- ACCOUNT -->
+        <div class="sidebar-bottom">
+
+            <div class="menu-category">
+
+                <span class="menu-category-title">ACCOUNT</span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="profile.html" class="menu-item">
+
+                        <i class="fa-solid fa-user-gear" style="color: #b94f7f;"></i>
+
+                        <b>Profile & Settings</b>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <button type="button"
+                    class="menu-item logout-menu-item"
+                    id="logoutTrigger">
+
+                <i class="fa-solid fa-arrow-right-from-bracket" style="color: #b94f7f;"></i>
+
+                <b>Log out</b>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+
+<main class="analysis-page">
+<section class="analysis-hero"><div><span class="eyebrow">YOUR ACADEMIC INSIGHTS</span><h1>Subject Analysis</h1><p>Understand your strengths, identify areas for improvement and explore your performance in every subject.</p></div><i class="fa-solid fa-chart-column" aria-hidden="true"></i></section>
+<div id="status" class="notice" role="status">Loading your academic records...</div>
+<div id="analysisContent" hidden>
+<div class="filters"><label>Academic year<select id="yearFilter"></select></label><label>Secondary level<select id="levelFilter"></select></label></div>
+<section class="panel"><span class="section-no">01 / OVERVIEW</span><h2><i class="fa-solid fa-chart-pie"></i> Subject Performance Overview</h2><p>Based on recorded numerical marks in the selected year and level.</p><div class="stats" id="overview"></div></section>
+<section class="panel"><span class="section-no">02 / COMPARISON</span><h2><i class="fa-solid fa-chart-simple"></i> All Subjects Performance</h2><p>Arithmetic average of available examination marks, not the weighted annual result.</p><div id="subjectBars" class="bars"></div></section>
+<section class="panel"><span class="section-no">03 / SUBJECT DETAILS</span><h2><i class="fa-solid fa-book-open"></i> Individual Subject Analysis</h2><div class="filters"><label>Select subject<select id="subjectFilter"></select></label></div><div class="stats" id="subjectStats"></div><div class="chart-wrap" id="chartWrap"><canvas id="trendChart" aria-label="Subject mark progression" role="img"></canvas></div><div id="chartNote" class="notice" hidden></div><div class="table-wrap" id="examTable"></div></section>
+<section class="panel"><span class="section-no">04 / COMPONENTS</span><h2><i class="fa-solid fa-layer-group"></i> Combined Subject Analysis</h2><p>Explore the individual papers contributing to your combined Science or Humanities result.</p><div id="components"></div></section>
+<section class="panel"><span class="section-no">05 / INSIGHTS</span><h2><i class="fa-solid fa-lightbulb"></i> Subject Performance Insights</h2><p>Statistical observations from your recorded results and saved targets.</p><div id="insights"></div></section>
+</div><footer>EduMetrics · Track. Analyse. Achieve.</footer></main>    <script type="module">
+
+        import { auth, db } from "./firebase.js";
+
+        import {
+            collection,
+            addDoc,
+            getDocs,
+            getDoc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            doc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+
+        // ==========================================
+        // DASHBOARD HEADER ELEMENTS
+        // ==========================================
+
+        const username = document.getElementById("username");
+        const loginButton = document.getElementById("loginButton");
+
+        const sidebar = document.getElementById("sidebar");
+        const menuToggle = document.getElementById("menuToggle");
+        const sidebarClose = document.getElementById("sidebarClose");
+        const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+        const logoutTrigger = document.getElementById("logoutTrigger");
+
+        const notificationToggle = document.getElementById("notificationToggle");
+        const notificationBox = document.getElementById("notificationBox");
+        const notificationContent = document.getElementById("notificationContent");
+
+        // ==========================================
+        // SIDEBAR
+        // ==========================================
+
+        function openSidebar() {
+
+            sidebar.classList.add("open");
+            sidebarBackdrop.classList.add("visible");
+
+            menuToggle.setAttribute("aria-expanded", "true");
+
+            document.body.classList.add("sidebar-open");
+
+        }
+
+        function closeSidebar() {
+
+            sidebar.classList.remove("open");
+            sidebarBackdrop.classList.remove("visible");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+            document.body.classList.remove("sidebar-open");
+
+        }
+
+        menuToggle.addEventListener("click", openSidebar);
+        sidebarClose.addEventListener("click", closeSidebar);
+        sidebarBackdrop.addEventListener("click", closeSidebar);
+
+
+        // ==========================================
+        // NOTIFICATIONS
+        // ==========================================
+
+        notificationToggle.addEventListener("click", function(event) {
+
+            event.stopPropagation();
+
+            notificationBox.classList.toggle("show");
+
+        });
+
+        document.addEventListener("click", function(event) {
+
+            if (
+                !notificationBox.contains(event.target) &&
+                !notificationToggle.contains(event.target)
+            ) {
+
+                notificationBox.classList.remove("show");
+
+            }
+
+        });
+
+
+        // ==========================================
+        // LOGIN BUTTON
+        // ==========================================
+
+        loginButton.addEventListener("click", function() {
+
+            window.location.href = "login.html";
+
+        });
+
+
+        // ==========================================
+        // LOGOUT
+        // ==========================================
+
+        import { signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+        logoutTrigger.addEventListener("click", async function() {
+
+            const confirmed = confirm("Are you sure you want to log out?");
+
+            if (!confirmed) return;
+
+            try {
+
+                await signOut(auth);
+
+                window.location.href = "login.html";
+
+            } catch (error) {
+
+                console.error("Logout error:", error);
+
+                alert("Unable to log out. Please try again.");
+
+            }
+
+        });
+
+
+        // ==========================================
+        // KEYBOARD
+        // ==========================================
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                closeSidebar();
+
+                notificationBox.classList.remove("show");
+
+            }
+
+        });
+
+        // ==========================================
+        // EXAMINATION NOTIFICATIONS
+        // ==========================================
+
+        function getDateDifference(examDate) {
+
+            const [year, month, day] = examDate.split("-").map(Number);
+
+            const exam = new Date(year, month - 1, day);
+            const today = new Date();
+
+            exam.setHours(0, 0, 0, 0);
+            today.setHours(0, 0, 0, 0);
+
+            return Math.round(
+                (exam - today) / (1000 * 60 * 60 * 24)
+            );
+
+        }
+
+
+        async function loadExamNotifications(user) {
+
+            try {
+
+                const examsRef = collection(
+                    db,
+                    "users",
+                    user.uid,
+                    "examCalendar"
+                );
+
+                const examSnapshot = await getDocs(examsRef);
+
+
+                const reminders = collection(db,"users",user.uid,"notifications");
+                const existing = await getDocs(reminders);
+                const wanted = new Map();
+                for(const item of examSnapshot.docs){const e=item.data();if(!e.date)continue;const days=getDateDifference(e.date);if(days<0||days>7)continue;const stage=days===0?0:days===1?1:days<=3?3:7;wanted.set(`exam_${item.id}`,{type:"exam_reminder",examId:item.id,title:"Upcoming Examination",examName:e.name,subject:e.subject||"",examDate:e.date,stage});}
+                for(const item of existing.docs){if(item.data().type==="exam_reminder"&&!wanted.has(item.id))await deleteDoc(item.ref);}
+                for(const [id,data] of wanted){const old=existing.docs.find(x=>x.id===id)?.data();if(!old||Object.keys(data).some(k=>old[k]!==data[k]))await setDoc(doc(reminders,id),{...data,dismissed:false,createdAt:new Date()});}
+                await displayExamNotifications(user);
+
+            } catch (error) {
+
+                console.error("Notification loading error:", error);
+
+            }
+
+        }
+
+
+        async function displayExamNotifications(user) {
+
+            const notificationsRef = collection(
+                db,
+                "users",
+                user.uid,
+                "notifications"
+            );
+
+            const snapshot = await getDocs(notificationsRef);
+
+            notificationContent.innerHTML = "";
+
+
+            const activeNotifications = snapshot.docs
+                .map(item => ({
+                    id: item.id,
+                    ...item.data()
+                }))
+                .filter(item => item.dismissed !== true && item.examDate && getDateDifference(item.examDate)>=0);
+
+
+            if (activeNotifications.length === 0) {
+
+                notificationContent.innerHTML = `
+
+                    <div class="notification-empty">
+
+                        <i class="fa-regular fa-bell-slash"
+                        style="color: #b94f7f;"></i>
+
+                        <b>You're all caught up!</b>
+
+                        <p>
+                            New notifications will appear here when available.
+                        </p>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            activeNotifications.sort((a, b) =>
+                a.examDate.localeCompare(b.examDate)
+            );
+
+
+            activeNotifications.forEach(notification => {
+
+                const card = document.createElement("div");
+
+                card.style.cssText = `
+                    padding: 15px;
+                    border-bottom: 1px solid #f2dce6;
+                    display: flex;
+                    gap: 12px;
+                    align-items: flex-start;
+                `;
+
+
+                const icon = document.createElement("i");
+
+                icon.className = "fa-solid fa-calendar-check";
+
+                icon.style.cssText = `
+                    color: #b94f7f;
+                    font-size: 19px;
+                    margin-top: 3px;
+                `;
+
+
+                const details = document.createElement("div");
+
+                details.style.flex = "1";
+
+
+                const title = document.createElement("b");
+
+                title.textContent = notification.title;
+
+
+                const description = document.createElement("p");
+
+                const daysRemaining =
+                    getDateDifference(notification.examDate);
+
+                description.textContent =
+                    `${notification.examName}${notification.subject ? " · " + notification.subject : ""} · ${
+                        daysRemaining === 0
+                            ? "Today"
+                            : daysRemaining === 1
+                                ? "Tomorrow"
+                                : `In ${daysRemaining} days`
+                    }`
+                description.style.cssText = `
+                    font-size: 12px;
+                    color: #927b87;
+                    margin: 6px 0;
+                `;
+
+
+                const date = document.createElement("small");
+
+                const [year, month, day] =
+                    notification.examDate.split("-").map(Number);
+
+                date.textContent = new Date(
+                    year,
+                    month - 1,
+                    day
+                ).toLocaleDateString("en-SG", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                });
+
+                date.style.color = "#b94f7f";
+
+
+                const clearButton = document.createElement("button");
+
+                clearButton.type = "button";
+                clearButton.textContent = "Clear";
+
+                clearButton.style.cssText = `
+                    border: none;
+                    background: transparent;
+                    color: #b94f7f;
+                    cursor: pointer;
+                    font-size: 12px;
+                    font-weight: 700;
+                    padding: 5px 5px;
+                `;
+
+
+                clearButton.addEventListener("click", async () => {
+
+                    try {
+
+                        await updateDoc(
+                            doc(
+                                db,
+                                "users",
+                                user.uid,
+                                "notifications",
+                                notification.id
+                            ),
+                            {
+                                dismissed: true,
+                                dismissedAt: new Date()
+                            }
+                        );
+
+                        await displayExamNotifications(user);
+
+                    } catch (error) {
+
+                        console.error(
+                            "Unable to clear notification:",
+                            error
+                        );
+
+                    }
+
+                });
+
+
+                details.append(
+                    title,
+                    description,
+                    date,
+                    clearButton
+                );
+
+                card.append(icon, details);
+
+                notificationContent.appendChild(card);
+
+            });
+
+        }
+
+
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stages=['WA1','WA2','WA3','WA4','EOY','PRELIM','O_LEVEL','N_LEVEL','SBB_NATIONAL'];
+const label=t=>({PRELIM:'Preliminary',O_LEVEL:'O-Level',N_LEVEL:'N-Level',SBB_NATIONAL:'National Examination'}[t]||t||'Examination');
+const mark=v=>v===null||v===undefined||String(v).trim()===''||!Number.isFinite(Number(v))||Number(v)<0||Number(v)>100?null:Number(v);
+const fmt=v=>v===null||v===undefined?'--':Number(v.toFixed(2))+'%';
+const pp=v=>(v>0?'+':'')+Number(v.toFixed(2))+' pp';
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const grade=(m,l)=>m===null?'--':(l==='G2'?[[75,'1'],[70,'2'],[65,'3'],[60,'4'],[50,'5'],[0,'6']]:[[75,'A1'],[70,'A2'],[65,'B3'],[60,'B4'],[55,'C5'],[50,'C6'],[45,'D7'],[40,'E8'],[0,'F9']]).find(x=>m>=x[0])[1];
+const gradeRank=(g,l)=>(l==='G2'?['1','2','3','4','5','6']:['A1','A2','B3','B4','C5','C6','D7','E8','F9']).indexOf(String(g));
+let profile={}, exams=[], goals=[], chart=null;
+const key=(n,l)=>JSON.stringify([String(n).trim().toLowerCase(),String(l||'')]);
+function options(el,items,preferred){el.replaceChildren(...items.map(([v,t])=>new Option(t,v)));if(items.some(x=>x[0]===preferred))el.value=preferred;}
+function stat(title,value,detail='',icon='chart-line'){return `<div class="stat"><i class="fa-solid fa-${icon}" aria-hidden="true"></i><small>${esc(title)}</small><strong>${esc(value)}</strong><p>${esc(detail)}</p></div>`;}
+function bar(name,value,detail=''){return `<div><div class="bar-label"><span>${esc(name)}</span><span>${esc(fmt(value))} ${esc(detail)}</span></div><div class="track"><div class="fill" style="width:${value??0}%"></div></div></div>`;}
+function selectedExams(){return exams.filter(e=>String(e.year)===$('yearFilter').value&&String(e.level)===$('levelFilter').value).sort((a,b)=>stages.indexOf(a.type)-stages.indexOf(b.type)||String(a.id).localeCompare(String(b.id)));}
+function groups(){const map=new Map();for(const e of selectedExams()){for(const s of Array.isArray(e.subjects)?e.subjects:[]){const name=s.name||s.subject;if(!name)continue;const level=s.level||s.stream||(e.stream==='SBB'?'':e.stream)||'';const k=key(name,level);if(!map.has(k))map.set(k,{k,name,level,rows:[]});const m=mark(s.mark);map.get(k).rows.push({exam:e,mark:m,grade:s.grade||grade(m,level),components:Array.isArray(s.components)?s.components:[]});}}return [...map.values()].map(g=>{const nums=g.rows.filter(r=>r.mark!==null);return {...g,nums,avg:mean(nums.map(r=>r.mark)),change:nums.length>1?nums.at(-1).mark-nums[0].mark:null};});}
+const displayName=g=>g?g.name+(g.level?' · '+g.level:''):'--';
+function goalFor(g){return goals.find(t=>key(t.subject,t.level)===g.k&&String(t.targetExamYear)===$('yearFilter').value);}
+function gap(g){const t=goalFor(g),r=g.rows.at(-1);if(!t||!r)return null;const a=gradeRank(r.grade,g.level),b=gradeRank(t.target,g.level);return a<0||b<0?null:a-b;}
+function annual(g){const structure=profile.examStructure;if(!structure?.weightings)return null;const types=['WA1','WA2','WA3',...(structure.hasWA4?['WA4']:[]),'EOY'];const weights=types.map(t=>Number(structure.weightings[t]));if(weights.some(w=>!Number.isFinite(w)||w<0)||Math.abs(weights.reduce((a,b)=>a+b,0)-100)>0.01)return null;const rows=types.map(t=>g.rows.filter(r=>r.exam.type===t));if(rows.some(r=>r.length!==1||r[0].mark===null))return null;return Math.round(rows.reduce((a,r,i)=>a+r[0].mark*weights[i]/100,0)*100)/100;}
+function refreshLevels(){const levels=[...new Set(exams.filter(e=>String(e.year)===$('yearFilter').value).map(e=>String(e.level)))];options($('levelFilter'),levels.map(l=>[l,'Secondary '+l]),$('levelFilter').value);refresh();}
+function refresh(){const gs=groups(), valid=gs.filter(g=>g.avg!==null).sort((a,b)=>b.avg-a.avg), improved=gs.filter(g=>g.change!==null&&g.change>0).sort((a,b)=>b.change-a.change), attention=gs.filter(g=>gap(g)>0).sort((a,b)=>gap(b)-gap(a));const best=valid[0],worst=valid.at(-1),up=improved[0],needs=attention[0];$('overview').innerHTML=stat('Strongest subject',displayName(best),best?fmt(best.avg)+' average':'No numerical marks','trophy')+stat('Weakest subject',displayName(worst),worst?fmt(worst.avg)+' average':'No numerical marks','book-open')+stat('Most improved',displayName(up),up?pp(up.change):'No positive change recorded','arrow-trend-up')+stat('Requires attention',displayName(needs),needs?gap(needs)+' grade step(s) below saved target':'No comparable unmet target','bullseye');$('subjectBars').innerHTML=valid.length?valid.map(g=>bar(displayName(g),g.avg,`(${g.nums.length} exam${g.nums.length===1?'':'s'})`)).join(''):'<div class="notice">No numerical marks available. Grade-only records are not converted into estimated percentages.</div>';options($('subjectFilter'),gs.map(g=>[g.k,displayName(g)]),$('subjectFilter').value);renderSubject();}
+function renderSubject(){const g=groups().find(x=>x.k===$('subjectFilter').value);if(chart){chart.destroy();chart=null;}if(!g){$('subjectStats').innerHTML='<p>No subject records available.</p>';$('chartWrap').hidden=true;$('examTable').innerHTML='';$('components').textContent='No component records available.';$('insights').textContent='Add examination results to unlock insights.';return;}const r=g.rows.at(-1),t=goalFor(g),a=annual(g),nums=g.nums.map(x=>x.mark);$('subjectStats').innerHTML=stat('Latest mark',fmt(r.mark),label(r.exam.type))+stat('Latest grade',r.grade,label(r.exam.type))+stat('Saved target',t?.target||'--',t?label(t.targetExamType)+' '+t.targetExamYear:'No saved target','bullseye')+stat('Average mark',fmt(g.avg),nums.length+' numerical results')+stat('Highest mark',fmt(nums.length?Math.max(...nums):null))+stat('Lowest mark',fmt(nums.length?Math.min(...nums):null))+stat('First to latest change',g.change===null?'--':pp(g.change),'Numerical results only')+stat('Weighted annual mark',fmt(a),a===null?'Requires complete weighted results':grade(a,g.level)+' · current profile weights');$('chartWrap').hidden=!nums.length||!window.Chart;$('chartNote').hidden=nums.length>0&&!!window.Chart;$('chartNote').textContent=nums.length?'Chart unavailable; see the results table below.':'No numerical marks available for the chart.';if(nums.length&&window.Chart){chart=new Chart($('trendChart'),{type:'line',data:{labels:g.rows.map(x=>label(x.exam.type)),datasets:[{label:'Mark (%)',data:g.rows.map(x=>x.mark),borderColor:'#b73572',backgroundColor:'#d65d9122',fill:true,tension:.22,pointRadius:5,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%'}}},plugins:{legend:{display:false}}}});} $('examTable').innerHTML='<table><thead><tr><th>Examination</th><th>Mark</th><th>Grade</th></tr></thead><tbody>'+g.rows.map(x=>`<tr><td>${esc(label(x.exam.type))}</td><td>${esc(fmt(x.mark))}</td><td>${esc(x.grade)}</td></tr>`).join('')+'</tbody></table>';renderComponents(g);renderInsights(g);}
+function renderComponents(g){
+ const rows=g.rows.filter(r=>r.components.length);
+ if(!rows.length){$('components').innerHTML='<div class="notice">No individual component marks recorded for this subject.</div>';return;}
+ $('components').innerHTML=`<p class="component-subject">${esc(g.name)}</p><div class="component-grid">${rows.map(r=>{
+ const parts=r.components.map(c=>({name:c.name||c.subject||'Component',mark:mark(c.mark),grade:c.grade||grade(mark(c.mark),g.level)}));
+ const valid=parts.filter(c=>c.mark!==null).sort((a,b)=>a.mark-b.mark);
+ const insight=valid.length===2?(valid[0].mark===valid[1].mark?'Both components have equal marks.':valid[0].name+' is lower by '+pp(valid[1].mark-valid[0].mark).replace('+','')+'.'):'';
+ return `<article class="component-card"><div class="component-heading"><span class="component-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span><div><h3>${esc(label(r.exam.type))}</h3><small>${esc(r.exam.year)} · Secondary ${esc(r.exam.level)}</small></div></div><div class="bars">${parts.map(c=>bar(c.name,c.mark,c.grade)).join('')}</div><div class="component-total"><span>Combined result</span><strong>${esc(fmt(r.mark))} · ${esc(r.grade)}</strong></div>${insight?`<p class="component-insight"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> ${esc(insight)}</p>`:''}</article>`;
+ }).join('')}</div>`;
+}
+function renderInsights(g){const messages=[];const nums=g.nums.map(r=>r.mark);if(g.change!==null){messages.push(['Performance change',`Your latest numerical mark is ${Math.abs(g.change).toFixed(2)} percentage points ${g.change>0?'higher':g.change<0?'lower':'different'} than your first recorded mark in this selection.`]);const sd=Math.sqrt(mean(nums.map(m=>(m-g.avg)**2)));messages.push(['Consistency',`Standard deviation: ${sd.toFixed(2)} percentage points across ${nums.length} results. Lower variation indicates more consistent marks.`]);}else messages.push(['Performance change','At least two numerical results are needed to assess change and consistency.']);const t=goalFor(g),d=gap(g);if(t&&d!==null)messages.push(['Target comparison',d>0?`Your latest grade is ${d} grade step(s) below the saved ${t.target} target. This is a comparison with the current target, not historical goal achievement.`:`Your latest grade meets or exceeds the saved ${t.target} target. This is not a historical goal achievement assessment.`]);else messages.push(['Target comparison','No comparable saved target for this subject and year.']);const a=annual(g);messages.push(['Annual performance',a===null?'A weighted annual result requires all configured examinations with numerical marks and valid weights.':`Your weighted annual mark is ${fmt(a)}, using your current profile examination weights.`]);$('insights').innerHTML=messages.map(([h,b])=>`<div class="insight"><i class="fa-solid fa-chart-line"></i><div><strong>${esc(h)}</strong><p>${esc(b)}</p></div></div>`).join('');}
+$('yearFilter').addEventListener('change',refreshLevels);$('levelFilter').addEventListener('change',refresh);$('subjectFilter').addEventListener('change',renderSubject);
+onAuthStateChanged(auth,async user=>{if(!user){location.href='login.html';return;}try{const ref=doc(db,'users',user.uid);const [snap,records]=await Promise.all([getDoc(ref),getDocs(collection(ref,'examinations'))]);if(auth.currentUser?.uid!==user.uid)return;profile=snap.data()||{};username.textContent=(profile.fullName||user.displayName||'Student').trim().split(/\s+/)[0];exams=records.docs.map(d=>({...d.data(),id:d.id}));try{const gs=await getDoc(doc(ref,'academicGoals','current'));goals=Array.isArray(gs.data()?.goals)?gs.data().goals:[];}catch(e){console.warn('Goals unavailable',e);goals=[];}if(auth.currentUser?.uid!==user.uid)return;const years=[...new Set(exams.map(e=>String(e.year)).filter(y=>/^\d{4}$/.test(y)))].sort((a,b)=>Number(b)-Number(a));if(!years.length){$('status').innerHTML='No examination records yet. <a href="examresults.html">Add examination results</a> to begin.';}else{options($('yearFilter'),years.map(y=>[y,y]),years[0]);$('analysisContent').hidden=false;$('status').hidden=true;refreshLevels();}await loadExamNotifications(user);}catch(e){console.error(e);$('status').hidden=false;$('status').textContent='Unable to load academic records. Please refresh and try again.';}});
+</script></body></html>

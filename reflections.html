@@ -1,0 +1,2224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reflections | My Portfolio</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        :root {
+            --pink: #e8a1bc;
+            --pink-dark: #c96e94;
+            --pink-deep: #a84e75;
+            --pink-light: #fff0f5;
+            --pink-pale: #fff8fa;
+            --text: #493641;
+            --muted: #8c737f;
+            --white: #ffffff;
+            --border: #f0d6e0;
+            --serif: 'Playfair Display', serif;
+            --sans: 'DM Sans', sans-serif;
+            --hand: 'Caveat', cursive;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: var(--sans);
+            color: var(--text);
+            background: var(--pink-pale);
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: #e8a1bc;
+            color: white;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* SCROLL PROGRESS */
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--pink-dark);
+            z-index: 2000;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: rgba(255, 248, 250, 0.92);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(201, 110, 148, 0.12);
+        }
+
+        .nav-container {
+            max-width: 1250px;
+            height: 82px;
+            margin: auto;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 25px;
+            font-weight: 600;
+            color: var(--pink-deep);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .navbar a {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        .navbar a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+            width: 0;
+            height: 1.5px;
+            background: var(--pink-dark);
+            transition: 0.3s ease;
+        }
+
+        .navbar a:hover,
+        .navbar a.active {
+            color: var(--pink-deep);
+        }
+
+        .navbar a:hover::after,
+        .navbar a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--pink-deep);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* GENERAL */
+
+        .container {
+            width: 86%;
+            max-width: 1120px;
+            margin: auto;
+        }
+
+        .eyebrow {
+            color: var(--pink-dark);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 500;
+            line-height: 1.2;
+            color: #55384a;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            max-width: 650px;
+            margin-top: 15px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 550px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(circle at 85% 20%, rgba(232,161,188,0.25), transparent 30%),
+                linear-gradient(120deg, #fff8fa 0%, #fce9f0 55%, #f8dce7 100%);
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(201,110,148,0.2);
+            border-radius: 50%;
+            right: -100px;
+            top: 50px;
+        }
+
+        .hero::before {
+            width: 430px;
+            height: 430px;
+        }
+
+        .hero::after {
+            width: 320px;
+            height: 320px;
+            right: -45px;
+            top: 105px;
+        }
+
+        .hero-content {
+            width: 86%;
+            max-width: 1120px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 50px;
+            padding: 90px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(58px, 7vw, 85px);
+            font-weight: 500;
+            line-height: 1.05;
+            color: #55384a;
+        }
+
+        .hero h1 span {
+            color: var(--pink-dark);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 470px;
+            margin-top: 24px;
+        }
+
+        .hero-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 30px;
+            padding: 14px 23px;
+            background: var(--pink-dark);
+            color: white;
+            border: 1px solid var(--pink-dark);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: 0.3s ease;
+        }
+
+        .hero-button:hover {
+            background: var(--pink-deep);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(168,78,117,0.2);
+        }
+
+        /* JOURNAL COVER */
+
+        .journal-cover {
+            width: 290px;
+            min-height: 365px;
+            justify-self: center;
+            position: relative;
+            transform: rotate(4deg);
+            background: #fffdfd;
+            padding: 17px;
+            box-shadow: 0 20px 55px rgba(124,70,94,0.15);
+        }
+
+        .journal-cover-inner {
+            min-height: 330px;
+            background: linear-gradient(145deg, #f8dce7, #e9b3c8);
+            padding: 35px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            position: relative;
+        }
+
+        .journal-cover-inner::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .journal-cover-inner i {
+            font-size: 43px;
+            color: #fff9fb;
+            margin-bottom: 25px;
+        }
+
+        .journal-cover-inner h2 {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 500;
+            color: #74455c;
+            line-height: 1.3;
+        }
+
+        .journal-cover-inner p {
+            font-family: var(--hand);
+            font-size: 22px;
+            color: #96536f;
+            margin-top: 15px;
+        }
+
+        .journal-date {
+            position: absolute;
+            bottom: 30px;
+            font-size: 8px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #96536f;
+        }
+
+        .tape {
+            position: absolute;
+            top: -12px;
+            left: 38%;
+            width: 75px;
+            height: 25px;
+            background: rgba(255,255,255,0.7);
+            transform: rotate(-5deg);
+            z-index: 3;
+        }
+
+        .floating-note {
+            position: absolute;
+            right: -45px;
+            bottom: 45px;
+            background: white;
+            padding: 13px 18px;
+            font-family: var(--hand);
+            font-size: 21px;
+            color: var(--pink-deep);
+            transform: rotate(-8deg);
+            box-shadow: 0 7px 20px rgba(124,70,94,0.1);
+            z-index: 4;
+        }
+
+        /* INTRODUCTION */
+
+        .intro-section {
+            padding: 100px 0;
+            background: #fffdfd;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .intro-decoration {
+            font-family: var(--serif);
+            font-size: 110px;
+            font-style: italic;
+            line-height: 1;
+            color: #f1d0dc;
+        }
+
+        .intro-text p {
+            color: #806d77;
+            font-size: 13px;
+            line-height: 2;
+            margin-bottom: 17px;
+        }
+
+        .intro-text strong {
+            color: var(--pink-deep);
+        }
+
+        .handwritten {
+            font-family: var(--hand);
+            font-size: 26px;
+            color: var(--pink-deep);
+            margin-top: 20px;
+        }
+
+        /* JOURNAL INDEX */
+
+        .index-section {
+            padding: 95px 0;
+            background: #fceef3;
+        }
+
+        .index-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 45px;
+        }
+
+        .index-card {
+            background: white;
+            padding: 28px;
+            border: 1px solid var(--border);
+            position: relative;
+            transition: 0.35s ease;
+        }
+
+        .index-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(168,78,117,0.1);
+        }
+
+        .index-number {
+            font-family: var(--serif);
+            font-size: 38px;
+            color: #edc4d4;
+            font-style: italic;
+        }
+
+        .index-card h3 {
+            font-family: var(--serif);
+            font-size: 21px;
+            font-weight: 500;
+            color: #624456;
+            margin: 12px 0;
+        }
+
+        .index-card p {
+            font-size: 11px;
+            line-height: 1.9;
+            color: var(--muted);
+        }
+
+        .index-card a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--pink-deep);
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* REFLECTION ENTRIES */
+
+        .reflection-section {
+            padding: 105px 0;
+            background: #fffdfd;
+        }
+
+        .reflection-section.alt {
+            background: #fff7fa;
+        }
+
+        .reflection-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 25px;
+            margin-bottom: 45px;
+        }
+
+        .reflection-number {
+            font-family: var(--serif);
+            font-size: 65px;
+            color: #f1d0dc;
+            font-style: italic;
+            line-height: 1;
+        }
+
+        .reflection-layout {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 65px;
+            align-items: start;
+        }
+
+        .reflection-layout.reverse {
+            grid-template-columns: 1.2fr 0.8fr;
+        }
+
+        .reflection-layout.reverse .reflection-visual {
+            order: 2;
+        }
+
+        .reflection-layout.reverse .reflection-copy {
+            order: 1;
+        }
+
+        /* NOTEBOOK VISUAL */
+
+        .reflection-visual {
+            min-height: 350px;
+            position: relative;
+            padding: 20px;
+            background: linear-gradient(145deg, #f9e1ea, #f2c5d6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .paper-note {
+            background: #fffdfd;
+            width: 100%;
+            max-width: 320px;
+            min-height: 270px;
+            padding: 35px 30px;
+            box-shadow: 0 12px 30px rgba(124,70,94,0.12);
+            transform: rotate(-3deg);
+            position: relative;
+        }
+
+        .paper-note::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 25px;
+            right: 25px;
+            height: 1px;
+            background: #f1d6e0;
+        }
+
+        .paper-note i {
+            color: var(--pink-dark);
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .paper-note h3 {
+            font-family: var(--serif);
+            font-size: 26px;
+            font-weight: 500;
+            color: #624456;
+            line-height: 1.3;
+        }
+
+        .paper-note p {
+            font-family: var(--hand);
+            font-size: 22px;
+            color: var(--pink-dark);
+            margin-top: 18px;
+        }
+
+        .paper-sticker {
+            position: absolute;
+            right: 15px;
+            bottom: 15px;
+            color: rgba(201,110,148,0.3);
+            font-size: 30px;
+        }
+
+        .reflection-copy {
+            background: white;
+            padding: 38px;
+            border: 1px solid var(--border);
+        }
+
+        .reflection-copy .eyebrow {
+            margin-bottom: 12px;
+        }
+
+        .reflection-copy h3 {
+            font-family: var(--serif);
+            font-size: clamp(26px, 3vw, 35px);
+            font-weight: 500;
+            line-height: 1.3;
+            color: #624456;
+            margin-bottom: 20px;
+        }
+
+        .reflection-copy p {
+            color: #806d77;
+            font-size: 12px;
+            line-height: 2;
+            margin-bottom: 16px;
+        }
+
+        .reflection-copy strong {
+            color: var(--pink-deep);
+        }
+
+        .reflection-quote {
+            margin-top: 25px;
+            padding: 18px 20px;
+            border-left: 3px solid var(--pink-dark);
+            background: #fff4f8;
+            color: #8c5b72;
+            font-family: var(--serif);
+            font-size: 17px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* SMALL CALLOUT */
+
+        .lesson-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .lesson-list li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            color: #806d77;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 13px;
+        }
+
+        .lesson-list i {
+            color: var(--pink-dark);
+            margin-top: 4px;
+            font-size: 11px;
+        }
+
+        /* PERSONAL VALUES */
+
+        .values-section {
+            padding: 100px 0;
+            background: #fceef3;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 45px;
+        }
+
+        .value-card {
+            background: white;
+            text-align: center;
+            padding: 30px 18px;
+            border: 1px solid var(--border);
+            transition: 0.35s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(168,78,117,0.1);
+        }
+
+        .value-card i {
+            font-size: 25px;
+            color: var(--pink-dark);
+            margin-bottom: 18px;
+        }
+
+        .value-card h3 {
+            font-family: var(--serif);
+            font-size: 19px;
+            font-weight: 500;
+            color: #624456;
+            margin-bottom: 10px;
+        }
+
+        .value-card p {
+            font-size: 10px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        /* FUTURE SECTION */
+
+        .future-section {
+            padding: 110px 0;
+            background: #fffdfd;
+        }
+
+        .future-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .future-text p {
+            color: #806d77;
+            font-size: 13px;
+            line-height: 2;
+            margin-top: 17px;
+        }
+
+        .future-text strong {
+            color: var(--pink-deep);
+        }
+
+        .future-card {
+            background: linear-gradient(145deg, #f9e4ed, #f2cad9);
+            padding: 40px;
+            position: relative;
+            min-height: 360px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .future-card::before {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border: 1px solid rgba(168,78,117,0.2);
+            border-radius: 50%;
+            right: -70px;
+            top: -70px;
+        }
+
+        .future-card i {
+            color: #a85c7d;
+            font-size: 35px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .future-card h3 {
+            font-family: var(--serif);
+            font-size: 34px;
+            font-weight: 500;
+            color: #624456;
+            line-height: 1.3;
+            position: relative;
+        }
+
+        .future-card p {
+            color: #8c5b72;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-top: 18px;
+            max-width: 330px;
+            position: relative;
+        }
+
+        .future-tag {
+            display: inline-block;
+            width: fit-content;
+            margin-top: 25px;
+            background: rgba(255,255,255,0.65);
+            color: var(--pink-deep);
+            padding: 9px 14px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        /* PARALLAX QUOTE */
+
+        .quote-band {
+            padding: 110px 8%;
+            background:
+                linear-gradient(rgba(116,61,86,0.82), rgba(116,61,86,0.82)),
+                linear-gradient(120deg, #d58ba9, #a84e75);
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+            text-align: center;
+            color: white;
+        }
+
+        .quote-band i {
+            font-size: 35px;
+            color: #f4c8d9;
+            margin-bottom: 25px;
+        }
+
+        .quote-band h2 {
+            font-family: var(--serif);
+            font-size: clamp(30px, 4.5vw, 48px);
+            font-weight: 400;
+            line-height: 1.4;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .quote-band p {
+            color: #f5c8d9;
+            font-family: var(--hand);
+            font-size: 25px;
+            margin-top: 25px;
+        }
+
+        /* CLOSING */
+
+        .closing-section {
+            padding: 110px 8%;
+            text-align: center;
+            background: #f9e5ed;
+        }
+
+        .closing-section h2 {
+            font-family: var(--serif);
+            font-size: clamp(36px, 5vw, 55px);
+            font-weight: 500;
+            color: #624456;
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.35;
+        }
+
+        .closing-section h2 span {
+            color: var(--pink-deep);
+            font-style: italic;
+        }
+
+        .closing-section p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            max-width: 600px;
+            margin: 22px auto 0;
+        }
+
+        .closing-heart {
+            color: var(--pink-dark);
+            font-size: 22px;
+            margin-top: 30px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #55384a;
+            color: #fff0f5;
+            padding: 35px 7%;
+        }
+
+        .footer-content {
+            max-width: 1120px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-family: var(--serif);
+            font-size: 23px;
+        }
+
+        .footer-content p {
+            font-size: 10px;
+            color: #d8b8c7;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 18px;
+        }
+
+        .footer-socials a {
+            color: #f5c8da;
+            transition: 0.3s;
+        }
+
+        .footer-socials a:hover {
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* SCROLL ANIMATIONS */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+
+            .navbar {
+                gap: 17px;
+            }
+
+            .navbar a {
+                font-size: 10px;
+            }
+
+            .index-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .reflection-layout,
+            .reflection-layout.reverse {
+                gap: 35px;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .nav-container {
+                height: 70px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .navbar {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(255,248,250,0.98);
+                padding: 25px 7%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 22px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .navbar.open {
+                display: flex;
+            }
+
+            .navbar a {
+                font-size: 12px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 75px 0;
+            }
+
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .journal-cover {
+                width: 245px;
+                min-height: 320px;
+                margin-top: 20px;
+            }
+
+            .journal-cover-inner {
+                min-height: 285px;
+            }
+
+            .floating-note {
+                right: -25px;
+            }
+
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .intro-decoration {
+                font-size: 75px;
+            }
+
+            .index-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reflection-heading {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .reflection-layout,
+            .reflection-layout.reverse {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .reflection-layout.reverse .reflection-visual,
+            .reflection-layout.reverse .reflection-copy {
+                order: initial;
+            }
+
+            .reflection-visual {
+                min-height: 310px;
+            }
+
+            .reflection-copy {
+                padding: 28px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .future-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .future-card {
+                min-height: 300px;
+            }
+
+            .quote-band {
+                background-attachment: scroll;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+
+        @media (max-width: 400px) {
+
+            .hero h1 {
+                font-size: 49px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reflection-copy {
+                padding: 23px;
+            }
+
+            .paper-note {
+                padding: 30px 22px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="scroll-progress"></div>
+
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">My Portfolio.</a>
+
+            <nav class="navbar" id="navbar">
+
+                <a href="index.html">Home</a>
+                <a href="aboutme.html">About Me</a>
+                <a href="academic.html">Academic Achievements</a>
+                <a href="projects.html">Projects</a>
+                <a href="certificates.html">Certificates</a>
+                <a href="experiences.html">Experiences</a>
+                <a href="reflections.html" class="active">Reflections</a>
+
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="reveal">
+
+                <p class="eyebrow">My thoughts · My lessons · My growth</p>
+
+                <h1>
+                    Personal <span>reflections.</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    A little space to look back on my journey,
+                    recognise how far I have come and reflect
+                    on the lessons that continue to shape who I am.
+                </p>
+
+                <a href="#introduction" class="hero-button">
+
+                    EXPLORE MY REFLECTIONS
+
+                    <i class="fa-solid fa-arrow-down"></i>
+
+                </a>
+
+            </div>
+
+
+            <div class="journal-cover reveal">
+
+                <div class="tape"></div>
+
+                <div class="journal-cover-inner">
+
+                    <i class="fa-solid fa-feather-pointed"></i>
+
+                    <h2>
+                        Notes on<br>
+                        Growing.
+                    </h2>
+
+                    <p>A journey of becoming.</p>
+
+                    <div class="journal-date">
+                        MY PERSONAL JOURNAL
+                    </div>
+
+                </div>
+
+                <div class="floating-note">
+                    little by little ♡
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro-section" id="introduction">
+
+        <div class="container intro-grid">
+
+            <div class="reveal">
+
+                <p class="eyebrow">01 — Before I begin</p>
+
+                <div class="intro-decoration">Dear me,</div>
+
+                <h2 class="section-title">
+                    A moment to look back.
+                </h2>
+
+            </div>
+
+
+            <div class="intro-text reveal">
+
+                <p>
+                    Throughout my journey as a student, I have
+                    experienced different opportunities, challenges
+                    and moments of growth. Some have strengthened
+                    my confidence, while others have taught me
+                    lessons that I would not have learnt from
+                    textbooks alone.
+                </p>
+
+                <p>
+                    I have always placed importance on doing well
+                    academically and developing my abilities.
+                    However, I have gradually come to recognise
+                    that <strong>growth is about more than just
+                    achievements and results.</strong>
+                </p>
+
+                <p>
+                    It is also about the effort I put into learning,
+                    the responsibilities I take on, the people I
+                    help and the willingness to improve when
+                    something does not go as planned.
+                </p>
+
+                <p>
+                    These reflections are a way for me to appreciate
+                    what I have learnt so far and remind myself
+                    of the person I hope to become.
+                </p>
+
+                <div class="handwritten">
+                    Every little lesson matters. ♡
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- JOURNAL INDEX -->
+
+    <section class="index-section">
+
+        <div class="container">
+
+            <div class="reveal">
+
+                <p class="eyebrow">02 — Inside my journal</p>
+
+                <h2 class="section-title">
+                    Chapters of my growth.
+                </h2>
+
+                <p class="section-description">
+                    Different parts of my journey have taught me
+                    different lessons. Here are some of the things
+                    I have come to appreciate along the way.
+                </p>
+
+            </div>
+
+
+            <div class="index-grid">
+
+                <div class="index-card reveal">
+
+                    <div class="index-number">01.</div>
+
+                    <h3>My Learning Journey</h3>
+
+                    <p>
+                        Understanding my relationship with academic
+                        success, learning and personal expectations.
+                    </p>
+
+                    <a href="#learning">
+                        READ REFLECTION
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="index-card reveal">
+
+                    <div class="index-number">02.</div>
+
+                    <h3>Beyond the Classroom</h3>
+
+                    <p>
+                        Discovering the lessons that school activities
+                        and community involvement have taught me.
+                    </p>
+
+                    <a href="#experiences">
+                        READ REFLECTION
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="index-card reveal">
+
+                    <div class="index-number">03.</div>
+
+                    <h3>Learning Independently</h3>
+
+                    <p>
+                        Exploring my interest in programming,
+                        technology and creating something of my own.
+                    </p>
+
+                    <a href="#independent">
+                        READ REFLECTION
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="index-card reveal">
+
+                    <div class="index-number">04.</div>
+
+                    <h3>Challenges & Growth</h3>
+
+                    <p>
+                        Reflecting on resilience, mistakes and
+                        the importance of continuing to improve.
+                    </p>
+
+                    <a href="#growth">
+                        READ REFLECTION
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="index-card reveal">
+
+                    <div class="index-number">05.</div>
+
+                    <h3>What Matters to Me</h3>
+
+                    <p>
+                        Recognising the qualities and values
+                        I want to carry with me.
+                    </p>
+
+                    <a href="#values">
+                        READ REFLECTION
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="index-card reveal">
+
+                    <div class="index-number">06.</div>
+
+                    <h3>Looking Ahead</h3>
+
+                    <p>
+                        Thinking about my aspirations, interests
+                        and the future I hope to work towards.
+                    </p>
+
+                    <a href="#future">
+                        READ REFLECTION
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REFLECTION 1: ACADEMICS -->
+
+    <section class="reflection-section" id="learning">
+
+        <div class="container">
+
+            <div class="reflection-heading reveal">
+
+                <div>
+
+                    <p class="eyebrow">03 — Reflection one</p>
+
+                    <h2 class="section-title">
+                        My learning journey.
+                    </h2>
+
+                    <p class="section-description">
+                        Learning to recognise the value of effort,
+                        improvement and academic achievement.
+                    </p>
+
+                </div>
+
+                <div class="reflection-number">01.</div>
+
+            </div>
+
+
+            <div class="reflection-layout">
+
+                <div class="reflection-visual reveal">
+
+                    <div class="paper-note">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                        <h3>
+                            The journey matters as much as the result.
+                        </h3>
+
+                        <p>Keep learning, keep growing.</p>
+
+                        <i class="fa-solid fa-star paper-sticker"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="reflection-copy reveal">
+
+                    <p class="eyebrow">Academic growth</p>
+
+                    <h3>
+                        More than just getting good grades.
+                    </h3>
+
+                    <p>
+                        Academic success has always been something
+                        I value. I take pride in doing well because
+                        it gives me a sense of accomplishment and
+                        reminds me that my effort can lead to
+                        meaningful results.
+                    </p>
+
+                    <p>
+                        Over time, I have realised that my academic
+                        journey also comes with expectations.
+                        Sometimes, I can place pressure on myself
+                        because I want to maintain the standard
+                        I have set. When I find a topic difficult
+                        or do not achieve the result I hoped for,
+                        it can be challenging to accept.
+                    </p>
+
+                    <p>
+                        However, I am learning that one result
+                        does not define my ability. Instead of
+                        focusing only on whether I have achieved
+                        the outcome I wanted, I want to pay more
+                        attention to how I approach challenges,
+                        learn from mistakes and improve.
+                    </p>
+
+                    <p>
+                        Moving forward, I hope to become a more
+                        consistent learner who values understanding
+                        and progress, rather than relying solely
+                        on the satisfaction of achieving good grades.
+                    </p>
+
+                    <div class="reflection-quote">
+                        "My results can reflect my progress,
+                        but they do not determine my potential."
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REFLECTION 2: EXPERIENCES -->
+
+    <section class="reflection-section alt" id="experiences">
+
+        <div class="container">
+
+            <div class="reflection-heading reveal">
+
+                <div>
+
+                    <p class="eyebrow">04 — Reflection two</p>
+
+                    <h2 class="section-title">
+                        Lessons beyond the classroom.
+                    </h2>
+
+                    <p class="section-description">
+                        Recognising that some of the most valuable
+                        lessons come from experiences outside
+                        academic learning.
+                    </p>
+
+                </div>
+
+                <div class="reflection-number">02.</div>
+
+            </div>
+
+
+            <div class="reflection-layout reverse">
+
+                <div class="reflection-visual reveal">
+
+                    <div class="paper-note">
+
+                        <i class="fa-solid fa-hands-holding-circle"></i>
+
+                        <h3>
+                            Learning through the people around me.
+                        </h3>
+
+                        <p>Every experience teaches something.</p>
+
+                        <i class="fa-solid fa-heart paper-sticker"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="reflection-copy reveal">
+
+                    <p class="eyebrow">Experiences & responsibility</p>
+
+                    <h3>
+                        Growth happens in different ways.
+                    </h3>
+
+                    <p>
+                        My experiences outside the classroom have
+                        shown me that learning does not always
+                        happen through lessons or examinations.
+                        Being involved in school activities and
+                        community programmes has allowed me to
+                        develop qualities that cannot be measured
+                        by academic results alone.
+                    </p>
+
+                    <p>
+                        As a committee member of the Speech and
+                        Debate CCA, I have learnt that leadership
+                        involves being responsible and dependable.
+                        Even simple duties, such as taking attendance
+                        and overseeing members when teachers are
+                        unavailable, require accountability.
+                    </p>
+
+                    <p>
+                        Through kidsREAD, I had the opportunity
+                        to read with younger children. This helped
+                        me appreciate the importance of patience
+                        and empathy, as supporting someone else's
+                        learning requires understanding and care.
+                    </p>
+
+                    <p>
+                        SPARKLE introduced me to another side of
+                        learning. Working with others to experiment
+                        with AI attributes showed me how teamwork,
+                        creativity and problem-solving can come
+                        together when approaching a challenge.
+                    </p>
+
+                    <p>
+                        These experiences have taught me that
+                        contributing to others and being willing
+                        to participate are just as important
+                        as developing my academic abilities.
+                    </p>
+
+                    <div class="reflection-quote">
+                        "There is something valuable to learn
+                        from every opportunity."
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REFLECTION 3: INDEPENDENT LEARNING -->
+
+    <section class="reflection-section" id="independent">
+
+        <div class="container">
+
+            <div class="reflection-heading reveal">
+
+                <div>
+
+                    <p class="eyebrow">05 — Reflection three</p>
+
+                    <h2 class="section-title">
+                        Learning beyond the syllabus.
+                    </h2>
+
+                    <p class="section-description">
+                        Exploring personal interests and discovering
+                        the value of independent learning.
+                    </p>
+
+                </div>
+
+                <div class="reflection-number">03.</div>
+
+            </div>
+
+
+            <div class="reflection-layout">
+
+                <div class="reflection-visual reveal">
+
+                    <div class="paper-note">
+
+                        <i class="fa-solid fa-laptop-code"></i>
+
+                        <h3>
+                            Curiosity can lead to something bigger.
+                        </h3>
+
+                        <p>Explore. Experiment. Create.</p>
+
+                        <i class="fa-solid fa-code paper-sticker"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="reflection-copy reveal">
+
+                    <p class="eyebrow">Programming & self-learning</p>
+
+                    <h3>
+                        Turning curiosity into skills.
+                    </h3>
+
+                    <p>
+                        My interest in technology began at a young
+                        age. Through Codecademy, I had the opportunity
+                        to explore programming languages and web
+                        development independently.
+                    </p>
+
+                    <p>
+                        I completed courses in HTML, CSS, Bootstrap,
+                        JavaScript, jQuery, SQL and PHP, gradually
+                        becoming more familiar with how websites
+                        and digital systems are created. Later,
+                        I also explored Python and introductory
+                        concepts in generative AI.
+                    </p>
+
+                    <p>
+                        These experiences taught me that learning
+                        does not have to be limited to what is
+                        taught in school. With curiosity and
+                        initiative, I can explore subjects that
+                        interest me and develop skills at my own pace.
+                    </p>
+
+                    <p>
+                        Independent learning has also taught me
+                        that understanding something new takes
+                        time. It involves being willing to experiment,
+                        revisit concepts and work through problems.
+                    </p>
+
+                    <p>
+                        I hope to continue developing this habit
+                        of learning independently, especially
+                        as technology continues to evolve.
+                    </p>
+
+                    <div class="reflection-quote">
+                        "The more I explore, the more I realise
+                        how much there is still to learn."
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REFLECTION 4: CHALLENGES AND GROWTH -->
+
+    <section class="reflection-section alt" id="growth">
+
+        <div class="container">
+
+            <div class="reflection-heading reveal">
+
+                <div>
+
+                    <p class="eyebrow">06 — Reflection four</p>
+
+                    <h2 class="section-title">
+                        Challenges are part of growth.
+                    </h2>
+
+                    <p class="section-description">
+                        Understanding that progress is not always
+                        straightforward, and learning to keep going.
+                    </p>
+
+                </div>
+
+                <div class="reflection-number">04.</div>
+
+            </div>
+
+
+            <div class="reflection-layout reverse">
+
+                <div class="reflection-visual reveal">
+
+                    <div class="paper-note">
+
+                        <i class="fa-solid fa-seedling"></i>
+
+                        <h3>
+                            Progress takes patience.
+                        </h3>
+
+                        <p>One step at a time.</p>
+
+                        <i class="fa-solid fa-sparkles paper-sticker"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="reflection-copy reveal">
+
+                    <p class="eyebrow">Resilience & improvement</p>
+
+                    <h3>
+                        Becoming comfortable with improvement.
+                    </h3>
+
+                    <p>
+                        One lesson I continue to learn is that
+                        personal growth does not happen in a
+                        perfectly straight line. There are times
+                        when I feel confident in my abilities,
+                        and other times when I encounter difficulties
+                        that make me question whether I am making
+                        enough progress.
+                    </p>
+
+                    <p>
+                        When I work on programming projects,
+                        for example, things do not always work
+                        as expected on the first attempt. I have
+                        to identify what went wrong, understand
+                        the problem and try different approaches.
+                    </p>
+
+                    <p>
+                        Experiences like these remind me that
+                        making mistakes is a normal part of
+                        learning. Rather than seeing difficulties
+                        as a reason to give up, I want to become
+                        more willing to approach them with patience
+                        and an open mind.
+                    </p>
+
+                    <p>
+                        I am also learning to recognise that
+                        improvement takes consistency. I do not
+                        have to master everything immediately.
+                        What matters is being willing to reflect,
+                        make adjustments and keep trying.
+                    </p>
+
+                    <ul class="lesson-list">
+
+                        <li>
+                            <i class="fa-solid fa-heart"></i>
+                            <span>Be patient with my own learning process.</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-heart"></i>
+                            <span>Accept mistakes as opportunities to improve.</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-heart"></i>
+                            <span>Focus on progress instead of expecting perfection.</span>
+                        </li>
+
+                    </ul>
+
+                    <div class="reflection-quote">
+                        "I do not need to have everything figured
+                        out to keep moving forward."
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REFLECTION 5: PERSONAL VALUES -->
+
+    <section class="values-section" id="values">
+
+        <div class="container">
+
+            <div class="reveal">
+
+                <p class="eyebrow">07 — Reflection five</p>
+
+                <h2 class="section-title">
+                    The qualities I want to carry with me.
+                </h2>
+
+                <p class="section-description">
+                    Looking at my experiences has helped me
+                    recognise the values I want to continue
+                    developing throughout my journey.
+                </p>
+
+            </div>
+
+
+            <div class="values-grid">
+
+                <div class="value-card reveal">
+
+                    <i class="fa-solid fa-bullseye"></i>
+
+                    <h3>Determination</h3>
+
+                    <p>
+                        Staying committed to my goals and continuing
+                        to put effort into what matters to me.
+                    </p>
+
+                </div>
+
+
+                <div class="value-card reveal">
+
+                    <i class="fa-solid fa-lightbulb"></i>
+
+                    <h3>Curiosity</h3>
+
+                    <p>
+                        Being open to new ideas, exploring interests
+                        and learning beyond what is familiar.
+                    </p>
+
+                </div>
+
+
+                <div class="value-card reveal">
+
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+
+                    <h3>Empathy</h3>
+
+                    <p>
+                        Understanding others and recognising
+                        the importance of kindness and consideration.
+                    </p>
+
+                </div>
+
+
+                <div class="value-card reveal">
+
+                    <i class="fa-solid fa-arrows-rotate"></i>
+
+                    <h3>Adaptability</h3>
+
+                    <p>
+                        Being willing to adjust, learn from
+                        challenges and approach situations
+                        with an open mind.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REFLECTION 6: FUTURE -->
+
+    <section class="future-section" id="future">
+
+        <div class="container future-grid">
+
+            <div class="future-text reveal">
+
+                <p class="eyebrow">08 — Reflection six</p>
+
+                <h2 class="section-title">
+                    Looking towards the future.
+                </h2>
+
+                <p>
+                    As I think about my future, I find myself
+                    increasingly interested in technology,
+                    particularly artificial intelligence and
+                    data-related fields.
+                </p>
+
+                <p>
+                    My experience with programming, together
+                    with my participation in the SPARKLE workshop,
+                    has encouraged me to explore how technology
+                    can be used to solve real-world problems.
+                </p>
+
+                <p>
+                    This interest is also reflected in my
+                    <strong>EduMetrics project</strong>, an
+                    academic analytics system that I am developing
+                    to help secondary school students better
+                    understand their academic performance through
+                    data analytics and AI.
+                </p>
+
+                <p>
+                    Working on this project allows me to connect
+                    my interest in programming with something
+                    meaningful. It also gives me the opportunity
+                    to apply what I learn, develop my problem-solving
+                    abilities and gain experience creating a
+                    functional digital product.
+                </p>
+
+                <p>
+                    In the future, I hope to continue exploring
+                    AI and Data Engineering while building
+                    a strong foundation in technology. More
+                    importantly, I want to remain someone who
+                    is willing to learn, contribute and grow
+                    through every opportunity.
+                </p>
+
+            </div>
+
+
+            <div class="future-card reveal">
+
+                <i class="fa-solid fa-laptop-code"></i>
+
+                <h3>
+                    Turning ideas<br>
+                    into possibilities.
+                </h3>
+
+                <p>
+                    My interest in technology is something
+                    I hope to develop further through learning,
+                    experimentation and meaningful projects.
+                </p>
+
+                <span class="future-tag">
+                    MY FUTURE INTERESTS
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUOTE BAND -->
+
+    <section class="quote-band">
+
+        <div class="reveal">
+
+            <i class="fa-solid fa-quote-left"></i>
+
+            <h2>
+                "I am still learning, still discovering
+                and still becoming the person I want to be."
+            </h2>
+
+            <p>
+                A reminder to keep growing. ♡
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING -->
+
+    <section class="closing-section">
+
+        <div class="reveal">
+
+            <p class="eyebrow">Until the next chapter</p>
+
+            <h2>
+                My journey is still <span>unfolding.</span>
+            </h2>
+
+            <p>
+                Looking back has reminded me that every achievement,
+                challenge and experience contributes to my growth.
+                I may not have everything figured out yet, but
+                I know that there is always something new to learn
+                and another opportunity to become better.
+            </p>
+
+            <p>
+                I hope to continue approaching the future with
+                curiosity, determination and an open mind.
+                This is only one chapter of my journey, and
+                I look forward to everything that comes next.
+            </p>
+
+            <div class="closing-heart">
+                <i class="fa-solid fa-heart"></i>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-logo">
+                My Portfolio.
+            </div>
+
+            <p>
+                © <span id="year"></span> My Portfolio. All rights reserved.
+            </p>
+
+            <div class="footer-socials">
+
+                <a href="index.html" aria-label="Home">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+
+                <a href="aboutme.html" aria-label="About me">
+                    <i class="fa-solid fa-user"></i>
+                </a>
+
+                <a href="projects.html" aria-label="Projects">
+                    <i class="fa-solid fa-folder-open"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MOBILE NAVIGATION
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navbar = document.getElementById("navbar");
+
+        menuToggle.addEventListener("click", () => {
+
+            const isOpen =
+                menuToggle.getAttribute("aria-expanded") === "true";
+
+            menuToggle.setAttribute("aria-expanded", String(!isOpen));
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Open navigation" : "Close navigation"
+            );
+
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fa-solid fa-bars"></i>'
+                : '<i class="fa-solid fa-xmark"></i>';
+
+            navbar.classList.toggle("open", !isOpen);
+
+        });
+
+
+        // CLOSE MOBILE MENU AFTER CLICKING A LINK
+
+        navbar.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navbar.classList.remove("open");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.setAttribute("aria-label", "Open navigation");
+
+                menuToggle.innerHTML =
+                    '<i class="fa-solid fa-bars"></i>';
+
+            });
+
+        });
+
+
+        // SCROLL PROGRESS BAR
+
+        const progress = document.querySelector(".scroll-progress");
+
+        function updateProgress() {
+
+            const scrollable =
+                document.documentElement.scrollHeight - window.innerHeight;
+
+            const percentage = scrollable > 0
+                ? (window.scrollY / scrollable) * 100
+                : 0;
+
+            progress.style.width = percentage + "%";
+
+        }
+
+        window.addEventListener("scroll", updateProgress, {
+            passive: true
+        });
+
+        updateProgress();
+
+
+        // SCROLL REVEAL ANIMATIONS
+
+        const revealItems = document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window) {
+
+            const observer = new IntersectionObserver(entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.12
+            });
+
+            revealItems.forEach(item => {
+                observer.observe(item);
+            });
+
+        } else {
+
+            revealItems.forEach(item => {
+                item.classList.add("visible");
+            });
+
+        }
+
+
+        // AUTOMATIC COPYRIGHT YEAR
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+
+</html>

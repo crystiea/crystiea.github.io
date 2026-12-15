@@ -1,0 +1,1320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Subjects | EduMetrics</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            color: #4d3150;
+            background: #fff7fb;
+        }
+
+        .background-decoration {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 10% 15%, rgba(255, 194, 219, 0.35), transparent 30%),
+                radial-gradient(circle at 90% 85%, rgba(224, 105, 157, 0.16), transparent 35%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .page-wrapper {
+            width: 100%;
+            min-height: 100vh;
+            padding: 45px 20px 60px;
+        }
+
+        .subjects-container {
+            width: 100%;
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #f4d6e4;
+            border-radius: 25px;
+            box-shadow: 0 8px 30px rgba(91, 64, 80, 0.09);
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: #c25483;
+        }
+
+        .step-label {
+            color: #b17b99;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #f7e4ed;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 35px;
+        }
+
+        .progress-fill {
+            width: 67%;
+            height: 100%;
+            background: #e0699d;
+            border-radius: 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .intro h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 36px;
+            color: #7b3e62;
+            margin: 0 0 10px;
+        }
+
+        .intro p {
+            color: #99758b;
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 0 auto;
+            max-width: 650px;
+        }
+
+        .profile-info {
+            margin: 22px auto 0;
+            padding: 12px 18px;
+            width: fit-content;
+            max-width: 100%;
+            background: #fff0f6;
+            border: 1px solid #f2cadd;
+            border-radius: 12px;
+            color: #a14e78;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .subject-category {
+            padding: 23px;
+            background: #fffafd;
+            border: 1px solid #f2dce7;
+            border-radius: 18px;
+            min-width: 0;
+        }
+
+        .category-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            color: #854967;
+            font-family: 'Outfit', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .category-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffe8f1;
+            border-radius: 11px;
+            color: #d66b9a;
+            font-size: 16px;
+        }
+
+        .subject-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .subject-option {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            width: 100%;
+        }
+
+        .subject-button {
+            width: 100%;
+            min-height: 46px;
+            padding: 12px 15px;
+            border: 1.5px solid #efd3e1;
+            border-radius: 11px;
+            background: #fff;
+            color: #79536a;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .subject-button:hover {
+            border-color: #e0699d;
+            background: #fff4f8;
+            transform: translateY(-1px);
+        }
+
+        .subject-button.selected {
+            background: #fff0f6;
+            border: 1.8px solid #d66b9a;
+            color: #a34472;
+        }
+
+        .subject-button .check-icon {
+            display: none;
+            color: #d45d91;
+        }
+
+        .subject-button.selected .check-icon {
+            display: inline-block;
+        }
+
+        .subject-level-select {
+            display: none;
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e8bfd2;
+            border-radius: 9px;
+            background: #fff;
+            color: #79536a;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .subject-level-select.visible {
+            display: block;
+        }
+
+        .subject-level-select:focus {
+            border-color: #d66b9a;
+            box-shadow: 0 0 0 3px rgba(214, 107, 154, 0.12);
+        }
+
+        .subject-note {
+            margin: 12px 0 0;
+            color: #a17c91;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .validation-area {
+            min-height: 25px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .validation-message {
+            color: #d34f70;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .subject-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .back,
+        .continue {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-width: 145px;
+            padding: 13px 24px;
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .back {
+            border: 1.5px solid #e9c7d8;
+            color: #a45b7c;
+            background: white;
+        }
+
+        .back:hover {
+            background: #fff0f6;
+        }
+
+        .continue {
+            border: 1.5px solid #c25483;
+            background: #d66b9a;
+            color: white;
+            box-shadow: 0 4px 10px rgba(194, 84, 131, 0.2);
+        }
+
+        .continue:hover {
+            background: #c25483;
+            transform: translateY(-2px);
+        }
+
+        .continue:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading-message {
+            text-align: center;
+            color: #a17c91;
+            font-size: 14px;
+            padding: 30px 10px;
+        }
+
+        @media (max-width: 700px) {
+            .page-wrapper {
+                padding: 20px 12px 35px;
+            }
+
+            .subjects-container {
+                padding: 25px 17px;
+            }
+
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .intro h1 {
+                font-size: 29px;
+            }
+
+            .subject-navigation {
+                flex-direction: column-reverse;
+            }
+
+            .back,
+            .continue {
+                width: 100%;
+            }
+        }
+        /* ==========================================
+        DARK PINK COLOUR OVERRIDES
+        ========================================== */
+
+        body {
+            color: #a34472;
+        }
+
+        /* Main headings */
+        .intro h1,
+        .category-heading,
+        .brand {
+            color: #a34472;
+        }
+
+        /* Paragraphs and descriptions */
+        .intro p,
+        .subject-note,
+        .loading-message {
+            color: #a85c7e;
+        }
+
+        /* Category icons */
+        .category-icon {
+            color: #c25483;
+        }
+
+        /* Subject buttons */
+        .subject-button {
+            color: #a34472;
+        }
+
+        .subject-button:hover {
+            color: #a34472;
+        }
+
+        .subject-button.selected {
+            color: #a34472;
+        }
+
+        /* Selection checkmarks */
+        .subject-button .check-icon {
+            color: #c25483;
+        }
+
+        /* SBB dropdowns */
+        .subject-level-select {
+            color: #a34472;
+        }
+
+        /* Profile information */
+        .profile-info {
+            color: #a34472;
+        }
+
+        /* Step indicator */
+        .step-label {
+            color: #a85c7e;
+        }
+
+        /* Navigation */
+        .back {
+            color: #a34472;
+        }
+
+        .continue {
+            color: #ffffff;
+        }
+
+        /* Font Awesome icons */
+        .subjects-container i {
+            color: #c25483;
+        }
+
+        .subject-button .check-icon {
+            color: #c25483;
+        }
+
+        .continue i {
+            color: #ffffff;
+        }
+
+        .back i {
+            color: #a34472;
+        }
+
+        /* Validation message */
+        .validation-message {
+            color: #c43d68;
+        }
+        *{
+            color: #c25483;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-decoration"></div>
+
+    <div class="page-wrapper">
+        <main class="subjects-container" >
+
+            <div class="top-row">
+                <div class="brand">EduMetrics</div>
+                <div class="step-label">STEP 2 OF 3</div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+
+            <section class="intro">
+                <h1>Choose Your Subjects</h1>
+                <p>
+                    Select the subjects you currently study so EduMetrics can
+                    personalise your academic dashboard, examination records
+                    and progress tracking.
+                </p>
+
+                <div class="profile-info" id="profile-info">
+                    Loading your academic profile...
+                </div>
+            </section>
+
+            <div id="loading-message" class="loading-message">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Loading your subjects...
+            </div>
+
+            <section class="subjects-grid" id="subjects-grid"></section>
+
+            <div class="validation-area">
+                <p class="validation-message" id="validation-message"></p>
+            </div>
+
+            <div class="subject-navigation">
+                <a href="levels.html" class="back">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back
+                </a>
+
+                <button type="button" class="continue" id="continue-button" disabled>
+                    Continue
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+        </main>
+    </div>
+
+    <script type="module">
+        import { auth, db } from "./firebase.js";
+
+        import {
+            doc,
+            getDoc,
+            setDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+
+        // ==========================================
+        // DOM ELEMENTS
+        // ==========================================
+
+        const subjectsGrid = document.getElementById("subjects-grid");
+        const profileInfo = document.getElementById("profile-info");
+        const loadingMessage = document.getElementById("loading-message");
+        const validationMessage = document.getElementById("validation-message");
+        const continueButton = document.getElementById("continue-button");
+
+
+        // ==========================================
+        // USER PROFILE
+        // ==========================================
+
+        let currentUser = null;
+        let studentLevel = "";
+        let studentStream = "";
+        let savedSubjects = [];
+        let isSaving = false;
+
+
+        // ==========================================
+        // SUBJECT CATALOGUE
+        // ==========================================
+
+        const lowerSecondarySubjects = [
+            {
+                category: "Languages",
+                icon: "fa-language",
+                subjects: [
+                    "English",
+                    "Chinese",
+                    "Malay",
+                    "Tamil"
+                ]
+            },
+            {
+                category: "Mathematics",
+                icon: "fa-calculator",
+                subjects: [
+                    "Math"
+                ]
+            },
+            {
+                category: "Science",
+                icon: "fa-flask",
+                subjects: [
+                    "Science"
+                ]
+            },
+            {
+                category: "Humanities & Literature",
+                icon: "fa-earth-asia",
+                subjects: [
+                    "English Literature",
+                    "History",
+                    "Geography"
+                ]
+            },
+            {
+                category: "Other Subjects",
+                icon: "fa-book-open",
+                subjects: [
+                    "Art",
+                    "Music",
+                    "NFS",
+                    "D&T"
+                ]
+            }
+        ];
+
+
+        const upperSecondarySubjects = [
+            {
+                category: "Languages",
+                icon: "fa-language",
+                subjects: [
+                    "English",
+                    "Chinese",
+                    "Malay",
+                    "Tamil"
+                ]
+            },
+            {
+                category: "Mathematics",
+                icon: "fa-calculator",
+                subjects: [
+                    "E-Math",
+                    "A-Math"
+                ]
+            },
+            {
+                category: "Sciences",
+                icon: "fa-flask",
+                subjects: [
+                    {
+                        name: "Science (Chemistry, Biology)",
+                        type: "combined-science",
+                        components: [
+                            "Combined Chemistry",
+                            "Combined Biology"
+                        ]
+                    },
+                    {
+                        name: "Science (Chemistry, Physics)",
+                        type: "combined-science",
+                        components: [
+                            "Combined Chemistry",
+                            "Combined Physics"
+                        ]
+                    },
+                    {
+                        name: "Science (Physics, Biology)",
+                        type: "combined-science",
+                        components: [
+                            "Combined Physics",
+                            "Combined Biology"
+                        ]
+                    },
+                    {
+                        name: "Biology",
+                        type: "pure-science"
+                    },
+                    {
+                        name: "Chemistry",
+                        type: "pure-science"
+                    },
+                    {
+                        name: "Physics",
+                        type: "pure-science"
+                    }
+                ]
+            },
+            {
+                category: "Humanities",
+                icon: "fa-earth-asia",
+                subjects: [
+                    {
+                        name: "Humanities (Social Studies, Geography)",
+                        type: "combined-humanities",
+                        components: [
+                            "Social Studies",
+                            "Geography"
+                        ]
+                    },
+                    {
+                        name: "Humanities (Social Studies, History)",
+                        type: "combined-humanities",
+                        components: [
+                            "Social Studies",
+                            "History"
+                        ]
+                    }
+                ]
+            },
+            {
+                category: "Other Subjects",
+                icon: "fa-book-open",
+                subjects: [
+                    "Principles of Accounts",
+                    "Computing",
+                    "D&T",
+                    "NFS",
+                    "Art",
+                    "Music"
+                ]
+            }
+        ];
+
+
+        // ==========================================
+        // HELPERS
+        // ==========================================
+
+        function isUpperSecondary() {
+            return studentLevel === "Secondary 3" ||
+                   studentLevel === "Secondary 4";
+        }
+
+        function isSBB() {
+            return studentStream === "SBB";
+        }
+
+        function getCatalog() {
+            if (isUpperSecondary()) {
+                return upperSecondarySubjects;
+            }
+
+            return lowerSecondarySubjects;
+        }
+
+        function normaliseSavedSubjects(subjects) {
+            if (!Array.isArray(subjects)) return [];
+
+            return subjects.map(item => {
+                if (typeof item === "string") {
+                    return {
+                        subject: item,
+                        stream: studentStream
+                    };
+                }
+
+                if (!item || typeof item !== "object") {
+                    return null;
+                }
+
+                return {
+                    ...item,
+                    subject: item.subject || item.name || "",
+                    stream: item.stream || studentStream
+                };
+            }).filter(item => item && item.subject);
+        }
+
+        function getSavedSubject(name) {
+            return savedSubjects.find(item => item.subject === name);
+        }
+
+        function getSubjectDefinition(name) {
+            for (const category of getCatalog()) {
+                for (const item of category.subjects) {
+                    const subjectName = typeof item === "string"
+                        ? item
+                        : item.name;
+
+                    if (subjectName === name) {
+                        return typeof item === "string"
+                            ? { name: item }
+                            : item;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        function showError(message) {
+            validationMessage.textContent = message;
+        }
+
+        function clearError() {
+            validationMessage.textContent = "";
+        }
+
+
+        // ==========================================
+        // SUBJECT CARD GENERATION
+        // ==========================================
+
+        function createCategory(categoryData) {
+            const category = document.createElement("div");
+            category.className = "subject-category";
+
+            const heading = document.createElement("div");
+            heading.className = "category-heading";
+
+            const icon = document.createElement("div");
+            icon.className = "category-icon";
+
+            const iconElement = document.createElement("i");
+            iconElement.className = `fa-solid ${categoryData.icon}`;
+
+            icon.appendChild(iconElement);
+
+            const headingText = document.createElement("span");
+            headingText.textContent = categoryData.category;
+
+            heading.append(icon, headingText);
+
+            const options = document.createElement("div");
+            options.className = "subject-options";
+
+            category.append(heading, options);
+
+            categoryData.subjects.forEach(item => {
+                const definition = typeof item === "string"
+                    ? { name: item }
+                    : item;
+
+                // Pure sciences are only available to full G3 students.
+                if (
+                    definition.type === "pure-science" &&
+                    studentStream !== "G3"
+                ) {
+                    return;
+                }
+
+                const option = createSubjectOption(definition);
+                options.appendChild(option);
+            });
+
+            return category;
+        }
+
+
+        function createSubjectOption(definition) {
+            const wrapper = document.createElement("div");
+            wrapper.className = "subject-option";
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "subject-button";
+            button.dataset.subject = definition.name;
+            button.dataset.type = definition.type || "normal";
+
+            const label = document.createElement("span");
+            label.textContent = definition.name;
+
+            const check = document.createElement("i");
+            check.className = "fa-solid fa-check check-icon";
+
+            button.append(label, check);
+
+            const levelSelect = document.createElement("select");
+            levelSelect.className = "subject-level-select";
+            levelSelect.setAttribute(
+                "aria-label",
+                `Choose subject level for ${definition.name}`
+            );
+
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = "Select subject level";
+
+            const g2Option = document.createElement("option");
+            g2Option.value = "G2";
+            g2Option.textContent = "G2";
+
+            const g3Option = document.createElement("option");
+            g3Option.value = "G3";
+            g3Option.textContent = "G3";
+
+            levelSelect.append(
+                placeholder,
+                g2Option,
+                g3Option
+            );
+
+            if (definition.name === "A-Math") {
+                levelSelect.value = "G3";
+                levelSelect.disabled = true;
+            }
+
+            button.addEventListener("click", () => {
+                toggleSubject(button, levelSelect);
+            });
+
+            levelSelect.addEventListener("change", clearError);
+
+            wrapper.appendChild(button);
+
+            if (isSBB()) {
+                wrapper.appendChild(levelSelect);
+            }
+
+            return wrapper;
+        }
+
+
+        // ==========================================
+        // SUBJECT SELECTION RULES
+        // ==========================================
+
+        function getSelectedButtons() {
+            return Array.from(
+                document.querySelectorAll(".subject-button.selected")
+            );
+        }
+
+        function getSelectedTypes() {
+            return getSelectedButtons().map(button => ({
+                name: button.dataset.subject,
+                type: button.dataset.type
+            }));
+        }
+
+        function toggleSubject(button, levelSelect) {
+            clearError();
+
+            const subjectName = button.dataset.subject;
+            const subjectType = button.dataset.type;
+            const isCurrentlySelected = button.classList.contains("selected");
+
+            if (isCurrentlySelected) {
+                button.classList.remove("selected");
+
+                if (levelSelect) {
+                    levelSelect.classList.remove("visible");
+
+                    if (subjectName !== "A-Math") {
+                        levelSelect.value = "";
+                    }
+                }
+
+                return;
+            }
+
+            const selected = getSelectedTypes();
+
+            // Only one combined science option may be selected.
+            if (subjectType === "combined-science") {
+                const anotherCombined = selected.some(
+                    item => item.type === "combined-science"
+                );
+
+                if (anotherCombined) {
+                    showError(
+                        "You can only select one Combined Science combination."
+                    );
+                    return;
+                }
+
+                // Combined Science and Pure Sciences cannot coexist.
+                const hasPureScience = selected.some(
+                    item => item.type === "pure-science"
+                );
+
+                if (hasPureScience) {
+                    showError(
+                        "You cannot combine Combined Science with Pure Sciences."
+                    );
+                    return;
+                }
+            }
+
+            // Pure Sciences and Combined Science cannot coexist.
+            if (subjectType === "pure-science") {
+                const hasCombinedScience = selected.some(
+                    item => item.type === "combined-science"
+                );
+
+                if (hasCombinedScience) {
+                    showError(
+                        "You cannot combine Pure Sciences with Combined Science."
+                    );
+                    return;
+                }
+            }
+
+            // Only one Combined Humanities option may be selected.
+            if (subjectType === "combined-humanities") {
+                const anotherHumanities = selected.some(
+                    item => item.type === "combined-humanities"
+                );
+
+                if (anotherHumanities) {
+                    showError(
+                        "You can only select one Humanities combination."
+                    );
+                    return;
+                }
+            }
+
+            button.classList.add("selected");
+
+            if (isSBB() && levelSelect) {
+                levelSelect.classList.add("visible");
+
+                if (subjectName === "A-Math") {
+                    levelSelect.value = "G3";
+                } else {
+                    const saved = getSavedSubject(subjectName);
+
+                    if (
+                        saved &&
+                        (saved.stream === "G2" || saved.stream === "G3")
+                    ) {
+                        levelSelect.value = saved.stream;
+                    }
+                }
+            }
+        }
+
+
+        // ==========================================
+        // RESTORE PREVIOUS SUBJECT SELECTIONS
+        // ==========================================
+
+        function restoreSubjects() {
+            const buttons = document.querySelectorAll(".subject-button");
+
+            buttons.forEach(button => {
+                const subjectName = button.dataset.subject;
+                const saved = getSavedSubject(subjectName);
+
+                if (!saved) return;
+
+                const type = button.dataset.type;
+
+                // Ignore saved selections that conflict with the current
+                // subject restrictions.
+                if (
+                    type === "pure-science" &&
+                    studentStream !== "G3"
+                ) {
+                    return;
+                }
+
+                const levelSelect = button.parentElement.querySelector(
+                    ".subject-level-select"
+                );
+
+                const selected = getSelectedTypes();
+
+                if (type === "combined-science") {
+                    if (
+                        selected.some(item =>
+                            item.type === "combined-science" ||
+                            item.type === "pure-science"
+                        )
+                    ) {
+                        return;
+                    }
+                }
+
+                if (type === "pure-science") {
+                    if (
+                        selected.some(item =>
+                            item.type === "combined-science"
+                        )
+                    ) {
+                        return;
+                    }
+                }
+
+                if (type === "combined-humanities") {
+                    if (
+                        selected.some(item =>
+                            item.type === "combined-humanities"
+                        )
+                    ) {
+                        return;
+                    }
+                }
+
+                button.classList.add("selected");
+
+                if (isSBB() && levelSelect) {
+                    levelSelect.classList.add("visible");
+
+                    if (subjectName === "A-Math") {
+                        levelSelect.value = "G3";
+                    } else if (
+                        saved.stream === "G2" ||
+                        saved.stream === "G3"
+                    ) {
+                        levelSelect.value = saved.stream;
+                    }
+                }
+            });
+        }
+
+
+        // ==========================================
+        // RENDER SUBJECTS
+        // ==========================================
+
+        function renderSubjects() {
+            subjectsGrid.innerHTML = "";
+
+            const catalog = getCatalog();
+
+            catalog.forEach(categoryData => {
+                const category = createCategory(categoryData);
+                subjectsGrid.appendChild(category);
+            });
+
+            restoreSubjects();
+        }
+
+
+        // ==========================================
+        // SAVE SUBJECTS
+        // ==========================================
+
+        function collectSelectedSubjects() {
+            const selectedButtons = getSelectedButtons();
+
+            return selectedButtons.map(button => {
+                const subjectName = button.dataset.subject;
+                const definition = getSubjectDefinition(subjectName);
+
+                const wrapper = button.parentElement;
+
+                const levelSelect = wrapper.querySelector(
+                    ".subject-level-select"
+                );
+
+                let subjectStream = studentStream;
+
+                if (isSBB()) {
+                    if (subjectName === "A-Math") {
+                        subjectStream = "G3";
+                    } else {
+                        subjectStream = levelSelect
+                            ? levelSelect.value
+                            : "";
+                    }
+                }
+
+                const subjectData = {
+                    subject: subjectName,
+                    category: getCategoryForSubject(subjectName),
+                    stream: subjectStream
+                };
+
+                if (definition?.components) {
+                    subjectData.components = definition.components;
+                }
+
+                return subjectData;
+            });
+        }
+
+
+        function getCategoryForSubject(subjectName) {
+            for (const category of getCatalog()) {
+                for (const item of category.subjects) {
+                    const name = typeof item === "string"
+                        ? item
+                        : item.name;
+
+                    if (name === subjectName) {
+                        return category.category;
+                    }
+                }
+            }
+
+            return "Other Subjects";
+        }
+
+
+        function validateSelections() {
+            const selectedButtons = getSelectedButtons();
+
+            if (selectedButtons.length === 0) {
+                showError("Please select at least one subject to continue.");
+                return false;
+            }
+
+            if (isSBB()) {
+                for (const button of selectedButtons) {
+                    const subjectName = button.dataset.subject;
+
+                    if (subjectName === "A-Math") {
+                        continue;
+                    }
+
+                    const select = button.parentElement.querySelector(
+                        ".subject-level-select"
+                    );
+
+                    if (!select || !select.value) {
+                        showError(
+                            `Please select G2 or G3 for ${subjectName}.`
+                        );
+
+                        select?.focus();
+                        return false;
+                    }
+                }
+            }
+
+            clearError();
+            return true;
+        }
+
+
+        // ==========================================
+        // CONTINUE BUTTON
+        // ==========================================
+
+        continueButton.addEventListener("click", async () => {
+            if (isSaving) return;
+
+            if (!currentUser) {
+                showError("Please sign in again before continuing.");
+                return;
+            }
+
+            if (!validateSelections()) {
+                return;
+            }
+
+            const selectedSubjects = collectSelectedSubjects();
+
+            isSaving = true;
+            continueButton.disabled = true;
+            continueButton.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+            try {
+                const userRef = doc(db, "users", currentUser.uid);
+
+                await setDoc(userRef, {
+                    subjects: selectedSubjects,
+                    updatedAt: serverTimestamp()
+                }, {
+                    merge: true
+                });
+
+                continueButton.innerHTML =
+                    '<i class="fa-solid fa-check"></i> Saved!';
+
+                window.location.href = "examstructure.html";
+
+            } catch (error) {
+                console.error("Error saving subjects:", error);
+
+                showError(
+                    "Something went wrong while saving your subjects. Please try again."
+                );
+
+                continueButton.disabled = false;
+                continueButton.innerHTML =
+                    'Continue <i class="fa-solid fa-arrow-right"></i>';
+
+                isSaving = false;
+            }
+        });
+
+
+        // ==========================================
+        // LOAD USER PROFILE
+        // ==========================================
+
+        onAuthStateChanged(auth, async user => {
+            if (!user) {
+                currentUser = null;
+                loadingMessage.textContent =
+                    "Please sign in to continue.";
+                profileInfo.textContent = "Sign-in required";
+                continueButton.disabled = true;
+                return;
+            }
+
+            currentUser = user;
+
+            try {
+                const userRef = doc(db, "users", user.uid);
+                const userSnapshot = await getDoc(userRef);
+
+                if (!userSnapshot.exists()) {
+                    window.location.href = "levels.html";
+                    return;
+                }
+
+                const profile = userSnapshot.data();
+
+                studentLevel = profile.level || "";
+                studentStream = profile.stream || "";
+
+                if (!studentLevel || !studentStream) {
+                    window.location.href = "levels.html";
+                    return;
+                }
+
+                if (
+                    !["Secondary 1", "Secondary 2", "Secondary 3", "Secondary 4"]
+                        .includes(studentLevel) ||
+                    !["G2", "G3", "SBB"].includes(studentStream)
+                ) {
+                    showError(
+                        "Your academic profile contains invalid information. Please update it."
+                    );
+                    loadingMessage.textContent =
+                        "Unable to load your subject options.";
+                    continueButton.disabled = true;
+                    return;
+                }
+
+                savedSubjects = normaliseSavedSubjects(
+                    profile.subjects || []
+                );
+
+                profileInfo.textContent =
+                    `${studentLevel} · ${studentStream}`;
+
+                renderSubjects();
+
+                loadingMessage.style.display = "none";
+                continueButton.disabled = false;
+
+            } catch (error) {
+                console.error("Error loading profile:", error);
+
+                loadingMessage.textContent =
+                    "Unable to load your subjects. Please refresh the page.";
+
+                continueButton.disabled = true;
+            }
+        });
+
+
+        // ==========================================
+        // BACKGROUND PARALLAX
+        // ==========================================
+
+        document.addEventListener("mousemove", event => {
+            const x = (event.clientX / window.innerWidth - 0.5) * 10;
+            const y = (event.clientY / window.innerHeight - 0.5) * 10;
+
+            document.querySelector(".background-decoration").style.transform =
+                `translate(${x}px, ${y}px)`;
+        });
+
+    </script>
+</body>
+</html>

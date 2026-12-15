@@ -1,0 +1,860 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduMetrics | Academic Profile</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #d65d91;
+            --pink-dark: #ad3d70;
+            --pink-light: #fceaf2;
+            --pink-pale: #fff7fa;
+            --text: #352632;
+            --muted: #887985;
+            --border: #f0dce6;
+            --white: #ffffff;
+            --danger: #d94848;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255, 248, 251, 0.94),
+                    rgba(255, 237, 245, 0.88)
+                ),
+                url("./images/subjectsbg.png");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* BACKGROUND DECORATION */
+
+        .background-decoration {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .decoration {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(2px);
+            opacity: 0.45;
+            transition: transform 0.15s ease-out;
+        }
+
+        .decoration-one {
+            width: 340px;
+            height: 340px;
+            background: rgba(232, 143, 180, 0.22);
+            top: -130px;
+            right: -80px;
+        }
+
+        .decoration-two {
+            width: 250px;
+            height: 250px;
+            background: rgba(214, 93, 145, 0.12);
+            bottom: -90px;
+            left: -80px;
+        }
+
+        .decoration-three {
+            width: 120px;
+            height: 120px;
+            background: rgba(244, 183, 207, 0.3);
+            top: 45%;
+            left: 8%;
+        }
+
+        /* PAGE LAYOUT */
+
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 55px 24px;
+        }
+
+        .levels-container {
+            width: 100%;
+            max-width: 850px;
+            position: relative;
+            padding: 48px 55px;
+            background: rgba(255, 255, 255, 0.91);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            box-shadow:
+                0 20px 60px rgba(125, 57, 88, 0.10),
+                0 3px 12px rgba(125, 57, 88, 0.04);
+            backdrop-filter: blur(18px);
+            animation: fadeUp 0.7s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* PROGRESS */
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 38px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            color: white;
+            background: var(--pink);
+            font-size: 15px;
+        }
+
+        .step-label {
+            color: var(--pink-dark);
+            background: var(--pink-light);
+            padding: 9px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .progress-track {
+            height: 5px;
+            width: 100%;
+            background: #f3e8ed;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 35px;
+        }
+
+        .progress-fill {
+            width: 33%;
+            height: 100%;
+            background: var(--pink);
+            border-radius: 20px;
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            color: var(--pink-dark);
+            text-transform: uppercase;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.7px;
+            margin-bottom: 12px;
+        }
+
+        .intro h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(29px, 4vw, 38px);
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -1.1px;
+            margin-bottom: 12px;
+        }
+
+        .intro h1 span {
+            color: var(--pink);
+        }
+
+        .intro p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 570px;
+        }
+
+        /* SELECTION SECTIONS */
+
+        .selection-section {
+            margin-bottom: 28px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-icon {
+            flex: 0 0 42px;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-heading > div:last-child {
+            flex: 0 1 auto;
+            min-width: 0;
+        }
+
+        .section-heading h2,
+        .section-heading p {
+            margin: 0;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 4px;
+        }
+
+        .section-icon {
+            width: 39px;
+            height: 39px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            color: var(--pink-dark);
+            background: var(--pink-light);
+            font-size: 16px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        /* BUTTON GRIDS */
+
+        .level,
+        .stream {
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #fffafd;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .level.error,
+        .stream.error {
+            border: 1px solid var(--danger);
+            box-shadow: 0 0 0 3px rgba(217, 72, 72, 0.07);
+        }
+
+        .level-options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .stream-options {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .level button,
+        .stream button {
+            width: 100%;
+            min-height: 57px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 38px 14px 16px;
+            border: 1px solid #ead5df;
+            border-radius: 11px;
+            background: white;
+            color: #604653;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .level button:hover,
+        .stream button:hover {
+            border-color: var(--pink);
+            background: var(--pink-pale);
+            color: var(--pink-dark);
+            transform: translateY(-2px);
+        }
+
+        .level button.selected,
+        .stream button.selected {
+            border-color: var(--pink);
+            background: var(--pink-light);
+            color: var(--pink-dark);
+            box-shadow: 0 3px 10px rgba(214, 93, 145, 0.10);
+        }
+
+        .level button.selected::after,
+        .stream button.selected::after {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--pink);
+            color: white;
+            font-size: 10px;
+        }
+
+        /* VALIDATION */
+
+        .error-message {
+            display: none;
+            align-items: center;
+            gap: 7px;
+            margin-top: 13px;
+            color: var(--danger);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .error-message.show {
+            display: flex;
+        }
+
+        /* FOOTER */
+
+        .form-footer {
+            margin-top: 34px;
+            padding-top: 25px;
+            border-top: 1px solid #f1e5eb;
+        }
+
+        .next {
+            width: 100%;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: none;
+            border-radius: 11px;
+            background: var(--pink);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(214, 93, 145, 0.20);
+            transition: all 0.25s ease;
+        }
+
+        .next:hover {
+            background: var(--pink-dark);
+            box-shadow: 0 7px 20px rgba(173, 61, 112, 0.23);
+            transform: translateY(-2px);
+        }
+
+        .next:active {
+            transform: translateY(0);
+        }
+
+        .footer-note {
+            margin-top: 15px;
+            text-align: center;
+            color: #a4939d;
+            font-size: 11px;
+        }
+
+        .footer-note i {
+            color: var(--pink);
+            margin-right: 5px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+            .page-wrapper {
+                padding: 25px 15px;
+                align-items: flex-start;
+            }
+
+            .levels-container {
+                padding: 30px 23px;
+                border-radius: 19px;
+            }
+
+            .top-row {
+                margin-bottom: 27px;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .intro h1 {
+                font-size: 30px;
+            }
+
+            .intro {
+                margin-bottom: 27px;
+            }
+
+            .level,
+            .stream {
+                padding: 15px;
+            }
+
+            .stream-options {
+                grid-template-columns: 1fr;
+            }
+
+            .level button,
+            .stream button {
+                min-height: 53px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .levels-container {
+                padding: 25px 17px;
+            }
+
+            .step-label {
+                font-size: 10px;
+                padding: 8px 10px;
+            }
+
+            .level-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ACCESSIBILITY */
+
+        button:focus-visible {
+            outline: 3px solid rgba(214, 93, 145, 0.3);
+            outline-offset: 3px;
+        }
+
+        ::selection {
+            background: #f4c3d8;
+            color: #672344;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BACKGROUND DECORATION -->
+    <div class="background-decoration">
+        <div class="decoration decoration-one"></div>
+        <div class="decoration decoration-two"></div>
+        <div class="decoration decoration-three"></div>
+    </div>
+
+    <main class="page-wrapper">
+
+        <div class="levels-container">
+
+            <!-- TOP BAR -->
+            <div class="top-row">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-chart-line" style="color: white;"></i>
+                    </div>
+                    EduMetrics
+                </div>
+
+                <span class="step-label">STEP 1 OF 3</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+
+            <!-- INTRODUCTION -->
+            <div class="intro">
+                <div class="eyebrow">Let's get started</div>
+
+                <h1>
+                    Personalise your <span>learning experience.</span>
+                </h1>
+
+                <p>
+                    Tell us a little about your academic background.
+                    We'll use this information to make your EduMetrics
+                    experience more relevant to your studies.
+                </p>
+            </div>
+
+            <!-- LEVEL SECTION -->
+            <section class="selection-section">
+
+                <div class="section-heading">
+                    <div class="section-icon">
+                        <i class="fa-solid fa-graduation-cap" style="color:#d65d91"></i>
+                    </div>
+                    <div>
+                        <h2 style="color:#d65d91">Academic level</h2>
+                        <p>Select your current secondary school level.</p>
+                    </div>
+                </div>
+
+                <div class="level">
+
+                    <div class="level-options">
+                        <button type="button">Secondary 1</button>
+                        <button type="button">Secondary 2</button>
+                        <button type="button">Secondary 3</button>
+                        <button type="button">Secondary 4</button>
+                    </div>
+
+                    <p class="error-message" id="level-error">
+                        <i class="fa-solid fa-circle-exclamation" style="color: red;"></i>
+                        Please select your academic level.
+                    </p>
+
+                </div>
+            </section>
+
+            <!-- STREAM SECTION -->
+            <section class="selection-section">
+
+                <div class="section-heading">
+                    <div class="section-icon">
+                        <i class="fa-solid fa-users" style="color:#d65d91"></i>
+                    </div>
+
+                    <div>
+                        <h2 style="color:#d65d91">Academic stream</h2>
+                        <p>Select the curriculum or subject level you follow.</p>
+                    </div>
+                </div>
+
+                <div class="stream">
+
+                    <div class="stream-options">
+                        <button type="button">G3</button>
+                        <button type="button">G2</button>
+                        <button type="button">SBB</button>
+                    </div>
+
+                    <p class="error-message" id="stream-error">
+                        <i class="fa-solid fa-circle-exclamation" style="color: red;"></i>
+                        Please select your academic stream.
+                    </p>
+
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <div class="form-footer">
+
+                <button class="next" type="button">
+                    Continue
+                    <i class="fa-solid fa-arrow-right" style="color:white"></i>
+                </button>
+
+                <p class="footer-note">
+                    <i class="fa-solid fa-lock"></i>
+                    Your academic information stays within your profile.
+                </p>
+
+            </div>
+
+        </div>
+    </main>
+
+    
+    <script type="module">
+        import { auth, db } from "./firebase.js";
+
+        import {
+            doc,
+            getDoc,
+            setDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+        // Wait for Firebase authentication to initialise.
+        function getCurrentUser() {
+            return new Promise((resolve) => {
+                const unsubscribe = onAuthStateChanged(auth, (user) => {
+                    unsubscribe();
+                    resolve(user);
+                });
+            });
+        }
+
+        const levelButtons = document.querySelectorAll(".level button");
+        const streamButtons = document.querySelectorAll(".stream button");
+
+        const levelContainer = document.querySelector(".level");
+        const streamContainer = document.querySelector(".stream");
+
+        const levelError = document.getElementById("level-error");
+        const streamError = document.getElementById("stream-error");
+
+        const nextButton = document.querySelector(".next");
+
+        let currentUser = null;
+
+        // Select only one button in each group.
+        function selectButton(button, buttonGroup) {
+            buttonGroup.forEach((item) => {
+                item.classList.remove("selected");
+            });
+
+            button.classList.add("selected");
+        }
+
+        // Level selection.
+        levelButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                selectButton(button, levelButtons);
+
+                levelContainer.classList.remove("error");
+                levelError.classList.remove("show");
+            });
+        });
+
+        // Stream selection.
+        streamButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                selectButton(button, streamButtons);
+
+                streamContainer.classList.remove("error");
+                streamError.classList.remove("show");
+            });
+        });
+
+        // Restore the student's previously saved profile.
+        async function loadStudentProfile() {
+            currentUser = await getCurrentUser();
+
+            if (!currentUser) {
+                nextButton.disabled = true;
+                nextButton.innerHTML = "Please sign in to continue";
+                nextButton.style.opacity = "0.65";
+
+                levelError.textContent =
+                    "Please sign in before saving your academic profile.";
+
+                levelError.classList.add("show");
+                return;
+            }
+
+            try {
+                const studentRef = doc(db, "users", currentUser.uid);
+                const studentSnapshot = await getDoc(studentRef);
+
+                if (!studentSnapshot.exists()) return;
+
+                const studentData = studentSnapshot.data();
+
+                if (studentData.level) {
+                    const savedLevel = [...levelButtons].find(
+                        button => button.textContent.trim() === studentData.level
+                    );
+
+                    if (savedLevel) {
+                        savedLevel.classList.add("selected");
+                    }
+                }
+
+                if (studentData.stream) {
+                    const savedStream = [...streamButtons].find(
+                        button => button.textContent.trim() === studentData.stream
+                    );
+
+                    if (savedStream) {
+                        savedStream.classList.add("selected");
+                    }
+                }
+
+            } catch (error) {
+                console.error("Could not load student profile:", error);
+
+                levelError.textContent =
+                    "We couldn't load your saved profile. Please refresh and try again.";
+
+                levelError.classList.add("show");
+            }
+        }
+
+        // Save the selected academic level and stream.
+        nextButton.addEventListener("click", async () => {
+            const selectedLevel = document.querySelector(
+                ".level button.selected"
+            );
+
+            const selectedStream = document.querySelector(
+                ".stream button.selected"
+            );
+
+            let valid = true;
+
+            levelContainer.classList.remove("error");
+            streamContainer.classList.remove("error");
+
+            levelError.classList.remove("show");
+            streamError.classList.remove("show");
+
+            if (!selectedLevel) {
+                levelContainer.classList.add("error");
+                levelError.classList.add("show");
+                valid = false;
+            }
+
+            if (!selectedStream) {
+                streamContainer.classList.add("error");
+                streamError.classList.add("show");
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            if (!currentUser) {
+                currentUser = await getCurrentUser();
+            }
+
+            if (!currentUser) {
+                levelError.textContent =
+                    "Please sign in before saving your academic profile.";
+
+                levelError.classList.add("show");
+                return;
+            }
+
+            const originalButtonHTML = nextButton.innerHTML;
+
+            nextButton.disabled = true;
+
+            nextButton.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+            try {
+                await setDoc(
+                    doc(db, "users", currentUser.uid),
+                    {
+                        level: selectedLevel.textContent.trim(),
+                        stream: selectedStream.textContent.trim(),
+                        updatedAt: serverTimestamp()
+                    },
+                    { merge: true }
+                );
+
+                window.location.href = "subjects.html";
+
+            } catch (error) {
+                console.error("Error saving academic level:", error);
+
+                levelError.textContent =
+                    "Your details couldn't be saved. Please check your connection and try again.";
+
+                levelError.classList.add("show");
+
+                nextButton.disabled = false;
+                nextButton.innerHTML = originalButtonHTML;
+            }
+        });
+
+        // Initialise the page.
+        loadStudentProfile();
+
+        // Background parallax.
+        document.addEventListener("mousemove", (event) => {
+            const x = (event.clientX / window.innerWidth - 0.5) * 18;
+            const y = (event.clientY / window.innerHeight - 0.5) * 18;
+
+            document.querySelector(".decoration-one").style.transform =
+                `translate(${x}px, ${y}px)`;
+
+            document.querySelector(".decoration-two").style.transform =
+                `translate(${-x}px, ${-y}px)`;
+
+            document.querySelector(".decoration-three").style.transform =
+                `translate(${x * 0.5}px, ${-y * 0.5}px)`;
+        });
+    </script>
+
+</body>
+</html>
